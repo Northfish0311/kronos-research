@@ -130,6 +130,11 @@ def seed_for(a,t):
     return int(hashlib.sha256((a+str(t-pd.Timedelta(hours=1))+str(PROTOCOL["seed"])).encode()).hexdigest()[:8],16)
 
 
+def context_digest(ctx):
+    """Use the original Windows CSV representation on every replay platform."""
+    return hashlib.sha256(ctx.to_csv(index=False, lineterminator="\r\n").encode("utf-8")).hexdigest()
+
+
 def sample(data,job):
     split,a,t,path,digest=job
     i=data[a].index.get_loc(t)
@@ -143,7 +148,7 @@ def sample(data,job):
     assert meta["engine"]["Kronos-mini_sha256"]=="a7d5f37e2e9fbd9891f7d7d4f72574512dd1f704fee14223e0a8cd0fbf54197c"
     assert meta["engine"]["Kronos-Tokenizer-2k_sha256"]=="b97ec46b3b72160509e289183eaf7bdf5f0dac5bb9b49522f6d46638a99a8717"
     if split=="later":
-        assert str(t)==meta["issued_at"] and hashlib.sha256(ctx.to_csv(index=False).encode()).hexdigest()==meta["context_sha256"]
+        assert str(t)==meta["issued_at"] and context_digest(ctx)==meta["context_sha256"]
     else: assert meta["end"]==i and meta["data_sha256"]==PROTOCOL["data_hashes"][a]
     assert paths.shape==(64,120,6) and np.isfinite(paths).all() and (paths[:,:,3]>0).all()
     return ctx,float(ctx.close.iloc[-1]),paths[:,:,3].astype(float),data[a].close.iloc[i:i+120].to_numpy(float)

@@ -22,6 +22,8 @@ python -B -X utf8 work/kronos_research/score_forward_20261227.py --status
 
 保留工作目录中的原始记录。先安装基础依赖，再运行离线复算。临时副本只含存档和研究脚本，计算完成后逐列比对输出。浮点数按绝对误差 1e−8 或相对误差 1e−10 核对。
 
+原始输入摘要按 Windows 的 CRLF 换行计算。当前离线复算程序显式保留这个格式，避免同一份输入在不同系统上产生不同摘要。历次核验清单中的程序摘要指向生成当时的版本，保留[格式修订前的存档](https://github.com/Northfish0311/kronos-research/tree/a97ae1f4f53e0ec7c35f465acee5b88ce306c52d)以供比对。
+
 ~~~bash
 python -B replay.py
 python -B replay.py --only 01_assets

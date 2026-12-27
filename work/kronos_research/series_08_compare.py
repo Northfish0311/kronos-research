@@ -1,12 +1,11 @@
 """Recheck raw sizes, then nested sampling counts on the fixed reference paths."""
 import argparse
-import hashlib
 import json
 import time
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from series_common import (ASSETS, DATES, DIR, OUT, cache_jobs, frames, load, sample, save,
+from series_common import (ASSETS, DATES, DIR, OUT, cache_jobs, context_digest, frames, load, sample, save,
                            score, seed_for, sha)
 from series_07_heads import reference,MODEL,TOK
 
@@ -90,7 +89,7 @@ def samples(offline=False):
         if split not in DATES: continue
         ctx,anchor,first,truth=sample(data,job)
         seed=seed_for(a,t)^0x9e3779b9
-        src=hashlib.sha256(ctx.to_csv(index=False).encode()).hexdigest()
+        src=context_digest(ctx)
         meta=dict(asset=a,issued_at=str(t),seed=seed,sha256_input=src,first64=old_hash,SC=64,
                   T=.7,top_p=.9,model=metadata,amendment=CONF)
         f=out/(a+t.strftime("_%Y%m%d.npz"))
