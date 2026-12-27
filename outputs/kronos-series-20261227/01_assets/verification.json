@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "1ed04cd4e36d0690183229cadba1094a23cdd2b439a42fd88a82e07620a4273f",
+  "common_sha256": "65c1860a0ad6ac2215adab2f5d436dd066d2c73c66cabb120116fbce926a6356",
+  "files": {
+    "windows.csv": "5c3a8a8e685841a3c221ab674f04fe79af49651ac26d6212967e47829b5d1ae2",
+    "metrics.csv": "6a4b94de064feb0078248d7d1dac0a547fdd464e98201f07a4f4c24b4f7bb83d",
+    "scales.csv": "effe9fd533daf926daab8c8567cf866098e7ad0aef762748842126bdc20cec8d",
+    "paired.csv": "911a258151c5126f4e68c9077caea2d4c1249a2a46bd8c09f7a8239c74cab776",
+    "coefficients.json": "ec1e770e0114a1beb0bd730299dc06636e58a7d0b7992f55d7d6557d1aea25ce"
+  },
+  "caches": 110,
+  "maturity_checks": 150,
+  "future_change_checks": 150,
+  "other_asset_isolation": 100,
+  "paired_dates": 25,
+  "matched_pooled_fits": 50
+}
