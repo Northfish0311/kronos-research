@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "c39f03edb2fad2e82ef4924d8097a4ebe8637368785aa0d7458488e9ccf9ae7e",
+  "common_sha256": "a4ad503b5e57bdd5827534ed1749bac3ee87b5d74d41b0fd30daabfd81d92306",
+  "files": {
+    "windows.csv": "b270c7c3555f8f9cd7c05c57e26cbd9687ff6253dc1958a34a9ad2a1e2fb1d32",
+    "scores.csv": "0a3ee6b91ec021d5b9ef1729c393f6d5fc683c6986faba6818085e3df3fa2b05",
+    "paired.csv": "4fc5c333cc5f3d21b2229a800fa0599203d1ebb5eb696f9d65f1224792b2d8e4",
+    "reliability.csv": "701fc92ffe26a9b519bdd18820ff9e71d10d8182e2889a0825815f9cd813ed76"
+  },
+  "protocol_sha256": "c27d7b5c91b2f0e1ac93ed65c578c028beab4eb14d710fce087b4c715d9d1816",
+  "derived_from": "e6cc87c2756d6fbb879e1ae9c6475a9cb4e2c20e14bf8c81efa387eb1e47f05e",
+  "h": 120,
+  "paths": 64,
+  "paired_dates": 54,
+  "blinded_dates": 54,
+  "matched_fixed": 108
+}

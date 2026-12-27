@@ -140,3 +140,11 @@ small 和 base 分别训练了 1,050,624 与 1,705,984 个输出层参数。四�
 ### 09 · 看涨路径占比能否用作上涨概率
 
 按[单独记录的规则](../outputs/kronos-series-20261227/09_probability/protocol.json)，检验概率和模拟成本。在 2026 年的高看涨组里，平均 79.5% 的路径看涨，实际 13/25 上涨。更早的测试段只有 10/20 上涨。模拟交易对最佳日期很敏感。前瞻基准保持不变。[详细分析](probability.md) · [代码](../work/kronos_research/series_09_probability.py) · [逐窗记录](../outputs/kronos-series-20261227/09_probability/windows.csv)
+
+### 10 · 两币分开与逐期更新
+
+保留第 09 项的信号和测试日期，仅采用当时已到期的历史结果更新。2026 年分币动态概率的 Brier 分数为 0.2445，原固定校准为 0.2348，分币动态在 9/25 个日期得分更好。早期月度回放从 0.3730 降至 0.2991，仍高于固定报 50% 的 0.2500。保留原有对照。[详细分析](dynamic.md) · [代码](../work/kronos_research/series_10_dynamic.py) · [概率评分](../outputs/kronos-series-20261227/10_dynamic/scores.csv)
+
+### 11 · 行情状态对概率评分的影响
+
+只用此前 400 根已收盘小时线判断高波动、上涨、下跌或震荡。独立于第 10 项，仍以第 09 项固定校准为对照。2026 年 ETH 的 Brier 分数从 0.2537 降至 0.2430，BTC 从 0.2159 升至 0.2479。ETH 近期 7 个窗口有 5 个变差。2026 年 12/50 个测试窗口对应的同组开发样本少于 5 条。暂不替换基准。[详细分析](dynamic.md) · [代码](../work/kronos_research/series_11_regime.py) · [状态与样本量](../outputs/kronos-series-20261227/11_regime/states.csv)

@@ -37,6 +37,8 @@ python -B work/kronos_research/series_06_forward.py status
 - 第 07 项从 72 个存档逐窗样本分别检查 small 和 base 的原版、验证所选轮次和第 1 轮。第 08 项用旧样本复核三种原版模型，再用第二批 50 个样本重算 16 至 128 路的差异。两项可在没有显卡和权重的环境复算指标。
 - 第 09 项从两组开发期和测试期的原始 64 路样本复算分组、概率和现货模拟成本。单独运行 `python -B replay.py --only 09_probability`。标准库校验另从表格重算平滑概率、交易延迟、双边扣费、Brier 分数和剔除最佳日期的影响。
 
+- 第 10 项用 `python -B replay.py --only 10_dynamic` 重算逐期概率，遮住每个时点尚未到期的标签并核对输出。第 11 项用 `python -B replay.py --only 11_regime` 重建 192 个窗口的行情状态，并验证去掉未来行情后的分类一致。两项均保留第 09 项固定校准的对照值。[结果与局限](dynamic.md)
+
 ## 从权重重新训练
 
 离线复算只审计保存的预测和验证损失。若要重训，请在独立的工作副本中把 `outputs/kronos-series-20261227/07_base` 和 `07_small` 原样移到副本外保存。训练程序使用全新输出目录，比较阶段拒绝覆盖已有核验清单。检查点存放在 Hugging Face 本地缓存，按 [engine.py](../work/kronos_research/engine.py) 的 PINS 表匹配仓库修订。以下命令在该工作副本根目录运行，需要 CUDA 环境。

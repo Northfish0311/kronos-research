@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-28",
+  "scope": "Exploratory second P0 study on the same H120 mini signals and previously viewed dates. Does pre-issue market state improve probability scores? Do not select thresholds on these outcomes or modify any issued prediction.",
+  "step09_sha256": "e6cc87c2756d6fbb879e1ae9c6475a9cb4e2c20e14bf8c81efa387eb1e47f05e",
+  "inputs": "Use only the last 400 hourly closes preceding each issue. Last 120 hourly log returns are the classification period. Earlier 279 returns are the non-overlapping local volatility reference. No forward labels in state classification.",
+  "state": "High volatility takes precedence if recent RMS log return >= 1.5 times the earlier RMS. Otherwise classify up or down when the signed sum of the last 120 returns divided by their root sum of squares is >= 1 or <= -1. Else range. Fixed exploratory thresholds. This is a simple four-way rule, not an HMM.",
+  "estimation": "Pool both coins and use only the phase's original development dates (12 early or 30 recent), then freeze as in step 09. Cross use of signal bin and market state in a 2x2 comparison. Apply Beta(1,1) smoothing to each group. No state and no signal uses a single overall (up+1)/(n+2). Unobserved cells return 0.5. Report counts and coverage.",
+  "primary": "Brier score of state plus signal vs step 09 pooled fixed. Additional controls are state alone, fixed 0.5 and overall smoothed frequency. Estimate difference by paired date bootstrap, 10000 draws, seed 20261228. Report both periods separately with BTC and ETH kept together, also split assets and recent subperiods. Do not adopt any variant on this evidence.",
+  "diagnostic": "Show count, realized up frequency and scores by state including failed groups. Check 400 pre-issue bars, exact forecast time and last close, replay with future bars removed. Economic and execution tests are separate."
+}

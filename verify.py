@@ -92,6 +92,95 @@ def check_probabilities(prices):
               "excluding best total day", best[:10], round(without, 6))
 
 
+def check_extensions(prices):
+    """Rebuild study 10 counts and study 11 states with standard-library arithmetic."""
+    prev = SERIES / "09_probability"
+    dyn, state = SERIES / "10_dynamic", SERIES / "11_regime"
+    for folder in (dyn, state):
+        meta = load(folder/"verification.json")
+        digest = load(folder/"protocol.json")["step09_sha256"]
+        assert meta["derived_from"] == digest
+        check(prev/"verification.json", digest)
+
+    def key(r):
+        return r["phase"], r["asset"], datetime.fromisoformat(r["issued_at"])
+
+    def indexed(path, count):
+        rows = read_csv(path)
+        table = {key(r): r for r in rows}
+        assert len(table) == len(rows) == count
+        return table
+
+    dev = indexed(prev/"development.csv", 84)
+    test = indexed(prev/"windows.csv", 108)
+    features = indexed(state/"features.csv", 192)
+    running = indexed(dyn/"windows.csv", 108)
+    frozen = indexed(state/"windows.csv", 108)
+    assert dev.keys().isdisjoint(test) and features.keys() == dev.keys() | test.keys()
+    assert running.keys() == frozen.keys() == test.keys()
+    early = {}
+    hour = timedelta(hours=1)
+    for b in read_csv(SERIES/"03_history/windows_h1.csv"):
+        early[b["asset"], datetime.fromisoformat(b["timestamp"])+hour] = float(b["close"])
+    for k, r in {**dev, **test}.items():
+        phase, a, t = k
+        p = prices if phase == "recent" else early
+        assert datetime.fromisoformat(r["due"]) == t + 120*hour
+        assert (p[a,t], p[a,t+120*hour]) == (float(r["anchor"]), float(r["exit"]))
+        f = features[k]
+        assert datetime.fromisoformat(f["last_open"]) + hour == t
+        assert f["signal"] == r["signal"] and f["up"] == r["up"] and f["split"] == r["split"]
+        returns = [math.log(p[a,t-i*hour] / p[a,t-(i+1)*hour]) for i in range(399)]
+        s = math.fsum(x*x for x in returns[:120])
+        v = math.sqrt((s/120) / mean(x*x for x in returns[120:]))
+        z = math.fsum(returns[:120])/math.sqrt(s)
+        label = "high_vol" if v >= 1.5 else "uptrend" if z >= 1 else "downtrend" if z <= -1 else "range"
+        assert label == f["state"] and float(f["last_close"]) == p[a,t]
+        assert math.isclose(z, float(f["trend"]), abs_tol=1e-9)
+        assert math.isclose(v, float(f["volatility_ratio"]), abs_tol=1e-9)
+
+    def verify_rate(record, name, history):
+        value = (1 + sum(int(x["up"]) for x in history))/(2 + len(history))
+        assert math.isclose(float(record[name]), value, abs_tol=1e-12, rel_tol=0)
+
+    for k, r in test.items():
+        phase, a, t = k
+        x, y = running[k], frozen[k]
+        for q in (x, y):
+            assert all(q[name] == r[name] for name in ("up", "split", "signal"))
+        assert float(x["fraction"]) == float(r["fraction"]) and y["state"] == features[k]["state"]
+        past = [f for i, f in features.items() if i[0] == phase and datetime.fromisoformat(f["due"]) <= t]
+        start = [f for f in past if f["split"] == "train"]
+        assert len(start) == (60 if phase == "recent" else 24)
+        assert 2*int(x["dates"]) == len(past)
+        assert x["last_due"] == max(f["due"] for f in past)
+        for pop, select in [("pooled", past), ("asset", [f for f in past if f["asset"] == a])]:
+            group = [f for f in select if f["signal"] == r["signal"]]
+            assert len(group) == int(x[pop+"_n"])
+            assert sum(int(f["up"]) for f in group) == int(x[pop+"_up"])
+            verify_rate(x, pop+"_rate", select)
+            verify_rate(x, pop+"_live", group)
+            verify_rate(x, pop+"_fixed", [f for f in group if f["split"] == "train"])
+        for name, cols in [("overall", ()), ("joint", ("state","signal")),
+                           ("state_only", ("state",)), ("signal_only", ("signal",))]:
+            group = [f for f in start if all(f[col] == y[col] for col in cols)]
+            assert len(group) == int(y[name+"_n"])
+            verify_rate(y, name, group)
+    for folder, table, count in [(dyn, running, 96), (state, frozen, 60)]:
+        scores = read_csv(folder/"scores.csv")
+        assert len(scores) == count
+        for record in scores:
+            phase, split, asset, method = (record[i] for i in ("phase","split","asset","method"))
+            sample = [r for (p,a,_), r in table.items() if p == phase
+                      and split in ("combined", r["split"]) and asset in ("ALL", a)]
+            assert len(sample) == int(record["n"])
+            errors = [(float(r[method])-int(r["up"]))**2 for r in sample]
+            assert math.isclose(mean(errors), float(record["brier"]), abs_tol=1e-12, rel_tol=0)
+            assert sum(float(r[method]) == .5 for r in sample) == int(record["abstain"])
+            assert sum((float(r[method])-.5)*(int(r["up"])-.5)>0 for r in sample) == int(record["hits"])
+    print("PASS: 192 market states, 108 paired forecasts per method and 156 Brier summaries")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run without -O")
@@ -189,6 +278,7 @@ def main():
         print(m,round(mean(row[2] for row in data),5))
     assert [sum(x[3] for x in groups["kronos_calibrated"] if x[0]==a) for a in ASSETS]==[17,12]
     check_probabilities(prices)
+    check_extensions(prices)
     print("PASS: links, historical inputs, 110 main caches, 108 comparison caches, paired endpoints and saved forward record")
 
 

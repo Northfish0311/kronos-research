@@ -19,6 +19,8 @@ JOBS={
     "08_sizes": ["series_08_compare.py","sizes"],
     "08_sampling": ["series_08_compare.py","offline"],
     "09_probability": ["series_09_probability.py"],
+    "10_dynamic": ["series_10_dynamic.py"],
+    "11_regime": ["series_11_regime.py"],
 }
 
 

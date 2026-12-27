@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-28",
+  "purpose": "Does updating each asset's signal-bin probability from past outcomes improve the fixed pooled calibration? Exploratory replay of previously viewed data, not a new holdout or a trading rule.",
+  "reference_commit": "a7e3c95d11a8535428c4a9e956943062964af156",
+  "step09_sha256": "e6cc87c2756d6fbb879e1ae9c6475a9cb4e2c20e14bf8c81efa387eb1e47f05e",
+  "scope": "Keep step 09 paths, target, dates and signal bins. H120 positive return vs last close. 64 mini paths, bins below 0.40, 0.40 to below 0.60, at least 0.60. Fit each phase separately. Early 12 + 29 paired monthly dates. Recent 30 + 18 + 7 paired dates, report both test subperiods.",
+  "methods": "Cross pool vs individual asset with development-only vs expanding mature history. Use a Beta(1,1) per bin. Estimate (up+1)/(n+2) for pooled_fixed, asset_fixed, pooled_live and asset_live. Controls are 0.5, raw fraction, unconditioned live per-asset and pooled Beta(1,1) rates. Expanding includes all rows in the same phase due at or before the issue time. Freeze both coin estimates at once. No tuning, decay or rolling length search.",
+  "primary": "Brier score for asset_live vs pooled_fixed, separately recent and early. Also compare asset_live to pooled_live to isolate splitting, and to a time-matched unconditioned asset rate. Report by asset and jointly. Descriptive paired date bootstrap with both assets kept together, 10000 draws, seed 20261228. Do not pool periods.",
+  "secondary": "Report direction hits and abstentions at 0.50, plus high-bin mean prediction and observed rate. Estimate all probabilities even when abstaining on direction. No revision to price forecasts or forward ledger. Do not promote on the basis of retrospective results."
+}
