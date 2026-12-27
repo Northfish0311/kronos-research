@@ -1,8 +1,24 @@
 # Kronos 交易研究
 
+[![研究记录校验](https://github.com/Northfish0311/kronos-research/actions/workflows/verify.yml/badge.svg)](https://github.com/Northfish0311/kronos-research/actions/workflows/verify.yml)
+
 用同一批 BTCUSDT 和 ETHUSDT 现货小时线，检验 Kronos 的五日收盘价预测能否优于沿用最后成交价。研究以模拟回放和提前存档的预测为准。
 
 [研究全文](docs/kronos.md) · [实验记录](docs/experiments.md) · [复现步骤](docs/reproduce.md) · [GitHub 项目索引](outputs/github-kronos-study-20261225/project_index.csv) · [前瞻预测](outputs/kronos-forward-20261227/forecast_manifest.json)
+
+## 一起研究
+
+欢迎独立复算、报告失败案例或提交新方法。可以从检查某个日期的预测开始，也可以带着自己的数据和基线提出实验。[参与指南](CONTRIBUTING.md) · [登记实验或报告问题](https://github.com/Northfish0311/kronos-research/issues/new/choose) · [讨论选题](https://github.com/Northfish0311/kronos-research/discussions)
+
+安装 Git 和 Python 3.12 后，下面三条命令可以离线复算仓库中的主要误差。克隆需要联网，复算只用 Python 标准库。
+
+~~~bash
+git clone https://github.com/Northfish0311/kronos-research.git
+cd kronos-research
+python -B verify.py
+~~~
+
+校验成功时可看到价格不变 3.81827%、原始 mini 3.91139%、固定校准 3.69244% 和融合 3.71228%。[贡献者可复现的问题](CONTRIBUTING.md#可以从这些问题入手)包括行情缺口、预测幅度和黄金报价质量。
 
 ## 当前结论
 
@@ -34,3 +50,5 @@
 - [两年数据协议](outputs/kronos-two-year-2026-11-02/protocol.json) 说明如何分隔校准、验证和测试。下载两年数据与测试日期数分别统计。
 - [模拟交易](outputs/github-kronos-study-20261225/replay.csv) 设单边手续费 0.10%、滑点 0.05%，以现金和持有作对照。研究代码仅用公开行情。
 - XAU/USD 国际现货黄金单独核对，现有数据止于 2026 年 9 月。[报价核验](outputs/github-kronos-study-20261225/xau/quality.json) 与早期黄金期货、PAXG、A 股实验分开保存。
+
+[第三方来源与许可说明](THIRD_PARTY.md) · [实验流程与数据边界](docs/reproduce.md)

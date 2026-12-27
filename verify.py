@@ -37,7 +37,7 @@ def check(p, expected):
 def main():
     if not __debug__:
         raise RuntimeError("Run without -O")
-    for f in [ROOT/"README.md", *ROOT.glob('docs/*.md'), FACTORS/"report.md"]:
+    for f in [ROOT/"README.md", ROOT/"CONTRIBUTING.md", *ROOT.glob('docs/*.md'), FACTORS/"report.md"]:
         content = f.read_text(encoding="utf-8")
         for name in re.findall(r'\]\(([^)\s]+)\)', content):
             if name.startswith(("https://", "http://", "#")):

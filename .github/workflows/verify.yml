@@ -1,0 +1,23 @@
+name: Check research archive
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recalculate reported metrics and check input digests
+        run: python -B verify.py
+      - name: Check Python syntax
+        run: python -m compileall -q work/kronos_research
