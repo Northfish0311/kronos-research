@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "7c65941d1cfec7bc2c236c4275479551ce906c23ffbac76abc214c5e8f6a5328",
+  "common_sha256": "65c1860a0ad6ac2215adab2f5d436dd066d2c73c66cabb120116fbce926a6356",
+  "files": {
+    "windows.csv": "bac82b885ee64ba701050c29ed55ba4c00b22982c474752562029c69f04397cb",
+    "metrics.csv": "4a05dbb7fa292786851a7065a5ff37aa3ef3ff6e5028b9a3509dc248e3736fbd",
+    "paired.csv": "d15e9a47caa54d19ee3ffbdedfb14a00dc2756ee60a9ab3992cf947576bb8156",
+    "matched_input.csv": "37eb983943f10fddf7def9601d30316623666bede3d670ead8ff1bac85af5676",
+    "coefficients.json": "487b253b89690be32f9ac3f346cb21e0fff057fccbf241935c6c0487ac76f567"
+  },
+  "train_dates": 106,
+  "test_dates": 25,
+  "requested_dates": 131,
+  "input_sha256": "4ffd829b0898b9f131b6cfeed928f144a73576ce4bf83146e388c6bd358eda09",
+  "availability_sha256": "e151ff6b28ae75cc0dc8997b40b837a034d50d6436f043856b7f35675bf8bc48",
+  "sources_sha256": "1971b02d1cc94b48d75534b5301f7f8b2cc805d658a48f1e78d35a4d0639cb84",
+  "latest_train_due": "2026-05-03 04:00:00+00:00"
+}
