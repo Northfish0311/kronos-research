@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "version": "1.9.78.123",
+  "runs": 56,
+  "previous_orders_matched": 58,
+  "max_absolute_equity_difference": 4.847233725513433e-13,
+  "max_prior_combo_equity_difference": 4.221067939624845e-13,
+  "max_normalized_fee_difference": 1.6215327691693204e-15,
+  "source": "aceae6f510f1f2b78c5869e2a28870f726d6ad58ff3074181ecfc083a2052097",
+  "hashes": {
+    "replay.csv": "2d228332b5a27656134095433f09cc07435cbf180f05820c541b1adf0b997bf5",
+    "simulated_orders.csv": "58d940b9eaa21c7b2e85866cdac801c5403367e46564cde8966814dd40ffdc21",
+    "portfolio_equity.csv": "90c9afe25e2cc6343a4f5507c23dc29d669978eef45d956392f2274e6ad6158f"
+  }
+}

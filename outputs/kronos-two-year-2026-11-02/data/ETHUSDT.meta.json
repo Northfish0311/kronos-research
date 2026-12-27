@@ -1,0 +1,212 @@
+{
+  "symbol": "ETHUSDT",
+  "source": "https://data-api.binance.vision/api/v3/klines",
+  "start_inclusive": "2024-11-02 12:00:00+00:00",
+  "end_exclusive": "2026-11-02 12:00:00+00:00",
+  "last_open": "2026-11-02 11:00:00+00:00",
+  "rows": 17520,
+  "file": "ETHUSDT.csv",
+  "sha256": "35268f2a652f39b7aadfdf2e5f8240c3b00e66a3b9c44d19a27d15f4332bc121",
+  "pages": [
+    {
+      "file": "raw\\ETHUSDT\\1730548800000.json",
+      "sha256": "e64392d114cdbaf523d082f81459db662463f1a5237f01ba471bbcc9ec18ebda",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1730548800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1734148800000.json",
+      "sha256": "b62b5b75cb7e3e4db1167133a28fee47554185b46680ed8c571fec59355eb49f",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1734148800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1737748800000.json",
+      "sha256": "94de5eee7fb858fb3b5ca7779bc7d419bba6e61b070e64005fda70bf42096228",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1737748800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1741348800000.json",
+      "sha256": "ae2f220017ab16252524d9e0160ef6fa288d8b4b8434e4200af186e0a9fd47fc",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1741348800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1744948800000.json",
+      "sha256": "9afd90c443fcebc8f84bd6794e424c254d37fe5114994ff22958be65ffc1b0a6",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1744948800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1748548800000.json",
+      "sha256": "8e0210a992bda530f94318803e9e49ac4e732e349a42209882378230a7f44a56",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1748548800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1752148800000.json",
+      "sha256": "0b1c6ae3088f6ad8b08320966ba48e024a36784b152907a579827a90114cac80",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1752148800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1755748800000.json",
+      "sha256": "ce52b26c1b22c690085101b16cfc2ee682886d9b418554d16e6c1a464301dbf1",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1755748800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1759348800000.json",
+      "sha256": "5a1a306728f3d43185985c4485261c47e223eb300c6ec3b4a4518f6837d5297e",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1759348800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1762948800000.json",
+      "sha256": "ce39d1f08efe7a3741976cf70fea22e87bf6d234266e8cbdb1e639b544092eee",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1762948800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1766548800000.json",
+      "sha256": "528dc576fcd5d0f89a88e46a7b724dfd4d09cda943b2251c3be511dd9a4cb06a",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1766548800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1770148800000.json",
+      "sha256": "f59e6e5aa960d283f8384a7723359743e89aa1b75c5fdaaf4338a725ac6a91d3",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1770148800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1773748800000.json",
+      "sha256": "532ff654cea8d27ad67ea328c6f812f2412a74b612180ffa32ab615d277b9d3c",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1773748800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1777348800000.json",
+      "sha256": "fd4a7c0fca14765a4438b27713300b4cb88d317bf73fefd473006fd14a233a30",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1777348800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1780948800000.json",
+      "sha256": "17160af29a5414fb633084551121e70d997be93859b2b8ccf82ce6867404461a",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1780948800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1784548800000.json",
+      "sha256": "c77452fcba873576bdf08ca71ed1ec095d10e4a7af3e87f08a2587e7e5998468",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1784548800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1788148800000.json",
+      "sha256": "ff138c50f0e032b5654f6780d8f82c0aa2a12d35978ef5546da0b10b2ff30644",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1788148800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1791748800000.json",
+      "sha256": "9650fbb67d761d7d4c6d68210d305c4095e0182aa0169a5db346b7583652538e",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1791748800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    }
+  ],
+  "amount": "Actual quote-asset traded volume from Binance field 7; USDT",
+  "instrument": "Binance spot crypto/USDT"
+}

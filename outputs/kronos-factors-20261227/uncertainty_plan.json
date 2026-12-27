@@ -1,0 +1,17 @@
+{
+  "created": "2026-12-27",
+  "type": "Exploratory uncertainty diagnostic on previously saved 64-path Kronos-mini forecasts",
+  "scope": "BTCUSDT and ETHUSDT, h24 and h120, 24 calibration dates, 6 validation dates, 18 old and 7 later test dates. Existing prices and outcomes have been reviewed.",
+  "rules": [
+    "Compute sample endpoint close mean, sample standard deviation of simple return relative to last closed anchor, fraction of sample endpoints above anchor, and 10th-90th percentile interval for each asset-date-horizon.",
+    "Use the 48 calibration rows per horizon to set the median dispersion threshold. Evaluate above and below groups separately in validation, old, later. Never optimize the threshold on outcomes.",
+    "Directional confidence is fraction above anchor >= .75 for up or <= .25 for down, with 0.75 chosen before this calculation. Report sample counts, hit rate, and interval coverage. This threshold was not calibrated for statistical confidence.",
+    "Long-only paper rule holds if frozen calibrated 120h return exceeds 0.5% and at least 75% of paths have positive return. Compare with frozen calibrated rule at delay 0 and 1h, same fees and slippage. A lower exposure cannot by itself establish skill."
+  ],
+  "pinned": {
+    "oldMetrics": "7cf1305fb41ac6213a01b66b40895cc8e58976a07ba191eafc211df13865bd76",
+    "newManifest": "334efdc653e47aa4f9884317aa07ab2269e1e00b92297f3b4f9e368359fe62a2",
+    "previousInputs": "42c8cb12528567b46775d3baa299b599a0bf4d494825fa5448719e6505719b94",
+    "previousPaper": "f5793ece1e38d64093c10619f1052f7245d8149dccf0331e284f5968c9d59821"
+  }
+}

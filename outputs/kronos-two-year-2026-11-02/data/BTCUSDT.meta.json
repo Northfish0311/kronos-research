@@ -1,0 +1,212 @@
+{
+  "symbol": "BTCUSDT",
+  "source": "https://data-api.binance.vision/api/v3/klines",
+  "start_inclusive": "2024-11-02 12:00:00+00:00",
+  "end_exclusive": "2026-11-02 12:00:00+00:00",
+  "last_open": "2026-11-02 11:00:00+00:00",
+  "rows": 17520,
+  "file": "BTCUSDT.csv",
+  "sha256": "33eb27f4762a4ccdef6dcbc41b2551a5a28183d57eb951947adcbf694b4352ff",
+  "pages": [
+    {
+      "file": "raw\\BTCUSDT\\1730548800000.json",
+      "sha256": "4d30c338104153067bc995201a543945be60ad0120e4c50ece6827654299f5e9",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1730548800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1734148800000.json",
+      "sha256": "9c207be3d22f54e6ee03603c3324e0f8f7cbf993c02897a72dec13620b75c076",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1734148800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1737748800000.json",
+      "sha256": "9be684b90a866c4372dede04e8149ff3eb43fcbd8c2f39bd7e3faf97a322707b",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1737748800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1741348800000.json",
+      "sha256": "461543e1970350d50e8b29ee6bce17e54c1a8e4cc8c2ad5b897d80c88fc9fc6b",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1741348800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1744948800000.json",
+      "sha256": "1ad6ec3711d3b3253842e024dc99f8bcf4ec984c0403ab5a9069452e107ef7ce",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1744948800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1748548800000.json",
+      "sha256": "ba7a5f047e636ec187286e30883d321de77e95c9054575ab77b71484ef0d9837",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1748548800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1752148800000.json",
+      "sha256": "5e15bc664a525156ee44e12afa8abdc5020991f4e362cb8f174b922f3dbc51eb",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1752148800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1755748800000.json",
+      "sha256": "634fda551470c84002334f23eb493b5f61fc2be4c00993356f8bb30716ff1b6f",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1755748800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1759348800000.json",
+      "sha256": "9e88a9f5f1d4a4ad19e25ad80cf6858c72b9627f6c0ddef1654b6fd2cd6b58fa",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1759348800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1762948800000.json",
+      "sha256": "772704f3eab5aab7ccd0501e7112a96ca8295fe9982c2fc3e67876e62b681612",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1762948800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1766548800000.json",
+      "sha256": "8466880aa35071e305081281fd710f90fb093457a43eff81fa8ed841c8d1f635",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1766548800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1770148800000.json",
+      "sha256": "48b8cf15a23b4273229ede318acb1642d6e201c684d34998809e90d4c7396cba",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1770148800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1773748800000.json",
+      "sha256": "391502435bbc5757211e6cf338a1bf266c9245639ae0020025fc736d76aeac31",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1773748800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1777348800000.json",
+      "sha256": "0c30bc61ccc8de25cce3ed49a376a8f194028597bbc43aab383affeb88c4d604",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1777348800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1780948800000.json",
+      "sha256": "3d59212d0ee265dedaf498f0cabd1e10b16679b068c4ae150763ef5d2f3dd87f",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1780948800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1784548800000.json",
+      "sha256": "b7c18d582b9a584cd0a8fb8bd4ac51a775bb2cd2cd6620164283f7bf707e6338",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1784548800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1788148800000.json",
+      "sha256": "df3547c12df226e956ca6df71c6f2272bd95fd9d98f908c4e02d460d35e43ef1",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1788148800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1791748800000.json",
+      "sha256": "df946eba6fc01dff6df8b13c45bff388046953cf059a0792ddfab115a6241df3",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1791748800000,
+        "endTime": 1793620799999,
+        "limit": 1000
+      }
+    }
+  ],
+  "amount": "Actual quote-asset traded volume from Binance field 7; USDT",
+  "instrument": "Binance spot crypto/USDT"
+}

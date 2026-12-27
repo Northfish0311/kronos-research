@@ -1,0 +1,21 @@
+{
+  "scope": "Exploratory retrospective replay, pooled BTCUSDT / ETHUSDT, original candles and saved mini SC64. Outcomes previously viewed. No changes to weights.",
+  "primary": "later 7 dates: 120h endpoint MAPE vs flat and frozen calibration. Same date for both assets. Report 24h separately.",
+  "scales": "For h in (24,120), minimize endpoint MAPE on a fixed [0,1] grid, step .05. First argmin. Only complete dates with label time <= issue. At least 24 calibration and 6 validation dates, then expanding past dates. No model selection.",
+  "signal": "Test frozen calibrated >0.005 alone, SMA24 >= SMA120 alone, intersection, and matured scale >0.005. Fixed periods chosen to match the two horizons. No tuning. Compare to cash, hold, momentum and raw. Long-only, no short.",
+  "costs": "Same 50/50 paper account. Fee 0.10%, slippage 0.05% per side. Flat at end. Test delay 0/1 h. Independent arithmetic and Backtrader.",
+  "diagnostic": "Bootstrap paired dates 10000 draws seed 20261227. Check coefficients insensitive to changed unavailable outcomes. Keep disjoint 18-date old, 7-date later separately. Check all caches, all prior signals and fees.",
+  "old_sources": {
+    "protocol.json": "5e3397b07486849ab965818ab331dba99ad477e964edbc0c7d595012d570420e",
+    "experiments/ridge_20261111/window_metrics.csv": "7cf1305fb41ac6213a01b66b40895cc8e58976a07ba191eafc211df13865bd76",
+    "selection.json": "b2a2b0acd6d6473a8c0999cb87e22c1d56c6c7bd2a86a6af1d8c36ba740bceff"
+  },
+  "followup_sources": {
+    "new_samples/manifest.json": "334efdc653e47aa4f9884317aa07ab2269e1e00b92297f3b4f9e368359fe62a2",
+    "predictions.csv": "0a7280023ec9ac153a0138ae6f0065f967ada607b4f845952e15c6049919390f",
+    "plan.json": "fb3abfc3458cafb2e53ef4a5b48dc4ff3d666aa2566fcfd519c911c3b456b544",
+    "extension/snapshot.json": "9acaac44380862e7403e7069dcc06e3a00cf152fec0845a2900fdee462504c00",
+    "replay.csv": "2d228332b5a27656134095433f09cc07435cbf180f05820c541b1adf0b997bf5",
+    "signals.csv": "0d419878a51e08b8f5b90d3ea58989d58fe77b1b97e2e8c1f773f6075d212962"
+  }
+}

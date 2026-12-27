@@ -1,0 +1,25 @@
+{
+  "metadata": {
+    "model": "Kronos-mini",
+    "revision": "f4e68697d9d5aed55cef5c96aabc3376bcad9f81",
+    "tokenizer": "Kronos-Tokenizer-2k",
+    "tokenizer_revision": "26966d0035065a0cae0ebad7af8ece35bc1fb51c",
+    "max_context": 2048,
+    "device": "cuda",
+    "torch": "2.13.0+cu126",
+    "threads": 2,
+    "Kronos-Tokenizer-2k_sha256": "b97ec46b3b72160509e289183eaf7bdf5f0dac5bb9b49522f6d46638a99a8717",
+    "Kronos-mini_sha256": "a7d5f37e2e9fbd9891f7d7d4f72574512dd1f704fee14223e0a8cd0fbf54197c"
+  },
+  "parity": {
+    "passed": true,
+    "steps": 5,
+    "start_length": 400,
+    "max_logit_error_s1": 7.62939453125e-06,
+    "max_logit_error_s2": 1.049041748046875e-05
+  },
+  "engine_sha256": "efb888f3981c83a8308519dde32d9b4f1a301df04f0f42ae114a4239a535a624",
+  "cached_sha256": "67ec387fe391da28ea63e3f7e7a7cf08c7c4c4533e444825a3d7c64868ac3035",
+  "source_sha256": "bcaf249f36b7dc0a67faccb0b5859ff40e6d4be9b3af5d79211b5bff85c42aab",
+  "plan_sha256": "fb3abfc3458cafb2e53ef4a5b48dc4ff3d666aa2566fcfd519c911c3b456b544"
+}

@@ -1,0 +1,8 @@
+{
+  "created": "2026-12-27",
+  "scope": "Exploratory interval calibration using saved Kronos-mini SC64 forecasts and previously reviewed outcomes.",
+  "method": "For each horizon independently, center the interval on previously frozen calibrated mean close, compute absolute true residual divided by anchor times 64-path sample return standard deviation. Pool BTC and ETH calibration rows. Sort 48 calibration scores and choose ceil((n+1)*0.8)th score, capped at n. Forecast interval is center ± score*anchor*sample_std_return. No test labels used to fit score. Compare with raw 10th–90th sample interval and a flat interval centered on last close with half-width chosen by the same calibration quantile.",
+  "target": "Descriptive empirical coverage and average half-width for six validation, 18 old and seven later date groups. Sampled paths are not calibrated probabilities. Calibration dates and test outcomes were already part of prior research, so no distribution-free guarantee is claimed.",
+  "pinned_uncertainty_rows_sha256": "3167af071946e5073571196617913b8df1fb5624780dac3b76dae4ee6911568d",
+  "pinned_inputs_sha256": "42c8cb12528567b46775d3baa299b599a0bf4d494825fa5448719e6505719b94"
+}

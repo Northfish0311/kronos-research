@@ -1,0 +1,17 @@
+{
+  "train_examples": 530,
+  "validation_examples": 86,
+  "train_end_exclusive": 13080,
+  "validation_start": 13200,
+  "validation_end_exclusive": 15240,
+  "test_start": 15360,
+  "context": 400,
+  "stride": 48,
+  "epochs": 12,
+  "seed": 271828,
+  "learning_rate": 0.0003,
+  "trainable": "DualHead projection weights and biases only",
+  "protocol_sha256": "5e3397b07486849ab965818ab331dba99ad477e964edbc0c7d595012d570420e",
+  "implementation_sha256": "67842b34407ed8bf0e3bcde531318b05b2166a97453a928dadf0337ac94bedcf",
+  "note": "Exploratory retrospective test; prior test metrics were already inspected."
+}

@@ -1,0 +1,15 @@
+{
+  "plan_sha256": "fb3abfc3458cafb2e53ef4a5b48dc4ff3d666aa2566fcfd519c911c3b456b544",
+  "script": "2efd7ba8fcf2b63fab8b241fad4810f688b0f2aec86ff5f4f8c7d4fd78532397",
+  "files": {
+    "predictions.csv": "0a7280023ec9ac153a0138ae6f0065f967ada607b4f845952e15c6049919390f",
+    "signals.csv": "0d419878a51e08b8f5b90d3ea58989d58fe77b1b97e2e8c1f773f6075d212962",
+    "saved_forecasts.csv": "34a85c375f0dc39906b5608bfe731d91aaf7a997acbf886cd34e55691bd73b03",
+    "close_paths.npz": "a7a29796612967e3a3bd39520f2597a0ed67bc766d4ae92e5a480c4d0b630e29",
+    "generation_check.csv": "e7dce1d70eb3d6226a9faffb39b6d40438a439db720cb3cb83929285a4938e7b",
+    "lgb_meta.json": "5f28135d21b8bc28d6c7ae3d8d487e328dbde0ff016406bd51507e0b255d4a2d",
+    "lgb_24h.txt": "ba737050956d5dae7e693c13ce110e1d3cac8b2b1c911681c6ef1465b9a33a85",
+    "lgb_120h.txt": "934a6d915564210cc4930deeb6c2524024f00a8bb2249986fda15fec83b0026c",
+    "forecast_metrics.csv": "fe3c3283204b74155d7fbd326df68d008d58e16f7d9eec8a0770d060c7965f43"
+  }
+}

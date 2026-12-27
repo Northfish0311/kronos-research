@@ -1,0 +1,22 @@
+{
+  "checked": true,
+  "reviewed_github_repositories": 30,
+  "absent_from_previous_star_list": 28,
+  "tested_model_origin_pairs": 300,
+  "checked_forecast_endpoints": 600,
+  "legacy_models_windows_per_model": 36,
+  "unpaired_xau_minutes": [
+    [
+      "2026-08-16 23:59:00+00:00",
+      "ask"
+    ]
+  ],
+  "files": {
+    "legacy_comparison.csv": "627cc0a33259442cd08b6b4cd64f60c3cf8294b9dc666e8127e7d95098b30cc7",
+    "comparison_display.json": "1a2ca836e013c0290f01e75388f956ddf67e1a7c56300ad6e0a3e316ad018d16",
+    "github_sources.json": "886dece1b4520aa242e459806676f9a650ea717349937c5a79ee20a277865c31",
+    "verification.json": "637b9e87f75185a4d46858469acd95cfbb451dd0879242faffee689d618bbebf",
+    "supplement_chronos2/verification.json": "5cc36ac4aff4a72c124d5329d30ec9c7bfedca2d38fc1d11547fa293819eaa5a",
+    "plan.json": "fb3abfc3458cafb2e53ef4a5b48dc4ff3d666aa2566fcfd519c911c3b456b544"
+  }
+}

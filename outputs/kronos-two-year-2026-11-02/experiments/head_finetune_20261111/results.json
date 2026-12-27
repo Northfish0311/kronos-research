@@ -1,0 +1,47 @@
+{
+  "plan": {
+    "train_examples": 530,
+    "validation_examples": 86,
+    "train_end_exclusive": 13080,
+    "validation_start": 13200,
+    "validation_end_exclusive": 15240,
+    "test_start": 15360,
+    "context": 400,
+    "stride": 48,
+    "epochs": 12,
+    "seed": 271828,
+    "learning_rate": 0.0003,
+    "trainable": "DualHead projection weights and biases only",
+    "protocol_sha256": "5e3397b07486849ab965818ab331dba99ad477e964edbc0c7d595012d570420e",
+    "implementation_sha256": "67842b34407ed8bf0e3bcde531318b05b2166a97453a928dadf0337ac94bedcf",
+    "note": "Exploratory retrospective test; prior test metrics were already inspected."
+  },
+  "metrics": {
+    "ALL": {
+      "base_mini": 2.7421568511862286,
+      "finetuned": 2.653314715477485,
+      "flat": 2.6493409260536698,
+      "base_direction": 0.4444444444444444,
+      "tuned_direction": 0.5833333333333334,
+      "windows": 36
+    },
+    "BTCUSDT": {
+      "base_mini": 2.4128960000077577,
+      "finetuned": 2.334293430522133,
+      "flat": 2.3651494678514515,
+      "base_direction": 0.6111111111111112,
+      "tuned_direction": 0.6666666666666666,
+      "windows": 18
+    },
+    "ETHUSDT": {
+      "base_mini": 3.0714177023647,
+      "finetuned": 2.972336000432837,
+      "flat": 2.9335323842558885,
+      "base_direction": 0.2777777777777778,
+      "tuned_direction": 0.5,
+      "windows": 18
+    }
+  },
+  "head_sha256": "537b9d7ec187c9cf428c87cf5de9cc24635de194fd2b79618e478ee2e9692e49",
+  "note": "SC8 raw path MAPE on previously inspected test windows. Training only head parameters; future performance unverified."
+}

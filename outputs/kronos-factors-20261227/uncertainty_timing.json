@@ -1,0 +1,13 @@
+{
+  "schedules": 49,
+  "observed": {
+    "BTCUSDT": 1,
+    "ETHUSDT": 1
+  },
+  "net_pct": 0.644453774526399,
+  "median_pct": -2.8616252805032327,
+  "better": 2,
+  "best_pct": 1.3378727840697602,
+  "worst_pct": -16.621123963811733,
+  "interpretation": "Post-hoc descriptive schedule comparison; prior rule outcomes were already viewed"
+}

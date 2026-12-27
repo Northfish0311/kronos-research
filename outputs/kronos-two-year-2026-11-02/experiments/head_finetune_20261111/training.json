@@ -1,0 +1,84 @@
+{
+  "plan": {
+    "train_examples": 530,
+    "validation_examples": 86,
+    "train_end_exclusive": 13080,
+    "validation_start": 13200,
+    "validation_end_exclusive": 15240,
+    "test_start": 15360,
+    "context": 400,
+    "stride": 48,
+    "epochs": 12,
+    "seed": 271828,
+    "learning_rate": 0.0003,
+    "trainable": "DualHead projection weights and biases only",
+    "protocol_sha256": "5e3397b07486849ab965818ab331dba99ad477e964edbc0c7d595012d570420e",
+    "implementation_sha256": "67842b34407ed8bf0e3bcde531318b05b2166a97453a928dadf0337ac94bedcf",
+    "note": "Exploratory retrospective test; prior test metrics were already inspected."
+  },
+  "engine": {
+    "model": "Kronos-mini",
+    "revision": "f4e68697d9d5aed55cef5c96aabc3376bcad9f81",
+    "tokenizer": "Kronos-Tokenizer-2k",
+    "tokenizer_revision": "26966d0035065a0cae0ebad7af8ece35bc1fb51c",
+    "max_context": 2048,
+    "device": "cuda",
+    "torch": "2.13.0+cu126",
+    "threads": 2,
+    "Kronos-Tokenizer-2k_sha256": "b97ec46b3b72160509e289183eaf7bdf5f0dac5bb9b49522f6d46638a99a8717",
+    "Kronos-mini_sha256": "a7d5f37e2e9fbd9891f7d7d4f72574512dd1f704fee14223e0a8cd0fbf54197c"
+  },
+  "base_validation_cross_entropy": 2.7441301345825195,
+  "best_validation_cross_entropy": 2.7904300689697266,
+  "history": [
+    {
+      "epoch": 1,
+      "validation_cross_entropy": 2.7904300689697266
+    },
+    {
+      "epoch": 2,
+      "validation_cross_entropy": 2.8425588607788086
+    },
+    {
+      "epoch": 3,
+      "validation_cross_entropy": 2.8917665481567383
+    },
+    {
+      "epoch": 4,
+      "validation_cross_entropy": 2.938716173171997
+    },
+    {
+      "epoch": 5,
+      "validation_cross_entropy": 2.9775803089141846
+    },
+    {
+      "epoch": 6,
+      "validation_cross_entropy": 3.015432834625244
+    },
+    {
+      "epoch": 7,
+      "validation_cross_entropy": 3.038639545440674
+    },
+    {
+      "epoch": 8,
+      "validation_cross_entropy": 3.068115711212158
+    },
+    {
+      "epoch": 9,
+      "validation_cross_entropy": 3.093838691711426
+    },
+    {
+      "epoch": 10,
+      "validation_cross_entropy": 3.116664171218872
+    },
+    {
+      "epoch": 11,
+      "validation_cross_entropy": 3.1428232192993164
+    },
+    {
+      "epoch": 12,
+      "validation_cross_entropy": 3.164285182952881
+    }
+  ],
+  "head_sha256": "537b9d7ec187c9cf428c87cf5de9cc24635de194fd2b79618e478ee2e9692e49"
+}

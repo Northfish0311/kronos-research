@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "data_rows_per_asset": 17520,
+  "test_windows": 36,
+  "test_date_groups": 18,
+  "max_independent_mape_difference_pp": 3.9804975271451326e-07,
+  "comparison": {
+    "mini": {
+      "windows": 54,
+      "raw_mape_pct": 2.233869480690474,
+      "flat_mape_pct": 2.190063276925225
+    },
+    "small": {
+      "windows": 54,
+      "raw_mape_pct": 4.5315069772792675,
+      "flat_mape_pct": 2.190063276925225
+    },
+    "base": {
+      "windows": 54,
+      "raw_mape_pct": 4.201049738272896,
+      "flat_mape_pct": 2.190063276925225
+    }
+  },
+  "checks": [
+    "immutable data hashes",
+    "continuous exact two-year grid",
+    "valid cache shapes",
+    "selection based on validation only",
+    "test cache timestamps after selection freeze",
+    "independent price-space test MAPE",
+    "raw model comparison MAPE"
+  ]
+}

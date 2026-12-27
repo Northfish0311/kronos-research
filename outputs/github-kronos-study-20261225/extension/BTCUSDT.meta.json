@@ -1,0 +1,36 @@
+{
+  "symbol": "BTCUSDT",
+  "source": "https://data-api.binance.vision/api/v3/klines",
+  "start_inclusive": "2026-11-02 12:00:00+00:00",
+  "end_exclusive": "2026-12-22 12:00:00+00:00",
+  "last_open": "2026-12-22 11:00:00+00:00",
+  "rows": 1200,
+  "file": "BTCUSDT.csv",
+  "sha256": "b64d60445a01b4398d9ea6dd24c884a062331e1a051b1d6c56f00d1530419fae",
+  "pages": [
+    {
+      "file": "raw\\BTCUSDT\\1793620800000.json",
+      "sha256": "c4ee3f7bee7c291094d1323378d520d253a522d8bc78d8b3d3bb2908ce07516b",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1793620800000,
+        "endTime": 1797940799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\BTCUSDT\\1797220800000.json",
+      "sha256": "fda2a928f9d30c95efc646a6fbf366e7570d2e19f8e1d11e39c9d1b6e967013f",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1797220800000,
+        "endTime": 1797940799999,
+        "limit": 1000
+      }
+    }
+  ],
+  "amount": "Actual quote-asset traded volume from Binance field 7; USDT",
+  "instrument": "Binance spot crypto/USDT"
+}

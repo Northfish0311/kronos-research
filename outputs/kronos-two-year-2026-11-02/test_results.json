@@ -1,0 +1,195 @@
+{
+  "winner": "horizon_mean64",
+  "selection_sha256": "b2a2b0acd6d6473a8c0999cb87e22c1d56c6c7bd2a86a6af1d8c36ba740bceff",
+  "overall": {
+    "flat": {
+      "windows": 36,
+      "path_mape_pct": 2.64934092605367,
+      "median_window_mape_pct": 1.4826044138055012,
+      "endpoint_mape_pct": 3.338256569853562,
+      "endpoint_mae_return_pp": 3.6517972399604153,
+      "endpoint_signed_bias_pp": -1.3081652790973237,
+      "direction_hits": 0,
+      "direction_accuracy_pct": 0.0
+    },
+    "raw_mean32": {
+      "windows": 36,
+      "path_mape_pct": 2.7449444511494643,
+      "median_window_mape_pct": 1.6811646093371104,
+      "endpoint_mape_pct": 3.3870105297558246,
+      "endpoint_mae_return_pp": 3.702307440353941,
+      "endpoint_signed_bias_pp": -1.4007736779586788,
+      "direction_hits": 18,
+      "direction_accuracy_pct": 50.0
+    },
+    "raw_mean64": {
+      "windows": 36,
+      "path_mape_pct": 2.737952928182195,
+      "median_window_mape_pct": 1.6919362594634684,
+      "endpoint_mape_pct": 3.3450541950068127,
+      "endpoint_mae_return_pp": 3.6608529066180306,
+      "endpoint_signed_bias_pp": -1.3885343608594256,
+      "direction_hits": 20,
+      "direction_accuracy_pct": 55.55555555555556
+    },
+    "old_mean32_s065": {
+      "windows": 36,
+      "path_mape_pct": 2.654830795859269,
+      "median_window_mape_pct": 1.5953033572619741,
+      "endpoint_mape_pct": 3.2597740133818207,
+      "endpoint_mae_return_pp": 3.5755531299579575,
+      "endpoint_signed_bias_pp": -1.3683607383572047,
+      "direction_hits": 18,
+      "direction_accuracy_pct": 50.0
+    },
+    "frozen_candidate": {
+      "windows": 36,
+      "path_mape_pct": 2.65621875619077,
+      "median_window_mape_pct": 1.5244926314561869,
+      "endpoint_mape_pct": 3.1856241607456064,
+      "endpoint_mae_return_pp": 3.501829083779791,
+      "endpoint_signed_bias_pp": -1.3483498199783748,
+      "direction_hits": 20,
+      "direction_accuracy_pct": 55.55555555555556
+    }
+  },
+  "per_asset": {
+    "BTCUSDT": {
+      "flat": {
+        "windows": 18,
+        "path_mape_pct": 2.3651494678514515,
+        "median_window_mape_pct": 1.2505781665313827,
+        "endpoint_mape_pct": 3.0838588098220194,
+        "endpoint_mae_return_pp": 3.3242684749610807,
+        "endpoint_signed_bias_pp": -1.2555707738904864,
+        "direction_hits": 0,
+        "direction_accuracy_pct": 0.0
+      },
+      "raw_mean32": {
+        "windows": 18,
+        "path_mape_pct": 2.4666738901363625,
+        "median_window_mape_pct": 1.2379021873674347,
+        "endpoint_mape_pct": 2.9664202193214324,
+        "endpoint_mae_return_pp": 3.209341826881512,
+        "endpoint_signed_bias_pp": -1.372748207328258,
+        "direction_hits": 12,
+        "direction_accuracy_pct": 66.66666666666666
+      },
+      "raw_mean64": {
+        "windows": 18,
+        "path_mape_pct": 2.4750450524074012,
+        "median_window_mape_pct": 1.2529703147730817,
+        "endpoint_mape_pct": 2.98829393523812,
+        "endpoint_mae_return_pp": 3.2326492298101828,
+        "endpoint_signed_bias_pp": -1.3610411928205401,
+        "direction_hits": 12,
+        "direction_accuracy_pct": 66.66666666666666
+      },
+      "old_mean32_s065": {
+        "windows": 18,
+        "path_mape_pct": 2.380807916556638,
+        "median_window_mape_pct": 1.226594679433975,
+        "endpoint_mape_pct": 2.8901300942101233,
+        "endpoint_mae_return_pp": 3.132215005999351,
+        "endpoint_signed_bias_pp": -1.3317361056250376,
+        "direction_hits": 12,
+        "direction_accuracy_pct": 66.66666666666666
+      },
+      "frozen_candidate": {
+        "windows": 18,
+        "path_mape_pct": 2.390616619838207,
+        "median_window_mape_pct": 1.2097177112346298,
+        "endpoint_mape_pct": 2.8683711842636215,
+        "endpoint_mae_return_pp": 3.110814355657045,
+        "endpoint_signed_bias_pp": -1.3083059833555133,
+        "direction_hits": 12,
+        "direction_accuracy_pct": 66.66666666666666
+      }
+    },
+    "ETHUSDT": {
+      "flat": {
+        "windows": 18,
+        "path_mape_pct": 2.9335323842558885,
+        "median_window_mape_pct": 1.6414550771231875,
+        "endpoint_mape_pct": 3.592654329885106,
+        "endpoint_mae_return_pp": 3.979326004959748,
+        "endpoint_signed_bias_pp": -1.3607597843041608,
+        "direction_hits": 0,
+        "direction_accuracy_pct": 0.0
+      },
+      "raw_mean32": {
+        "windows": 18,
+        "path_mape_pct": 3.023215012162566,
+        "median_window_mape_pct": 1.8141460848613054,
+        "endpoint_mape_pct": 3.807600840190215,
+        "endpoint_mae_return_pp": 4.195273053826369,
+        "endpoint_signed_bias_pp": -1.4287991485891,
+        "direction_hits": 6,
+        "direction_accuracy_pct": 33.33333333333333
+      },
+      "raw_mean64": {
+        "windows": 18,
+        "path_mape_pct": 3.0008608039569884,
+        "median_window_mape_pct": 1.7901010625621399,
+        "endpoint_mape_pct": 3.7018144547755054,
+        "endpoint_mae_return_pp": 4.089056583425877,
+        "endpoint_signed_bias_pp": -1.4160275288983108,
+        "direction_hits": 8,
+        "direction_accuracy_pct": 44.44444444444444
+      },
+      "old_mean32_s065": {
+        "windows": 18,
+        "path_mape_pct": 2.928853675161899,
+        "median_window_mape_pct": 1.630511480993369,
+        "endpoint_mape_pct": 3.6294179325535176,
+        "endpoint_mae_return_pp": 4.018891253916565,
+        "endpoint_signed_bias_pp": -1.404985371089371,
+        "direction_hits": 6,
+        "direction_accuracy_pct": 33.33333333333333
+      },
+      "frozen_candidate": {
+        "windows": 18,
+        "path_mape_pct": 2.921820892543335,
+        "median_window_mape_pct": 1.706694726898197,
+        "endpoint_mape_pct": 3.5028771372275913,
+        "endpoint_mae_return_pp": 3.8928438119025364,
+        "endpoint_signed_bias_pp": -1.3883936566012358,
+        "direction_hits": 8,
+        "direction_accuracy_pct": 44.44444444444444
+      }
+    }
+  },
+  "paired_date_bootstrap": {
+    "flat": {
+      "delta_pp": 0.0068778301371004895,
+      "ci95_pp": [
+        -0.17615271872496843,
+        0.18437862304049035
+      ],
+      "date_blocks": 18,
+      "interpretation": "Negative means first method has lower error; descriptive paired date-block bootstrap"
+    },
+    "old_mean32_s065": {
+      "delta_pp": 0.0013879603315020016,
+      "ci95_pp": [
+        -0.021304055048106785,
+        0.02288154041973621
+      ],
+      "date_blocks": 18,
+      "interpretation": "Negative means first method has lower error; descriptive paired date-block bootstrap"
+    },
+    "raw_mean32": {
+      "delta_pp": -0.08872569495869352,
+      "ci95_pp": [
+        -0.21033757693945493,
+        -0.0022514041676912283
+      ],
+      "date_blocks": 18,
+      "interpretation": "Negative means first method has lower error; descriptive paired date-block bootstrap"
+    }
+  },
+  "promoted": false,
+  "improvement_vs_old_pct": -0.05228055715134072,
+  "rule": "No alternate candidate chosen based on test; rejected candidate still reported transparently",
+  "generalization_note": "Local held-out calibration test, not proof that pretrained model has never seen these historical markets"
+}

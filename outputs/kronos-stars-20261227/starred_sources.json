@@ -1,0 +1,125 @@
+{
+  "login": "Northfish0311",
+  "as_of": "2026-12-27",
+  "public_stars": 68,
+  "list_sha256": "498e20d92905ba6fb0a750e552d2df4872aff916f3d5d976ff10d61523e5dd0e",
+  "selected": [
+    {
+      "repo": "stefan-jansen/machine-learning-for-trading",
+      "file": "README.md",
+      "url": "https://github.com/stefan-jansen/machine-learning-for-trading/blob/main/README.md",
+      "sha": "c285581c91d64464aaa27ba3c4cb370a807e044f",
+      "starred_at": "2026-11-03T08:19:53Z",
+      "repo_url": "https://github.com/stefan-jansen/machine-learning-for-trading",
+      "read_scope": "first 110 lines or shorter"
+    },
+    {
+      "repo": "mementum/backtrader",
+      "file": "README.rst",
+      "url": "https://github.com/mementum/backtrader/blob/master/README.rst",
+      "sha": "56c664e45365dbd7e87b664d38a3c90e4831735d",
+      "starred_at": "2026-11-03T08:21:13Z",
+      "repo_url": "https://github.com/mementum/backtrader",
+      "read_scope": "first 110 lines or shorter"
+    },
+    {
+      "repo": "je-suis-tm/quant-trading",
+      "file": "README.md",
+      "url": "https://github.com/je-suis-tm/quant-trading/blob/master/README.md",
+      "sha": "5a0fb40b977047e2bac51f50f48fcf6fe9236194",
+      "starred_at": "2026-11-03T08:20:59Z",
+      "repo_url": "https://github.com/je-suis-tm/quant-trading",
+      "read_scope": "first 110 lines or shorter"
+    },
+    {
+      "repo": "Mathieu2301/TickWire",
+      "file": "README.md",
+      "url": "https://github.com/Mathieu2301/TickWire/blob/main/README.md",
+      "sha": "46e73deed384364db7908e3e50264472cff1a169",
+      "starred_at": "2026-09-15T07:07:57Z",
+      "repo_url": "https://github.com/Mathieu2301/TickWire",
+      "read_scope": "first 110 lines or shorter"
+    },
+    {
+      "repo": "tatankatrading/tatanka-indicators",
+      "file": "README.md",
+      "url": "https://github.com/tatankatrading/tatanka-indicators/blob/main/README.md",
+      "sha": "b0b309615b2640bd233522260a12129d297f5621",
+      "starred_at": "2026-12-22T15:46:49Z",
+      "repo_url": "https://github.com/tatankatrading/tatanka-indicators",
+      "read_scope": "first 110 lines or shorter"
+    },
+    {
+      "repo": "ccxt/ccxt",
+      "file": "README.md",
+      "url": "https://github.com/ccxt/ccxt/blob/master/README.md",
+      "sha": "2c357e0a621f236c52e333e18fefa0f902eaf9cd",
+      "starred_at": "2026-11-03T08:21:43Z",
+      "repo_url": "https://github.com/ccxt/ccxt",
+      "read_scope": "first 110 lines or shorter"
+    },
+    {
+      "repo": "DaviddTech/ai-trading-agent",
+      "file": "README.md",
+      "url": "https://github.com/DaviddTech/ai-trading-agent/blob/main/README.md",
+      "sha": "69c6c0075adbb7e2f1c0fa8363239f2d9696fbe6",
+      "starred_at": "2026-11-03T09:40:42Z",
+      "repo_url": "https://github.com/DaviddTech/ai-trading-agent",
+      "read_scope": "first 110 lines or shorter"
+    },
+    {
+      "repo": "quantopian/zipline",
+      "file": "README.rst",
+      "url": "https://github.com/quantopian/zipline/blob/master/README.rst",
+      "sha": "cc84841b427be867a690ec77a1224fed0629081a",
+      "starred_at": "2026-11-03T08:21:27Z",
+      "repo_url": "https://github.com/quantopian/zipline",
+      "read_scope": "first 110 lines or shorter"
+    },
+    {
+      "repo": "wilsonfreitas/awesome-quant",
+      "file": "README.md",
+      "url": "https://github.com/wilsonfreitas/awesome-quant/blob/main/README.md",
+      "sha": "875d3a0f202a38ee7659692726de7f69045179ce",
+      "starred_at": "2026-11-03T08:20:42Z",
+      "repo_url": "https://github.com/wilsonfreitas/awesome-quant",
+      "read_scope": "first 110 lines or shorter"
+    },
+    {
+      "repo": "grananqvist/Awesome-Quant-Machine-Learning-Trading",
+      "file": "README.md",
+      "url": "https://github.com/grananqvist/Awesome-Quant-Machine-Learning-Trading/blob/master/README.md",
+      "sha": "fead21f381fb47817ab14395e0ad7f8a4bc56110",
+      "starred_at": "2026-07-23T04:04:07Z",
+      "repo_url": "https://github.com/grananqvist/Awesome-Quant-Machine-Learning-Trading",
+      "read_scope": "first 110 lines or shorter"
+    },
+    {
+      "repo": "je-suis-tm/quant-trading",
+      "file": "MACD Oscillator backtest.py",
+      "url": "https://github.com/je-suis-tm/quant-trading/blob/master/MACD%20Oscillator%20backtest.py",
+      "sha": "7e34b841cdbc6a56f633aef4208aa7c4fc7b962f",
+      "starred_at": "2026-11-03T08:20:59Z",
+      "repo_url": "https://github.com/je-suis-tm/quant-trading",
+      "read_scope": "first 170 lines or shorter"
+    },
+    {
+      "repo": "Mathieu2301/TickWire",
+      "file": "docs/providers.md",
+      "url": "https://github.com/Mathieu2301/TickWire/blob/main/docs/providers.md",
+      "sha": "3227d8c7e33960c893a7ad2eae28417dc6a0dec1",
+      "starred_at": "2026-09-15T07:07:57Z",
+      "repo_url": "https://github.com/Mathieu2301/TickWire",
+      "read_scope": "first 170 lines or shorter"
+    },
+    {
+      "repo": "stefan-jansen/machine-learning-for-trading",
+      "file": "06_strategy_definition/README.md",
+      "url": "https://github.com/stefan-jansen/machine-learning-for-trading/blob/main/06_strategy_definition/README.md",
+      "sha": "0bb2817bbd51155bead334fc90b10f790ba49d2b",
+      "starred_at": "2026-11-03T08:19:53Z",
+      "repo_url": "https://github.com/stefan-jansen/machine-learning-for-trading",
+      "read_scope": "first 170 lines or shorter"
+    }
+  ]
+}

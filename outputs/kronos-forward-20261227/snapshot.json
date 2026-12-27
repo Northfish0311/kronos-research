@@ -1,0 +1,11 @@
+{
+  "source": "https://data-api.binance.vision",
+  "server_time_ms": 1798345989613,
+  "cutoff_utc": "2026-12-27 04:00:00+00:00",
+  "raw_sha256": {
+    "BTCUSDT": "39c22e11f53baadb0a007bf8d520fa835ef3db6f596a6ea9e119b9f900fdc474",
+    "ETHUSDT": "6e6b536a29cc2774eac0ae66af5f0a4078bb61dcf26eabee233b7defd46d3bf8"
+  },
+  "overlap_start_utc": "2026-12-22 02:00:00+00:00",
+  "closed_bars_only": true
+}

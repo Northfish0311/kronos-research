@@ -1,0 +1,27 @@
+{
+  "verified": true,
+  "verified_reference_rows": 60,
+  "backtrader_runs": 64,
+  "max_equity_error": 4.847233725513433e-13,
+  "caches": 110,
+  "issued_dates": 25,
+  "complete_date_fits": 50,
+  "perturb_future_labels": true,
+  "truncate_labels": true,
+  "reverse_row_order": true,
+  "no_network": true,
+  "new_training": false,
+  "local_model_inference": false,
+  "backtrader": "1.9.78.123",
+  "source": "1270783fe77ed167e563c97471e6121691c5a5cbccf95d3be2c78b81e0ec047a",
+  "plan": "87d6f7eddc28d02e20b8e4551ea40115363b50cff0f881df6abbc8d6e34fd62b",
+  "files": {
+    "review.json": "ce1787f6feb4205766d6e938fc861bcc70e0ce2c48a87afb3eb8d0f11af29d9a",
+    "inputs.csv": "42c8cb12528567b46775d3baa299b599a0bf4d494825fa5448719e6505719b94",
+    "scores.csv": "373880228e816c43d501fe311cf06cc88e483018b059f6758c6179389f068051",
+    "audit.csv": "a9ed1d5cba77d2fe0dbd88d88f0db8cc3e08aa428c7ed618141241a50ade95de",
+    "signals.csv": "8f48b034cf927cad65459d1b8c19842bc409254c8451340e22aa5e6d9c875a4e",
+    "summary.csv": "6a09bb0b1bed2a0dc785719304631edffb752ca9ac178d6270a0d9f4f9f5dcfd",
+    "paper.csv": "f5793ece1e38d64093c10619f1052f7245d8149dccf0331e284f5968c9d59821"
+  }
+}

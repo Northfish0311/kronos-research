@@ -1,0 +1,49 @@
+{
+  "server_time_ms": 1793624139058,
+  "end_exclusive": "2026-11-02 12:00:00+00:00",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "PAXGUSDT"
+  ],
+  "protocol": "2 calendar years, UTC hourly open times, closed bars only",
+  "start_inclusive": "2024-11-02 12:00:00+00:00",
+  "assets": [
+    {
+      "symbol": "BTCUSDT",
+      "source": "https://data-api.binance.vision/api/v3/klines",
+      "start_inclusive": "2024-11-02 12:00:00+00:00",
+      "end_exclusive": "2026-11-02 12:00:00+00:00",
+      "last_open": "2026-11-02 11:00:00+00:00",
+      "rows": 17520,
+      "file": "BTCUSDT.csv",
+      "sha256": "33eb27f4762a4ccdef6dcbc41b2551a5a28183d57eb951947adcbf694b4352ff",
+      "amount": "Actual quote-asset traded volume from Binance field 7; USDT",
+      "instrument": "Binance spot crypto/USDT"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "source": "https://data-api.binance.vision/api/v3/klines",
+      "start_inclusive": "2024-11-02 12:00:00+00:00",
+      "end_exclusive": "2026-11-02 12:00:00+00:00",
+      "last_open": "2026-11-02 11:00:00+00:00",
+      "rows": 17520,
+      "file": "ETHUSDT.csv",
+      "sha256": "35268f2a652f39b7aadfdf2e5f8240c3b00e66a3b9c44d19a27d15f4332bc121",
+      "amount": "Actual quote-asset traded volume from Binance field 7; USDT",
+      "instrument": "Binance spot crypto/USDT"
+    },
+    {
+      "symbol": "PAXGUSDT",
+      "source": "https://data-api.binance.vision/api/v3/klines",
+      "start_inclusive": "2024-11-02 12:00:00+00:00",
+      "end_exclusive": "2026-11-02 12:00:00+00:00",
+      "last_open": "2026-11-02 11:00:00+00:00",
+      "rows": 17520,
+      "file": "PAXGUSDT.csv",
+      "sha256": "2f47290c7fe27903ab054bee00da9781929eda80ae9c45eec597f65cd55ed43c",
+      "amount": "Actual quote-asset traded volume from Binance field 7; USDT",
+      "instrument": "Gold-backed crypto token; NOT XAU/USD"
+    }
+  ]
+}

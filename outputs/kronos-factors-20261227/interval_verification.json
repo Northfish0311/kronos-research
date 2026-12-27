@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "fit": {
+    "24": {
+      "samples": 48,
+      "dates": 24,
+      "multiplier": 4.281384434509717,
+      "flat_half_width": 0.03732284382015275,
+      "fit_latest_issue": "2026-05-01 12:00:00+00:00",
+      "fit_latest_due": "2026-05-02 12:00:00+00:00"
+    },
+    "120": {
+      "samples": 48,
+      "dates": 24,
+      "multiplier": 11.401109624444828,
+      "flat_half_width": 0.08281370337789921,
+      "fit_latest_issue": "2026-05-01 12:00:00+00:00",
+      "fit_latest_due": "2026-05-06 12:00:00+00:00"
+    }
+  },
+  "source_sha256": "c949f9f3ed2ada8545a92a07c30891cc3148521101b9acee0261d7abc907b9cf",
+  "plan_sha256": "03c076cd61365d3965b929851b8711b73be8ccef788da2a1b660b0c24b0af02d",
+  "rows": 372,
+  "files": {
+    "intervals.csv": "b0775e170937dfb2d1e03162ec21e35fb66f339e1895f5320427ce9a223efe1d",
+    "interval_metrics.csv": "7f2a2c19d6bf2962a62ef5ada8c45dcc646bdae3a6d695d042ca3ba7a8cf3c6b"
+  }
+}

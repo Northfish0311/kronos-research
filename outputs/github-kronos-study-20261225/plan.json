@@ -1,0 +1,50 @@
+{
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "old_root": "outputs/kronos-two-year-2026-11-02",
+  "old_paper": "experiments/paper_backtest_20261111",
+  "start": "2026-08-04T12:00Z",
+  "old_end": "2026-11-02T12:00Z",
+  "later_start": "2026-11-17T12:00Z",
+  "end": "2026-12-22T12:00Z",
+  "exclusion": "Three 5-day periods after the old test excluded to avoid every earlier stored forward forecast through Nov 16.",
+  "interpretation": "Two retrospective tests. Later data postdate stored forward forecasts but are not a live prospective trial.",
+  "history": 400,
+  "horizon": 120,
+  "stride": 120,
+  "primary": "120-hour terminal absolute percentage error vs actual close, each asset-date pair equal. Constant last price is the baseline.",
+  "secondary": [
+    "24h terminal APE",
+    "120h close-path MAPE where available",
+    "direction hits at 120h",
+    "paper return and drawdown",
+    "one hour execution delay sensitivity"
+  ],
+  "kronos": "mini unmodified 64 samples, seed from asset, anchor and 20261102. Mean close, frozen five scale bins. No retraining.",
+  "chronos": "Amazon Chronos-Bolt-Tiny at b2a474ce261ca45f27a2113e01fc731cf34f9095 on close only, median. Library extrapolation beyond native 64 steps, diagnostic.",
+  "lightgbm": "4.6.0 24/120h terminal return only. Fit pooled BTC and ETH at 12h steps before first old test with all labels known by then. Lag return, range, volatility, relative volume, asset ID. No model selection.",
+  "lgb_params": {
+    "objective": "regression_l1",
+    "learning_rate": 0.04,
+    "num_leaves": 7,
+    "min_data_in_leaf": 80,
+    "num_threads": 2,
+    "seed": 20261102,
+    "verbosity": -1,
+    "deterministic": true,
+    "force_col_wise": true
+  },
+  "trees": 60,
+  "threshold": 0.005,
+  "fee": 0.001,
+  "slippage": 0.0005,
+  "execution": "Initial allocation 50% each, no rebalancing, long or cash. Prior-close signal above threshold triggers position at block open, no repeated orders without changes. Forced liquidation at final close. Zero yield on cash. Separate sensitivity applies changes at second bar open.",
+  "controls": [
+    "cash",
+    "buy_hold",
+    "120h momentum"
+  ],
+  "recorded_before_new_data_download": true
+}

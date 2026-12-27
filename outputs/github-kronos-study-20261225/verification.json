@@ -1,0 +1,17 @@
+{
+  "verified": true,
+  "signal_pairs": 50,
+  "prediction_checks": 500,
+  "archive_records": 8,
+  "max_replay_return_difference_pp": 3.058886477447231e-11,
+  "n_portfolios": 28,
+  "timing_note": "Post-hoc permutations preserving the paired state counts and the exact buy/sell counts per asset. Descriptive only.",
+  "source": "4bbb7f8f51e8e6b9346e28ea1fbcb0f5cdd7a32f9df7bb9bb8998c52ced75a10",
+  "files": {
+    "timing_diagnostic.csv": "745c153d227418ad0e771a47befc5d0325a0200806e5dab18baa08659a30e47d",
+    "saved_forecasts.csv": "34a85c375f0dc39906b5608bfe731d91aaf7a997acbf886cd34e55691bd73b03",
+    "backtrader_verification.json": "c533deba3d6dd4e69bdc5bb01a4aa228c1c2d6c9ab700db7060f642f2f8479fe",
+    "forecast_manifest.json": "b4e4d329be7565b448ea14c4ae318053968d3ca8550c9fd0f00f1b27ddcae5cd",
+    "xau/quality.json": "75eafc5ac8f394d730889cdaefb903a3321c9ba1f55e4d4878c0e96f7c482aed"
+  }
+}

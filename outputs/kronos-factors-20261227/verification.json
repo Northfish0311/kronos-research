@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "training_cutoff": "2026-05-06 12:00:00+00:00",
+  "last_training_due": {
+    "24": "2026-05-06 04:00:00+00:00",
+    "120": "2026-05-06 04:00:00+00:00"
+  },
+  "model_count": 8,
+  "vol_threshold": 0.06144424136849095,
+  "reference_cache_rows": 220,
+  "paper_backtrader_runs": 40,
+  "max_paper_equity_difference": 4.334310688136611e-13,
+  "future_candle_perturbations": 6,
+  "source_sha256": "184a64c45a0c28a8a2d084267016521b2c267ffe13f3a81730e4ea66a6932aba",
+  "plan_sha256": "9efd300dbeabcb1250201ed5aed70ec51c25d0627b32d91c77eecd0869a41f71",
+  "files": {
+    "training_sample.csv": "cc714913694976802fdf8b8c5e4c6ca99730deeeb38e4df05348cae28ac18b79",
+    "observations.csv": "88954076aa6812eb5d29ff2a8ad3f2b0aabca3ec130c8468e43d6a0a21563251",
+    "forecasts.csv": "65cc3c5c777b4d21c9c6b8e532f97a0c1e69e655d4a61178c2c2af6f7a6da577",
+    "metrics.csv": "612ca2c46f4cacb7fe4f31c828d4a3c13ad6f018aea489c6541e9cda627d4cc3",
+    "regimes.csv": "0d548c31e6137b688d6ba2a112be27fb008dcaa2b2164595e3e4a439d46ed054",
+    "paper.csv": "2aef354b7a7cc18178389f76dc855ddc900832e84d8ae5d9df7e22e048318218",
+    "coefficients.json": "e7457fd2e8ca21adb25d9e8bf011bc5641e217ec2388c77dac80dd64a1129aa5"
+  }
+}

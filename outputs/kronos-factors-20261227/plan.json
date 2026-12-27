@@ -1,0 +1,90 @@
+{
+  "title": "Kronos two-year factor check",
+  "created": "2026-12-27 Asia/Shanghai",
+  "scope": "Offline historical replay. Exploratory, with original and follow-up outcomes already viewed. No real orders.",
+  "data_start": "2024-11-02T12:00:00Z",
+  "data_end_exclusive": "2026-12-22T12:00:00Z",
+  "training_start": "2024-11-19T04:00:00Z",
+  "training_cutoff": "2026-05-06T12:00:00Z",
+  "training_stride_hours": 24,
+  "label_available": "Forecast issued at t uses closed bars through t-1. The hth target is the close of the bar opening at t+h-1. Training includes only labels whose bar close is at or before training_cutoff.",
+  "horizons": [
+    24,
+    120
+  ],
+  "feature_groups": {
+    "price": [
+      "ret24",
+      "ret120",
+      "ret336",
+      "vol24",
+      "vol120",
+      "range120",
+      "asset_eth"
+    ],
+    "volume": [
+      "quote_ratio24_120",
+      "signed_quote24",
+      "vwap_dev24"
+    ],
+    "cross": [
+      "market_ret24",
+      "market_ret120",
+      "relative_ret24",
+      "relative_ret120"
+    ]
+  },
+  "variants": {
+    "price": [
+      "price"
+    ],
+    "price_volume": [
+      "price",
+      "volume"
+    ],
+    "price_cross": [
+      "price",
+      "cross"
+    ],
+    "all": [
+      "price",
+      "volume",
+      "cross"
+    ],
+    "fusion": "0.5 * frozen Kronos calibrated close + 0.5 * all-factor ridge close"
+  },
+  "regression": "Pooled BTC/ETH ridge on terminal percentage return. Standardize using training mean/std, clip standardized features to [-5,5], intercept unpenalized, penalty n*0.1 per non-intercept coefficient. No feature or hyperparameter selection from test.",
+  "baselines": [
+    "last_close",
+    "Kronos_raw",
+    "Kronos_calibrated",
+    "LightGBM"
+  ],
+  "evaluation": "Six stored validation dates and 18 old plus 7 later test dates, each asset date equal. Report h24 and h120 endpoint MAPE separately, both assets, paired-date bootstrap 10000 seed 20261227. Stratify errors by past 120h market trend sign and 120h volatility above training median.",
+  "paper": "At each 120h issue, long if predicted return >0.005. 50/50 separate asset accounts, 0.10% fee plus 0.05% slippage each side, next-hour open and last close, delay 0/1h, independent accounting and Backtrader.",
+  "pinned": {
+    "old": {
+      "protocol.json": "5e3397b07486849ab965818ab331dba99ad477e964edbc0c7d595012d570420e",
+      "data/BTCUSDT.csv": "33eb27f4762a4ccdef6dcbc41b2551a5a28183d57eb951947adcbf694b4352ff",
+      "data/ETHUSDT.csv": "35268f2a652f39b7aadfdf2e5f8240c3b00e66a3b9c44d19a27d15f4332bc121"
+    },
+    "study": {
+      "plan.json": "fb3abfc3458cafb2e53ef4a5b48dc4ff3d666aa2566fcfd519c911c3b456b544",
+      "extension/BTCUSDT.csv": "b64d60445a01b4398d9ea6dd24c884a062331e1a051b1d6c56f00d1530419fae",
+      "extension/ETHUSDT.csv": "9e845966a912b19a769d2733c6d02c9184672d16d57771874f7bbf2fec95a79b",
+      "predictions.csv": "0a7280023ec9ac153a0138ae6f0065f967ada607b4f845952e15c6049919390f",
+      "forecast_metrics.csv": "fe3c3283204b74155d7fbd326df68d008d58e16f7d9eec8a0770d060c7965f43"
+    },
+    "previous": {
+      "inputs.csv": "42c8cb12528567b46775d3baa299b599a0bf4d494825fa5448719e6505719b94",
+      "summary.csv": "6a09bb0b1bed2a0dc785719304631edffb752ca9ac178d6270a0d9f4f9f5dcfd",
+      "paper.csv": "f5793ece1e38d64093c10619f1052f7245d8149dccf0331e284f5968c9d59821"
+    }
+  },
+  "notes": [
+    "No current facts inferred from the historical data.",
+    "Volume uses Binance's quote asset amount and no inferred order-book information.",
+    "Cross-asset features use both assets' last fully closed bars.",
+    "Validation is reported, never used to pick among variants in this study."
+  ]
+}

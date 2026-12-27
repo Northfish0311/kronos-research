@@ -1,0 +1,70 @@
+{
+  "verified": true,
+  "n_hours": 1560,
+  "files": [
+    {
+      "symbol": "BTCUSDT",
+      "period": "2026-11",
+      "matched_hours": 720,
+      "max_close_difference": 0.0,
+      "source": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2026-11.zip",
+      "sha256": "685950d060b6a819c8831d4f3064c7517237901d1e9190940031319c1228f9cc"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "period": "2026-12-02",
+      "matched_hours": 24,
+      "max_close_difference": 0.0,
+      "source": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-02.zip",
+      "sha256": "454522f7a6d0dd38e1a71c45190d437b537466d09561db346f01adb23a1a67b9"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "period": "2026-12-07",
+      "matched_hours": 24,
+      "max_close_difference": 0.0,
+      "source": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-07.zip",
+      "sha256": "d936e9dad0399084087a81b4be4a60ee463660058ee9ceebad2e9e1cee162185"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "period": "2026-12-22",
+      "matched_hours": 12,
+      "max_close_difference": 0.0,
+      "source": "https://data.binance.vision/data/spot/daily/klines/BTCUSDT/1h/BTCUSDT-1h-2026-12-22.zip",
+      "sha256": "8bfe3f33b95cbd690e258749cf06c4ba1f1f05807ca3213840d4ce986d21af47"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "period": "2026-11",
+      "matched_hours": 720,
+      "max_close_difference": 0.0,
+      "source": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1h/ETHUSDT-1h-2026-11.zip",
+      "sha256": "78558bba89323c271cf621ae3105d0649cf25416f7ebea7425d4928714c20f8e"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "period": "2026-12-02",
+      "matched_hours": 24,
+      "max_close_difference": 0.0,
+      "source": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1h/ETHUSDT-1h-2026-12-02.zip",
+      "sha256": "46ee444a2c6a785eddc68fd1c522d390010c8d59c2a15b856f2ba3fe5d318f18"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "period": "2026-12-07",
+      "matched_hours": 24,
+      "max_close_difference": 0.0,
+      "source": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1h/ETHUSDT-1h-2026-12-07.zip",
+      "sha256": "dd613ad5b47b364a04f94dd463f0a8c4ef030179073847d095a2e777baa657d6"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "period": "2026-12-22",
+      "matched_hours": 12,
+      "max_close_difference": 0.0,
+      "source": "https://data.binance.vision/data/spot/daily/klines/ETHUSDT/1h/ETHUSDT-1h-2026-12-22.zip",
+      "sha256": "1b45f205f8a587f47c2f792df609f2507ffc89a53ddb999622da79f955c9a5fd"
+    }
+  ]
+}

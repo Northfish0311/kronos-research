@@ -1,0 +1,23 @@
+{
+  "verified_windows": 36,
+  "distinct_dates": 18,
+  "paired_date_bootstrap": {
+    "base_mini": {
+      "delta_pp": -0.08884213570874386,
+      "ci95_pp": [
+        -0.16443388758343433,
+        -0.0250734263982502
+      ]
+    },
+    "flat": {
+      "delta_pp": 0.003973789423814865,
+      "ci95_pp": [
+        -0.1997054741649281,
+        0.2005184522947111
+      ]
+    }
+  },
+  "base_validation_cross_entropy": 2.7441301345825195,
+  "best_trained_validation_cross_entropy": 2.7904300689697266,
+  "note": "Exploratory retrospective evaluation. The unchanged head had lower validation loss."
+}

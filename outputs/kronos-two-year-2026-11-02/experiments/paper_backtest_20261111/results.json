@@ -1,0 +1,99 @@
+{
+  "assumptions": {
+    "fee_per_side": 0.001,
+    "slippage_per_side": 0.0005,
+    "threshold": 0.005,
+    "horizon_hours": 120,
+    "long_only": true,
+    "initial_allocation": "50% each, independent sleeves, no rebalancing"
+  },
+  "protocol_sha256": "5e3397b07486849ab965818ab331dba99ad477e964edbc0c7d595012d570420e",
+  "selection_sha256": "b2a2b0acd6d6473a8c0999cb87e22c1d56c6c7bd2a86a6af1d8c36ba740bceff",
+  "script_sha256": "d12628cecb5c69c05bf0e535d6633e460aae0a5a1af9b5c824e64c6ba348b2e9",
+  "per_asset": {
+    "BTCUSDT": {
+      "cash": {
+        "total_return_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "orders": 0
+      },
+      "buy_hold": {
+        "total_return_pct": 21.48551080188559,
+        "max_drawdown_pct": -12.052526789109852,
+        "orders": 2
+      },
+      "momentum": {
+        "total_return_pct": 14.294741333347961,
+        "max_drawdown_pct": -11.169418203036319,
+        "orders": 12
+      },
+      "kronos_raw": {
+        "total_return_pct": 21.457357086586114,
+        "max_drawdown_pct": -7.0007178012536535,
+        "orders": 10
+      },
+      "kronos_calibrated": {
+        "total_return_pct": 4.626927891589161,
+        "max_drawdown_pct": -4.761264640236207,
+        "orders": 8
+      }
+    },
+    "ETHUSDT": {
+      "cash": {
+        "total_return_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "orders": 0
+      },
+      "buy_hold": {
+        "total_return_pct": 21.725386452847715,
+        "max_drawdown_pct": -21.15714054840272,
+        "orders": 2
+      },
+      "momentum": {
+        "total_return_pct": 23.137546905666404,
+        "max_drawdown_pct": -9.806465773219353,
+        "orders": 10
+      },
+      "kronos_raw": {
+        "total_return_pct": -13.277651687315839,
+        "max_drawdown_pct": -21.924916842533094,
+        "orders": 12
+      },
+      "kronos_calibrated": {
+        "total_return_pct": -1.4734215242242388,
+        "max_drawdown_pct": -6.188322368421051,
+        "orders": 2
+      }
+    }
+  },
+  "portfolio": {
+    "cash": {
+      "total_return_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "orders": 0
+    },
+    "buy_hold": {
+      "total_return_pct": 21.60544862736664,
+      "max_drawdown_pct": -16.6300309680256,
+      "orders": 4
+    },
+    "momentum": {
+      "total_return_pct": 18.71614411950717,
+      "max_drawdown_pct": -10.380087126108128,
+      "orders": 22
+    },
+    "kronos_raw": {
+      "total_return_pct": 4.0898526996351325,
+      "max_drawdown_pct": -12.69486447845064,
+      "orders": 22
+    },
+    "kronos_calibrated": {
+      "total_return_pct": 1.5767531836824666,
+      "max_drawdown_pct": -4.7632972845821016,
+      "orders": 10
+    }
+  },
+  "start": "2026-08-04 12:00:00+00:00",
+  "end_exclusive": "2026-11-02 12:00:00+00:00",
+  "note": "Exploratory retrospective simulation. Test windows were previously inspected."
+}

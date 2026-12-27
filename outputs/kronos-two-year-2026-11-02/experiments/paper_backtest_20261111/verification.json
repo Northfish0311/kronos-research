@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "max_absolute_difference": 8.881784197001252e-14,
+  "strategies": 5,
+  "assets": 2,
+  "hours": 2160,
+  "method": "Independent contiguous holding-period reconstruction"
+}

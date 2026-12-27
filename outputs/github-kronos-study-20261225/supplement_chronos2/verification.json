@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "revision": "ddec01313e50b6bc58ebaa92ede81bc24a3d9f9a",
+  "model": "autogluon/chronos-2-small",
+  "model_prediction_length": 1024,
+  "cross_learning": false,
+  "inference": "one window per call, median price, no sampling or extrapolation",
+  "backtrader_runs": 8,
+  "max_equity_difference": 1.822986206434507e-13,
+  "plan": "Post-hoc supplementary model after checking the original results.",
+  "source_sha256": "454615b9e501f6982ff0a81e67866e30af3054dcba226cded1590f629e4a5454",
+  "files": {
+    "predictions.csv": "b9be577783a459b3310b83d1166ce8c0b0a31655defca9667f9f92a46bfdbf7f",
+    "paths.npz": "e9cd820094737650d9e267d9e5e8c24d01a8505f6d9a82b728a658ca00fcf9b3",
+    "forecast_metrics.csv": "f0cca54be13c6e285d04acc3f2e2694cbff04f090a04bbf3d1bcf7093255b203",
+    "replay.csv": "44b604b1959c2bcd1f9d2f3d8cad9537aa531d3725d2a7ccfc2a20675f736d55",
+    "simulated_orders.csv": "596e220564b5a8889f4694c9e1bdcd28cb6ae08e435c8f5442feade5f5c00d13"
+  }
+}

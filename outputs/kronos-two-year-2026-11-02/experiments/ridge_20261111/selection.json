@@ -1,0 +1,44 @@
+{
+  "winner": "momentum_ridge_1.0",
+  "spec": {
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "scale": [
+      0.710046946804693,
+      0.021372805602202786,
+      0.052461474416987626,
+      0.0390289448677053,
+      0.04026010597372845
+    ],
+    "coef": [
+      -0.002750418665601424,
+      0.0028377573215763747,
+      0.002666436452054529,
+      -0.005441635787498197,
+      -0.005653688470116944
+    ],
+    "penalty": 1.0
+  },
+  "validation_scores": {
+    "raw_affine_ridge_0.01": 2.0788871213688362,
+    "raw_affine_ridge_0.1": 2.0804755030278166,
+    "raw_affine_ridge_1.0": 2.1425611547466983,
+    "raw_affine_ridge_10.0": 2.272630773132681,
+    "momentum_ridge_0.01": 2.184456799026455,
+    "momentum_ridge_0.1": 2.0790824079652968,
+    "momentum_ridge_1.0": 1.9712281200466988,
+    "momentum_ridge_10.0": 2.184535416752025,
+    "momentum_vol_ridge_0.01": 2.1777179241413105,
+    "momentum_vol_ridge_0.1": 2.0662254844786685,
+    "momentum_vol_ridge_1.0": 1.9714835101742756,
+    "momentum_vol_ridge_10.0": 2.186557000838016
+  },
+  "protocol_sha256": "5e3397b07486849ab965818ab331dba99ad477e964edbc0c7d595012d570420e",
+  "implementation_sha256": "d4eaa5212df3bc4d25e682461419741e3583f41db88621485e6d4239e61cfd34",
+  "note": "Exploratory revision. Original test metrics were previously inspected; test is retrospective."
+}

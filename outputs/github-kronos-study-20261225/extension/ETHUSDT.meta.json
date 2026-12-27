@@ -1,0 +1,36 @@
+{
+  "symbol": "ETHUSDT",
+  "source": "https://data-api.binance.vision/api/v3/klines",
+  "start_inclusive": "2026-11-02 12:00:00+00:00",
+  "end_exclusive": "2026-12-22 12:00:00+00:00",
+  "last_open": "2026-12-22 11:00:00+00:00",
+  "rows": 1200,
+  "file": "ETHUSDT.csv",
+  "sha256": "9e845966a912b19a769d2733c6d02c9184672d16d57771874f7bbf2fec95a79b",
+  "pages": [
+    {
+      "file": "raw\\ETHUSDT\\1793620800000.json",
+      "sha256": "204ee3be722eb69ddd89ab801a9e87e3b7ece3c8423b84cd5d2882cdb8ff3ca2",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1793620800000,
+        "endTime": 1797940799999,
+        "limit": 1000
+      }
+    },
+    {
+      "file": "raw\\ETHUSDT\\1797220800000.json",
+      "sha256": "38fdbd970e9a3eeb9b0a158a24e8e5150b36e2adf80910bc0c750c6b273e84d5",
+      "params": {
+        "symbol": "ETHUSDT",
+        "interval": "1h",
+        "startTime": 1797220800000,
+        "endTime": 1797940799999,
+        "limit": 1000
+      }
+    }
+  ],
+  "amount": "Actual quote-asset traded volume from Binance field 7; USDT",
+  "instrument": "Binance spot crypto/USDT"
+}

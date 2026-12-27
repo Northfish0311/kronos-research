@@ -1,0 +1,365 @@
+{
+  "model": "mini",
+  "metrics": {
+    "windows": 54,
+    "path_mape_pct": 2.2338693785454944,
+    "median_window_mape_pct": 1.2514721897453953,
+    "endpoint_mape_pct": 2.8923943858301464,
+    "endpoint_mae_return_pp": 3.1111836043729872,
+    "endpoint_signed_bias_pp": -1.0168337631169446,
+    "direction_hits": 26,
+    "direction_accuracy_pct": 48.148148148148145
+  },
+  "flat_baseline": {
+    "windows": 54,
+    "path_mape_pct": 2.1900632769252244,
+    "median_window_mape_pct": 1.1875779771019652,
+    "endpoint_mape_pct": 2.8758060069372737,
+    "endpoint_mae_return_pp": 3.09041764296812,
+    "endpoint_signed_bias_pp": -0.8118774523502301,
+    "direction_hits": 0,
+    "direction_accuracy_pct": 0.0
+  },
+  "sample_count": 8,
+  "seconds": 114.84695509999801,
+  "per_asset": {
+    "BTCUSDT": {
+      "raw": {
+        "windows": 18,
+        "path_mape_pct": 2.4128955715128684,
+        "median_window_mape_pct": 1.2800178254764822,
+        "endpoint_mape_pct": 2.9323754769661194,
+        "endpoint_mae_return_pp": 3.1758201365586354,
+        "endpoint_signed_bias_pp": -1.2928750030969958,
+        "direction_hits": 11,
+        "direction_accuracy_pct": 61.111111111111114
+      },
+      "flat": {
+        "windows": 18,
+        "path_mape_pct": 2.3651494678514515,
+        "median_window_mape_pct": 1.2505781665313827,
+        "endpoint_mape_pct": 3.0838588098220194,
+        "endpoint_mae_return_pp": 3.3242684749610807,
+        "endpoint_signed_bias_pp": -1.2555707738904864,
+        "direction_hits": 0,
+        "direction_accuracy_pct": 0.0
+      }
+    },
+    "ETHUSDT": {
+      "raw": {
+        "windows": 18,
+        "path_mape_pct": 3.0714175949027136,
+        "median_window_mape_pct": 1.644992289299626,
+        "endpoint_mape_pct": 3.798137497942142,
+        "endpoint_mae_return_pp": 4.19200263062136,
+        "endpoint_signed_bias_pp": -1.774633575998802,
+        "direction_hits": 5,
+        "direction_accuracy_pct": 27.77777777777778
+      },
+      "flat": {
+        "windows": 18,
+        "path_mape_pct": 2.9335323842558885,
+        "median_window_mape_pct": 1.6414550771231875,
+        "endpoint_mape_pct": 3.592654329885106,
+        "endpoint_mae_return_pp": 3.979326004959748,
+        "endpoint_signed_bias_pp": -1.3607597843041608,
+        "direction_hits": 0,
+        "direction_accuracy_pct": 0.0
+      }
+    },
+    "PAXGUSDT": {
+      "raw": {
+        "windows": 18,
+        "path_mape_pct": 1.217294969220899,
+        "median_window_mape_pct": 0.7940989928064635,
+        "endpoint_mape_pct": 1.946670182582177,
+        "endpoint_mae_return_pp": 1.965728045938966,
+        "endpoint_signed_bias_pp": 0.017007289744963572,
+        "direction_hits": 10,
+        "direction_accuracy_pct": 55.55555555555556
+      },
+      "flat": {
+        "windows": 18,
+        "path_mape_pct": 1.2715079786683339,
+        "median_window_mape_pct": 0.8539859481890515,
+        "endpoint_mape_pct": 1.9509048811046974,
+        "endpoint_mae_return_pp": 1.9676584489835323,
+        "endpoint_signed_bias_pp": 0.18069820114395715,
+        "direction_hits": 0,
+        "direction_accuracy_pct": 0.0
+      }
+    }
+  },
+  "cache_manifest": [
+    {
+      "window": "compare_15360_BTCUSDT",
+      "file": "0013f2462a71d3a09b027a53.npz",
+      "sha256": "e94649e55947df7b8c739031ba1ef3a93f01e6755ad9ab7ec63df022bf9875c5"
+    },
+    {
+      "window": "compare_15360_ETHUSDT",
+      "file": "01b8e91a6881f73926a1147a.npz",
+      "sha256": "bef621317f9a0d3b08f015c769ca9f458497b97d04c594d8d1df514be7a251ab"
+    },
+    {
+      "window": "compare_15360_PAXGUSDT",
+      "file": "d30d24f8109788d778a8e0fd.npz",
+      "sha256": "734ecb4abfa66c15e441ebb58193ab941397e3999e96b435712c56f56c7e0a61"
+    },
+    {
+      "window": "compare_15480_BTCUSDT",
+      "file": "25335c21dbeac92a44fbe8ed.npz",
+      "sha256": "1c253cda025cfb8e757e7b5a83ca9dc7e3e0c080588ccfd5f825d6b99bb7f9fa"
+    },
+    {
+      "window": "compare_15480_ETHUSDT",
+      "file": "7a7755248184b061693908f2.npz",
+      "sha256": "155ce7a70caf8d89cb6b7fdd54f79675afc99fa60046464d14eb6455ee527eb4"
+    },
+    {
+      "window": "compare_15480_PAXGUSDT",
+      "file": "9a929455e2c9d0efaf688811.npz",
+      "sha256": "7f922ad7cd50c13d12549ca8de02e6ce16b96d7c5c3223e8f60e2f0d3a9d180d"
+    },
+    {
+      "window": "compare_15600_BTCUSDT",
+      "file": "95895d3aeffa6c046b2c1b43.npz",
+      "sha256": "eb280f96807674641fafca19d18183d650f7f8840e2c3d562b7d1ad47f9bee8f"
+    },
+    {
+      "window": "compare_15600_ETHUSDT",
+      "file": "ce87192c1dc85c7725665c89.npz",
+      "sha256": "e2ce493a4ce2128aa56c615d0733e32c36e5e193e9ccd5819e95ef19cc75ddde"
+    },
+    {
+      "window": "compare_15600_PAXGUSDT",
+      "file": "6e30ace7b44fa53abffd4fb8.npz",
+      "sha256": "de87e35d087fe7882b89f7dd67657e03da61edce019cea217fdd3333dfecd3a6"
+    },
+    {
+      "window": "compare_15720_BTCUSDT",
+      "file": "90021fce1dec24a593c1a8d1.npz",
+      "sha256": "010efe52e1d315e7d6a812f505a2e7bf984dd1ca851f027d4e294bbabc41dd70"
+    },
+    {
+      "window": "compare_15720_ETHUSDT",
+      "file": "06578c69e3d19d6f54973bec.npz",
+      "sha256": "1cb4fe7118044df0b60fe78c78d1a0920f119668603fa86f683fb1a0ffa15f37"
+    },
+    {
+      "window": "compare_15720_PAXGUSDT",
+      "file": "0149c09585e06379aa09662d.npz",
+      "sha256": "5bf238c0221a84fc6e93a46148ea88e09d9ec6401778e7ecc4bc99213483b722"
+    },
+    {
+      "window": "compare_15840_BTCUSDT",
+      "file": "3cab6345de9842e502077ad9.npz",
+      "sha256": "d1ec88cb6de088ffd0c8fa17d520c9293c28c1e37ef73e74492d2a57bb1f8f26"
+    },
+    {
+      "window": "compare_15840_ETHUSDT",
+      "file": "fadc3a319fff99d859d55c0b.npz",
+      "sha256": "c7808a9031d42503a3b7bfc6fae5212c73dc7aa9d28395d5e5087af1fc5fec44"
+    },
+    {
+      "window": "compare_15840_PAXGUSDT",
+      "file": "857f3575f45274067d1f1aa2.npz",
+      "sha256": "cb602bd39a67a9cf51f4caedbc7e92f836936ccc44d0f1d43d35c79291da93e0"
+    },
+    {
+      "window": "compare_15960_BTCUSDT",
+      "file": "e9bc0ed96a66d1425b32d71e.npz",
+      "sha256": "742d9452dde63baf7579678aa7b2b5e7f495732bcf2a0290939ef01fc52960ca"
+    },
+    {
+      "window": "compare_15960_ETHUSDT",
+      "file": "9768536bcf74923f801e045c.npz",
+      "sha256": "568e88d173b7795117809e128f5b9e2a0afe43b90217348b738435553b0d532a"
+    },
+    {
+      "window": "compare_15960_PAXGUSDT",
+      "file": "cb4f05265fca3da8af0074be.npz",
+      "sha256": "8b5362f6feda1f1461220400faa54ccc82bbbdeebe174ad368f69bf45a0bc0d5"
+    },
+    {
+      "window": "compare_16080_BTCUSDT",
+      "file": "930583cdd937ef194d7211f7.npz",
+      "sha256": "78b60ee7dbba72799c4cb89ec0735499e6c7e6f47f18a59d68199e63f23d38c4"
+    },
+    {
+      "window": "compare_16080_ETHUSDT",
+      "file": "e615265283a84064ace80d55.npz",
+      "sha256": "4eac1227943a28e8ece52f574d1b444ccf658f5041bd54101f9de771f55e0f35"
+    },
+    {
+      "window": "compare_16080_PAXGUSDT",
+      "file": "f9cbb6f4dc5ac0375e3838d1.npz",
+      "sha256": "c8010ca53b8c2d97587c640015e76c6c231e70dae12c27576b407cb7fd40a4e0"
+    },
+    {
+      "window": "compare_16200_BTCUSDT",
+      "file": "14858ffc47aaf7da8f590ec1.npz",
+      "sha256": "db1292425b62ffc1038dc3b6d2b563a4782029383381aa614498998bf4645186"
+    },
+    {
+      "window": "compare_16200_ETHUSDT",
+      "file": "1cb8fb37578260ab1d4c037a.npz",
+      "sha256": "c9b73adb46442867f8cd24d9edc83f8234783f2439a7556908133460c9d0b1a4"
+    },
+    {
+      "window": "compare_16200_PAXGUSDT",
+      "file": "6463ccd6807a13997edc63ae.npz",
+      "sha256": "dae912c56b23ab3a21a4869fdb5366383754a6d108fd6260fd0b0a033e286021"
+    },
+    {
+      "window": "compare_16320_BTCUSDT",
+      "file": "149759300097c7659946fae4.npz",
+      "sha256": "6b352b6ee084225e08ff5a976a4cf9db2037112cb55ed86b998663f5615df2b0"
+    },
+    {
+      "window": "compare_16320_ETHUSDT",
+      "file": "e811cdfecba498c32384f9bd.npz",
+      "sha256": "cf84dac1836b534c80ae55b48d7f412d5b4a63dc3118f37c53ba4fcd04539721"
+    },
+    {
+      "window": "compare_16320_PAXGUSDT",
+      "file": "f431e8c132b72731215528c0.npz",
+      "sha256": "e6ead06f45013e03ad4e7e35a099b5bc5d8d004d2038d8aa3a5f2811e0ff41ba"
+    },
+    {
+      "window": "compare_16440_BTCUSDT",
+      "file": "21fa815f21d94362e913bedb.npz",
+      "sha256": "c9f8aa0dc5e964ab12597d8e845b8bc52dc202f6d471dbf03fd265fcadd07abe"
+    },
+    {
+      "window": "compare_16440_ETHUSDT",
+      "file": "019e59ce1f29ee2e7be070f4.npz",
+      "sha256": "b382acc6fd9f9600ae38052595bfc4bfb2c140565945fe78a718d53689049bac"
+    },
+    {
+      "window": "compare_16440_PAXGUSDT",
+      "file": "3ebc3f6dec0d13dcce1a7aa7.npz",
+      "sha256": "a216ceaf634d52df46334204eb2a455d0f30c854e029cd8a1c8124efd5436808"
+    },
+    {
+      "window": "compare_16560_BTCUSDT",
+      "file": "457cb9a157bf7ba34cffc96b.npz",
+      "sha256": "fc185a9445d4839f916e61c47695291ddb87d68a38eeb305a0dc601a156a4698"
+    },
+    {
+      "window": "compare_16560_ETHUSDT",
+      "file": "be041ec10e0c16e8016e3aca.npz",
+      "sha256": "3fcf644a526a4d7a5213b5fd95b9d03d664d997ab7f800e8817d31548b5dd177"
+    },
+    {
+      "window": "compare_16560_PAXGUSDT",
+      "file": "d152a847a76101ed5e003c64.npz",
+      "sha256": "ba3419422a4af92cd3bdc30dcefeac3f8b8b346674838fb4b612190fb91309da"
+    },
+    {
+      "window": "compare_16680_BTCUSDT",
+      "file": "83e725664a8087a04538601f.npz",
+      "sha256": "c1bc6b0702fa92fad4c1d9d18f062842f0d08c2ee18daf9b9d44673165f5865f"
+    },
+    {
+      "window": "compare_16680_ETHUSDT",
+      "file": "61f92458d174e7fc87998548.npz",
+      "sha256": "166ee757e125d82d0616a09bff2db3ef3c1e57e476909bf23b29c82a3471225c"
+    },
+    {
+      "window": "compare_16680_PAXGUSDT",
+      "file": "8f35a7dae634f3c269fb5153.npz",
+      "sha256": "febcdd6bfa96b3ab8039a580a7dbd676d2291a50a67acd8109e6a47aacaf6109"
+    },
+    {
+      "window": "compare_16800_BTCUSDT",
+      "file": "2e448aeb60128ccbe4ca2719.npz",
+      "sha256": "dde104bff10ae778a5429eb05cefb90e97fd324e9ca948ef1b742538d851d739"
+    },
+    {
+      "window": "compare_16800_ETHUSDT",
+      "file": "cb6c884635564629620e1fee.npz",
+      "sha256": "b9b83e62f911a9b44301b6c9ecc33324f484698cc6539fb8e7c999bf76ac1b2a"
+    },
+    {
+      "window": "compare_16800_PAXGUSDT",
+      "file": "eca9b399b9ad9671f7e632ec.npz",
+      "sha256": "92c71efab067a57497c62b9705da2015fa1f88ca44079340698b6ae26c6c2a12"
+    },
+    {
+      "window": "compare_16920_BTCUSDT",
+      "file": "2be31fcaaf30c7858b451c0a.npz",
+      "sha256": "8ca079bb1f993cf92c577e2818b40fe2adb1a0dcf97c51af8ca6787c9cf0c447"
+    },
+    {
+      "window": "compare_16920_ETHUSDT",
+      "file": "502d15075c405eb5edcdb216.npz",
+      "sha256": "0406e23e8342ad4c0643adc7e9908b7d603fa44401896bf2fe8d823c30737b77"
+    },
+    {
+      "window": "compare_16920_PAXGUSDT",
+      "file": "fdbb226251b23754040c8ae4.npz",
+      "sha256": "615af9e40b8d312d0c3c6ed88a0dd8a97afb87d380e5f9b94e5475f668285b0c"
+    },
+    {
+      "window": "compare_17040_BTCUSDT",
+      "file": "a0f6e493708c351ef7b6049c.npz",
+      "sha256": "f17e3d3c9d49f0336207d85c0111413cd8823a0c84a60105f7ed3cb6850f8e46"
+    },
+    {
+      "window": "compare_17040_ETHUSDT",
+      "file": "54ebbf94c0408788775da6d5.npz",
+      "sha256": "c1d16f45c26a9cb95431352d91dd1d471faadd8dcfa3dec583f9f8bb72d313fc"
+    },
+    {
+      "window": "compare_17040_PAXGUSDT",
+      "file": "42587aa77866c4a88ebf106c.npz",
+      "sha256": "771bd92da5d0def771625a9733a45a83de3b920c7d6cb5f2341f4c8098220c18"
+    },
+    {
+      "window": "compare_17160_BTCUSDT",
+      "file": "a63d10e09f72b2a4105b1fb6.npz",
+      "sha256": "797116acfef1c89b45fc71ebadd1b88e067ad4600656d18543218cee860c4e67"
+    },
+    {
+      "window": "compare_17160_ETHUSDT",
+      "file": "87101aaeeb68fcc37c9c1bf9.npz",
+      "sha256": "2a8ed7da355f70064a3936d70f499cc761891f886ec39fdae6a921bfcb9af418"
+    },
+    {
+      "window": "compare_17160_PAXGUSDT",
+      "file": "151915188de00745b8d8fad3.npz",
+      "sha256": "fa52534d5272a6a4b8e4d0c040dab296839b8bfa5888b8e221249a98c9ccdd8e"
+    },
+    {
+      "window": "compare_17280_BTCUSDT",
+      "file": "4ae42e057bd2d0793f7d39e5.npz",
+      "sha256": "8147b2d793fc91579b3ea777f0f966cbcb06098651a4e4b067d0b4b7fa6cb989"
+    },
+    {
+      "window": "compare_17280_ETHUSDT",
+      "file": "95aadba0e7b1bc4816aaadf7.npz",
+      "sha256": "385d6c0e839a3d410558e8d8912570dbc390b56455a0e4ae8f152e16f2bd2927"
+    },
+    {
+      "window": "compare_17280_PAXGUSDT",
+      "file": "a95fcb965961dfedad912e0b.npz",
+      "sha256": "dc1d92fd6b895c00b97dc8bac8330f1c0970f65728c450bb6707697fce395c1d"
+    },
+    {
+      "window": "compare_17400_BTCUSDT",
+      "file": "40b38aa92c22c7cd5d8d7d7f.npz",
+      "sha256": "932ee713accaff8ef97806a1e0dc3813791b54607a4bf992771d040ebc08f9f6"
+    },
+    {
+      "window": "compare_17400_ETHUSDT",
+      "file": "b1de7daf4160d1c8b4dcaa29.npz",
+      "sha256": "348e991823d4d44bb44bf63d56ab02397d555311acbbc697829591b81e8ad6bc"
+    },
+    {
+      "window": "compare_17400_PAXGUSDT",
+      "file": "229ea45d5c174e950ce86fd3.npz",
+      "sha256": "c90b294320f286376db16147401ac6d98ba78d0f862f6dcbda91856c9e5c1881"
+    }
+  ]
+}

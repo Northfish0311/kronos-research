@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "source_sha256": "6a3a292e95e0feeeb4228d3a44840fb5816e102657fdbe1e2979d70b32a54351",
+  "plan_sha256": "15aee85b7d33ed9a630bea9fa1ffb5f6986ef1faadbd9970589697487dfa2317",
+  "rows": 220,
+  "median_training_spread": {
+    "24": 0.007656753564933145,
+    "120": 0.010306213268088983
+  },
+  "paper_runs": 16,
+  "max_paper_equity_difference": 1.4510614931850796e-13,
+  "files": {
+    "uncertainty_rows.csv": "3167af071946e5073571196617913b8df1fb5624780dac3b76dae4ee6911568d",
+    "uncertainty_summary.csv": "a865235b74f9e26e6a215de44a3fc848dc8807d6705d5b8471f82c08e916a7a5",
+    "uncertainty_paper.csv": "a82b3b3b11ef699d671f96491f44a1d4a874e95676b7ab0d26be212f50896a76",
+    "uncertainty_timing.csv": "8221c7145c1e54da82afb7828abd78a859d7b224477175697ab347446e7c65ef",
+    "uncertainty_timing.json": "3fac4bd1c4af8e824987c33d9cd1caface1cc0a68824b3669a6ddedea1f8f14a"
+  }
+}

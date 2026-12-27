@@ -1,0 +1,21 @@
+{
+  "revision": "9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7",
+  "months": 24,
+  "sides": {
+    "bid": 1013722,
+    "ask": 1013723
+  },
+  "first": "2024-10-01 00:00:00+00:00",
+  "last": "2026-09-30 23:59:00+00:00",
+  "matched": 1013722,
+  "unpaired": 1,
+  "invalid_ohlc": 0,
+  "audit_count_mismatches": 0,
+  "crossed_open_or_close": 0,
+  "hours_with_rows": 16896,
+  "hours_with_fewer_than_60_pairs": 8,
+  "both_sides_constant_hours": 5072,
+  "saturday_constant_hours": 2088,
+  "hourly_hash": "1b19f39f6ca4726fe3468af864c8fcff2f01f28ee0903f5faa258409a3d786ca",
+  "note": "Community snapshot only. Missing or static sessions not filled or interpreted as trades. No XAU forecast."
+}

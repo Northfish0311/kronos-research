@@ -1,0 +1,35 @@
+{
+  "created": "2026-12-27",
+  "task": "Freeze a new BTC/ETH paper-only forward forecast after completed retrospective comparisons.",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "source": "https://data-api.binance.vision/api/v3/klines",
+  "server_time": "https://data-api.binance.vision/api/v3/time",
+  "cutoff_rule": "Use serverTime floored to UTC hour as first unobserved hour. Fetch from 2026-12-22 02:00 UTC inclusive to cutoff exclusive, compare the ten-hour overlap with frozen extension. Keep closed bars only and verify no gaps.",
+  "lookback": 400,
+  "horizon": 120,
+  "sample_count": 64,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "seed": "First 8 hexadecimal digits of SHA256(asset + str(last_context_timestamp) + protocol_seed_20261102)",
+  "model": "NeoQuasar/Kronos-mini",
+  "tokenizer": "NeoQuasar/Kronos-Tokenizer-2k",
+  "model_sha256": "a7d5f37e2e9fbd9891f7d7d4f72574512dd1f704fee14223e0a8cd0fbf54197c",
+  "tokenizer_sha256": "b97ec46b3b72160509e289183eaf7bdf5f0dac5bb9b49522f6d46638a99a8717",
+  "calibration": "Frozen five 24-hour segments from selection.json: 0.50, 0.85, 0.75, 0.80, 0.50",
+  "comparisons": "Flat last price, frozen calibrated Kronos, fixed earlier ridge all-factor model, equally weighted Kronos/feature forecast, and 75%-sample-up diagnostic filter. No trading or claims of calibrated sample probabilities.",
+  "pinned": {
+    "protocol": "5e3397b07486849ab965818ab331dba99ad477e964edbc0c7d595012d570420e",
+    "selection": "b2a2b0acd6d6473a8c0999cb87e22c1d56c6c7bd2a86a6af1d8c36ba740bceff",
+    "old_btc": "33eb27f4762a4ccdef6dcbc41b2551a5a28183d57eb951947adcbf694b4352ff",
+    "old_eth": "35268f2a652f39b7aadfdf2e5f8240c3b00e66a3b9c44d19a27d15f4332bc121",
+    "extension_btc": "b64d60445a01b4398d9ea6dd24c884a062331e1a051b1d6c56f00d1530419fae",
+    "extension_eth": "9e845966a912b19a769d2733c6d02c9184672d16d57771874f7bbf2fec95a79b",
+    "factor_coefficients": "e7457fd2e8ca21adb25d9e8bf011bc5641e217ec2388c77dac80dd64a1129aa5",
+    "factor_report": "dbf29eaa5828ead06938097c15432c155e6da927d87266adeb0b102513920577",
+    "interval_calibration": "4ed58c5f0ae97390aa309d3890e328374424c9b949c3eacfb04728086f48abc9"
+  },
+  "note": "Outcomes are unknown at forecast time. Score only after 120h maturity. XAU/USD has no current verified quote source in this local dataset and is outside this run."
+}

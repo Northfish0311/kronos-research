@@ -1,0 +1,355 @@
+{
+  "revision": "9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7",
+  "files": [
+    {
+      "file": "bid_m1_file_audit.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/bid_m1_file_audit.csv",
+      "bytes": 28299,
+      "sha256": "ec3cef87b79c08c6b4f63518506b2cdf28c25742e4d2ac4fde9da56cdc2511e6",
+      "git_blob": "be8ea11e5ffb4ff012afc860b781ce3b323b2f8b"
+    },
+    {
+      "file": "ask_m1_file_audit.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/ask_m1_file_audit.csv",
+      "bytes": 28299,
+      "sha256": "43bd50ec67924fe21ae52508a9a0e06674a335ffe8e8444758196afef71b2869",
+      "git_blob": "bffdad2b8f3e73847fc54d91f0eee2224f2fe30a"
+    },
+    {
+      "file": "xauusd_bid_m1_2024_10.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2024_10.csv",
+      "bytes": 2231815,
+      "sha256": "7eaccb67908ef0ce451a230ee9e723cd2ed3e618f8e1ca9eb8148fc4457cd6d7",
+      "git_blob": "ab734d9cea86c2441b2592e6aa0537829bd093f5"
+    },
+    {
+      "file": "xauusd_ask_m1_2024_10.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2024_10.csv",
+      "bytes": 2231886,
+      "sha256": "cc4bff8d23b27fff6593d76be10d17261f8a90b7114fda06264f04875e1fa1f8",
+      "git_blob": "3f504476f60eb301cb11b3489363845f2ca348d5"
+    },
+    {
+      "file": "xauusd_bid_m1_2024_11.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2024_11.csv",
+      "bytes": 2159626,
+      "sha256": "8bdd99624cdebcc843d41420bbced1e57f91d9bebeb42279b85e6c9450232f8f",
+      "git_blob": "4fe07a39a96512d4264202d4817fafedb3b97e79"
+    },
+    {
+      "file": "xauusd_ask_m1_2024_11.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2024_11.csv",
+      "bytes": 2159625,
+      "sha256": "3642dfbbb823ecc6c0d5807c2ec6f0bec7892ef960fa45d54f6a641cd8ebaae5",
+      "git_blob": "7b82e0d81d971ef90aed91d40caab580ea123202"
+    },
+    {
+      "file": "xauusd_bid_m1_2024_12.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2024_12.csv",
+      "bytes": 2231444,
+      "sha256": "c086505bd4ae2f98095bae1c80e6b80ade803ae8f56de6e558e37a0153f967cd",
+      "git_blob": "a5a219ccee1e3808593f349a56274d6242fe31dd"
+    },
+    {
+      "file": "xauusd_ask_m1_2024_12.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2024_12.csv",
+      "bytes": 2231168,
+      "sha256": "b824face3d3e7f7dbf780d75d9a6081d82e5e9b26e1b5dfc403195a75df7c335",
+      "git_blob": "968296820377aa553ef831cf7faf17dfacf227a8"
+    },
+    {
+      "file": "xauusd_bid_m1_2025_01.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2025_01.csv",
+      "bytes": 2231746,
+      "sha256": "4596e50b3fb203e12a9eee24942e0d22db8a2e409b71f9546a1e6ee6f80233a0",
+      "git_blob": "f0211e901b6f8b26996ba1a48aeba73f599bd5fe"
+    },
+    {
+      "file": "xauusd_ask_m1_2025_01.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2025_01.csv",
+      "bytes": 2231840,
+      "sha256": "b8c99a0e1b2f40c0eb8348364ca22b4c81ae395baf43547bec16e7ca41163617",
+      "git_blob": "0c4259264dc500f708afb8d4d1e6957784905828"
+    },
+    {
+      "file": "xauusd_bid_m1_2025_02.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2025_02.csv",
+      "bytes": 2015844,
+      "sha256": "59c6380fcccc11883f74d09bbc3fc7cddf093d0e8c00e8d6826cf19fe7350e58",
+      "git_blob": "e3beb3def6e2502975046d07f43db777604110b2"
+    },
+    {
+      "file": "xauusd_ask_m1_2025_02.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2025_02.csv",
+      "bytes": 2015501,
+      "sha256": "7f6c9348a43b99fadd6e8304d9c15108d14a328451b028353d52a7fa6ba0e355",
+      "git_blob": "7f79e223bd3aa7eced38c40ce4878894cfb63b52"
+    },
+    {
+      "file": "xauusd_bid_m1_2025_03.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2025_03.csv",
+      "bytes": 2231490,
+      "sha256": "24b0bfbf3baa5d2bd314cb081a78835b182e1bb410d916e47479a780618874cb",
+      "git_blob": "fefe437f1f5b7565ca3cf10c10c60a63edf527ef"
+    },
+    {
+      "file": "xauusd_ask_m1_2025_03.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2025_03.csv",
+      "bytes": 2231659,
+      "sha256": "4351c24c8855c0d644cf26d2060befda3d48aaccb3aa5cb51351852ad4a5f455",
+      "git_blob": "722fb80a08dbd2dd752fd4db98143d3584dbec52"
+    },
+    {
+      "file": "xauusd_bid_m1_2025_04.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2025_04.csv",
+      "bytes": 2159648,
+      "sha256": "4e2364e526b266b788b7e980902e9e457653357b58ad5d9caff17814e4bce832",
+      "git_blob": "aff4975ce8522f28951940db2daff3f36d5b3155"
+    },
+    {
+      "file": "xauusd_ask_m1_2025_04.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2025_04.csv",
+      "bytes": 2159651,
+      "sha256": "5b5297933a1f21fd1b69054e3e88c8694180bd2d8d540b1dcac64bde7a2f2ce8",
+      "git_blob": "a7a1b04849f88708aea270fd5ba09588bc7b435a"
+    },
+    {
+      "file": "xauusd_bid_m1_2025_05.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2025_05.csv",
+      "bytes": 2231564,
+      "sha256": "d0f3a257cf9f9259d4ccc8b3a9525cfeed0413e281bb31521263d69d0aca2be0",
+      "git_blob": "6470db6ad153edb9bffd41660d0ae9b4370e4662"
+    },
+    {
+      "file": "xauusd_ask_m1_2025_05.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2025_05.csv",
+      "bytes": 2231488,
+      "sha256": "ed917c8a50ec2df090f0ad47b0fe4c619677ac99502535ecc5bada44a4d52964",
+      "git_blob": "757914bda7c25b568976f55fca615e180d3e75a4"
+    },
+    {
+      "file": "xauusd_bid_m1_2025_06.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2025_06.csv",
+      "bytes": 2159802,
+      "sha256": "2440bcdc23708b6dcaea4e0d2cc8cab57b373dc5be3c287fc8086e82ee84d44e",
+      "git_blob": "b21e4764f19340da04b524f228264ff907d818f0"
+    },
+    {
+      "file": "xauusd_ask_m1_2025_06.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2025_06.csv",
+      "bytes": 2160025,
+      "sha256": "cc27d092f39c0a8b8bc3c2dedc610512e4baab278c2610d8536495c9ff695498",
+      "git_blob": "06a264ccf5b942c88c3a371956fd2ff0c31b219c"
+    },
+    {
+      "file": "xauusd_bid_m1_2025_07.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2025_07.csv",
+      "bytes": 2231995,
+      "sha256": "865435434eedc5fec42bd94bce881847be253092e44975228ce2e70959b47434",
+      "git_blob": "f832021fb3a42d7299830d5420c241d75977293d"
+    },
+    {
+      "file": "xauusd_ask_m1_2025_07.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2025_07.csv",
+      "bytes": 2231980,
+      "sha256": "a2727bb46f33ba513dea432733dba270eacf74b3a7d92587658e13eeade29ee0",
+      "git_blob": "2d738d2202e18537895b3d700f68ad888cc759ae"
+    },
+    {
+      "file": "xauusd_bid_m1_2025_08.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2025_08.csv",
+      "bytes": 2231992,
+      "sha256": "eceee53a978775a2d7dab296a521890ff792d2cd426e7ba5eb094b63c97b83a5",
+      "git_blob": "57eb33cd0e3216612f20bdd24ffcb380a8950fb6"
+    },
+    {
+      "file": "xauusd_ask_m1_2025_08.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2025_08.csv",
+      "bytes": 2232004,
+      "sha256": "daa9ac2636ff4bf3f36a2b17cdee9888a2ba4d0a2f0d1029d7c1b17d28128b82",
+      "git_blob": "669b0f2b41f6180827facbcd33b1c30c231562d6"
+    },
+    {
+      "file": "xauusd_bid_m1_2025_09.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2025_09.csv",
+      "bytes": 2159764,
+      "sha256": "56855187ac9d16e19e422a76c198dde83be9f0be15c87e25d7561d1d7c5cd305",
+      "git_blob": "d9d02b8459d59e624fb10eaf5ee8eed3c8e71a32"
+    },
+    {
+      "file": "xauusd_ask_m1_2025_09.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2025_09.csv",
+      "bytes": 2159933,
+      "sha256": "f7a1ab14912dbe828213dfb4c9bdd8f5ddece7633a0a459161c730347ea18fc4",
+      "git_blob": "c349a56f02eb55270fb871376fa1d7b03f2b6331"
+    },
+    {
+      "file": "xauusd_bid_m1_2025_10.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2025_10.csv",
+      "bytes": 2231779,
+      "sha256": "ead56d0f295b545c8e291b4ef88a1fdd6e232b1a0fa0839051cbfb9135fa02b7",
+      "git_blob": "2abab9482acf9a1612d2270a8c154ef29d7cfa76"
+    },
+    {
+      "file": "xauusd_ask_m1_2025_10.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2025_10.csv",
+      "bytes": 2231896,
+      "sha256": "4087af9a8d7b20c7d034c22b351c2f240e1940d80dd7a7dda28b401430158381",
+      "git_blob": "420cae63b4b9923588ed0e213a92e8c86304cc7f"
+    },
+    {
+      "file": "xauusd_bid_m1_2025_11.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2025_11.csv",
+      "bytes": 2159800,
+      "sha256": "0a4ad6343d60a96c78d5b72b1cf8386c9772617c500e4e5fbe3f38abc2229666",
+      "git_blob": "d352855e8e795e8b63bd0061fe49bf36976bbe14"
+    },
+    {
+      "file": "xauusd_ask_m1_2025_11.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2025_11.csv",
+      "bytes": 2159965,
+      "sha256": "fd5e83f9cace8b41fe82d5b458d85d82205902ba3bd75a2653d053611456cbf1",
+      "git_blob": "9bd64f838c2b2298d90349d2cd7362b788036d40"
+    },
+    {
+      "file": "xauusd_bid_m1_2025_12.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2025_12.csv",
+      "bytes": 2231857,
+      "sha256": "92936e9e939434985ba0928cafbd8c2a248fd1c0f60371b36d3260d6481773fd",
+      "git_blob": "48b6a35faefba150cc05b7bf9ae849e90af2b3d5"
+    },
+    {
+      "file": "xauusd_ask_m1_2025_12.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2025_12.csv",
+      "bytes": 2231993,
+      "sha256": "0993e6f3ef6e5aeb70c965e5c23f4ee285721c9d7b4a1f70a206d09505465790",
+      "git_blob": "f01c42dedbabc07a312bda031366ed5a37694b89"
+    },
+    {
+      "file": "xauusd_bid_m1_2026_01.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2026_01.csv",
+      "bytes": 2231894,
+      "sha256": "906ee499bcc0236a6b6cb74ecd6c382ccf435d989a779833952a5c2fbe4ea3fe",
+      "git_blob": "e94768e8723896c4564085d308bff773384b0b0d"
+    },
+    {
+      "file": "xauusd_ask_m1_2026_01.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2026_01.csv",
+      "bytes": 2231944,
+      "sha256": "b3dc4193328b2c61d44a5de8fd47f437d7e98349a978b64d72d7d57f8dfec89c",
+      "git_blob": "21e40134678174476f9070cc36d99b2abff23d6f"
+    },
+    {
+      "file": "xauusd_bid_m1_2026_02.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2026_02.csv",
+      "bytes": 2015873,
+      "sha256": "c58121aa702a061a62ca9ef976f682a613231c5b422e820491d121d347a6d7c9",
+      "git_blob": "7a4190c519c665e9b0381a72e1ce2763a7759c11"
+    },
+    {
+      "file": "xauusd_ask_m1_2026_02.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2026_02.csv",
+      "bytes": 2015990,
+      "sha256": "a3985eb8a8236bcdecf25ec2541c3cdac1e2ff8e2266fc30e78ddd58253f28a6",
+      "git_blob": "05572e3993ec7af48aea1570d74ce4b43f8a7167"
+    },
+    {
+      "file": "xauusd_bid_m1_2026_03.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2026_03.csv",
+      "bytes": 2231933,
+      "sha256": "6f1fa7f0497d74ec053755624e9455d7ab50b0a03d1b712504b48f8690af8dab",
+      "git_blob": "68e025d16d184b12a78505a30efc05564f6b5d2b"
+    },
+    {
+      "file": "xauusd_ask_m1_2026_03.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2026_03.csv",
+      "bytes": 2231956,
+      "sha256": "670a2dfc1f010661b9a435c78c9c093f7e48d8a777892619d3b84bc3a2a5e173",
+      "git_blob": "57d768e40ffb53d7f14d45f6ecb87010191a9ba9"
+    },
+    {
+      "file": "xauusd_bid_m1_2026_04.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2026_04.csv",
+      "bytes": 2159984,
+      "sha256": "a976ab5b2511e79a87b6aaffb75d8b04b5295d7085240668faecae0f577aa721",
+      "git_blob": "ffe75abc4fda834b9368c7b25687e4e0f2e1baec"
+    },
+    {
+      "file": "xauusd_ask_m1_2026_04.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2026_04.csv",
+      "bytes": 2159982,
+      "sha256": "95e5a5fd9dd9ad37bbc162bc67e4e92c44a87ef1f298ecedbf5ef37cc6c36091",
+      "git_blob": "27cc91ab3944eb320a926503889d85b4317d997f"
+    },
+    {
+      "file": "xauusd_bid_m1_2026_05.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2026_05.csv",
+      "bytes": 2231990,
+      "sha256": "25398f20bce21bef289fe8321808488ef6165996064f38fab3f44f488dfd5bbd",
+      "git_blob": "7adc7eb29dff4fef02784d16c670a7ca5ddfb52f"
+    },
+    {
+      "file": "xauusd_ask_m1_2026_05.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2026_05.csv",
+      "bytes": 2232014,
+      "sha256": "af9b1efcce3ede8f01c0b27806f0886419c784fa2d0feb5446e680beb53cca33",
+      "git_blob": "a674e93c59967a5e9a8a83a24a7affb89600da4a"
+    },
+    {
+      "file": "xauusd_bid_m1_2026_06.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2026_06.csv",
+      "bytes": 1823951,
+      "sha256": "32498557a57cffbc80134be81755f89bb55d95aed6037e95fad259c10a52b284",
+      "git_blob": "3ffcf63c7fe50aa0eb20830f70316231d71b8c8a"
+    },
+    {
+      "file": "xauusd_ask_m1_2026_06.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2026_06.csv",
+      "bytes": 1823944,
+      "sha256": "e87bc45b471716a16c9849d07f32d7ca4c2267d5340e06575ddeb157ea34429f",
+      "git_blob": "c75fbc087c1fcccd9e5e59db7d98ff41b7e8ea49"
+    },
+    {
+      "file": "xauusd_bid_m1_2026_07.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2026_07.csv",
+      "bytes": 1886898,
+      "sha256": "1861d23f4edbaa9cc5c5ca2bd419c9a7d54ef60299a75c5d4e8e8681bd308286",
+      "git_blob": "0c992d59888d6ba032793570b7ccb2ded0d0407d"
+    },
+    {
+      "file": "xauusd_ask_m1_2026_07.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2026_07.csv",
+      "bytes": 1886953,
+      "sha256": "8dfba3b5b078cd3e5fbc0d6b946c3e6be34372a170bbbd50251ebd2299314f81",
+      "git_blob": "4eeec64cf4f74ead2e912f5326d0135b69d89408"
+    },
+    {
+      "file": "xauusd_bid_m1_2026_08.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2026_08.csv",
+      "bytes": 1688690,
+      "sha256": "c30aaf883329b0989c0dd0f5f3fb484be8edd9b222b5c5b8f0e84d97234005ee",
+      "git_blob": "bbc0ec334863388d6d6230a032eec52fc0381c2c"
+    },
+    {
+      "file": "xauusd_ask_m1_2026_08.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2026_08.csv",
+      "bytes": 1688832,
+      "sha256": "a1fe57ffa6c9451a5e42ba5347b4ce4e268eb127f0502602815aa3d83ab30459",
+      "git_blob": "8c1b3f514c58878098968b4695b0875115e4f6ab"
+    },
+    {
+      "file": "xauusd_bid_m1_2026_09.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/bid/m1/xauusd_bid_m1_2026_09.csv",
+      "bytes": 1510129,
+      "sha256": "09cc828da25ee817719c3fb5b3be22058f62d6f7b991ca00f7102a381953e325",
+      "git_blob": "5384b8ee82dabee67fe9f10ac2693ccb4d298ff0"
+    },
+    {
+      "file": "xauusd_ask_m1_2026_09.csv",
+      "url": "https://raw.githubusercontent.com/kevingtlin/Market-Data-Lab/9d19afba6e1a1c2f9c4fbe85cb2fcf2778584dc7/xauusd/ask/m1/xauusd_ask_m1_2026_09.csv",
+      "bytes": 1510227,
+      "sha256": "697c9079a8ed80eb2716604f27900e4352206db0a62847510530efdcfaf3645d",
+      "git_blob": "25af18907731147c1d8696e88b98332aba5c3cf0"
+    }
+  ]
+}

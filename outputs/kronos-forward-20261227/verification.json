@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "plan_sha256": "635dd998dec7ca2360d96abca5880464ca54b91df5ecc5d70bb4f4736496771c",
+  "snapshot_sha256": "a4e65248968a2ad027e38c341ffe82da10da22a70c0d0298e8e4c41f9cbd4052",
+  "context_checks": {
+    "BTCUSDT": {
+      "overlap_rows": 10,
+      "new_closed_bars": 112,
+      "first_new_utc": "2026-12-22 12:00:00+00:00",
+      "last_closed_open_utc": "2026-12-27 03:00:00+00:00",
+      "full_rows": 18832,
+      "file_sha256": "c2f17b2258ded2ce4b1f21d3a176bef16fd38b8b8aa6e415d623bd80fcaf9d89"
+    },
+    "ETHUSDT": {
+      "overlap_rows": 10,
+      "new_closed_bars": 112,
+      "first_new_utc": "2026-12-22 12:00:00+00:00",
+      "last_closed_open_utc": "2026-12-27 03:00:00+00:00",
+      "full_rows": 18832,
+      "file_sha256": "d65834225e77b77185fee9dcd568508635c8c520cf2b5e2d4a2e460d918a1933"
+    }
+  },
+  "forecast_issued_utc": "2026-12-27 04:00:00+00:00",
+  "forecast_due_utc": "2027-01-01 04:00:00+00:00",
+  "model_parity": {
+    "passed": true,
+    "steps": 5,
+    "start_length": 400,
+    "max_logit_error_s1": 7.62939453125e-06,
+    "max_logit_error_s2": 1.049041748046875e-05
+  },
+  "source_sha256": "dd073d47da621dacfa190ced82f84919c5a28e20a0eeec78ee6110379a5e2fcc",
+  "files": {
+    "BTCUSDT_context_data.csv": "c2f17b2258ded2ce4b1f21d3a176bef16fd38b8b8aa6e415d623bd80fcaf9d89",
+    "BTCUSDT_raw.json": "39c22e11f53baadb0a007bf8d520fa835ef3db6f596a6ea9e119b9f900fdc474",
+    "BTCUSDT_samples.npz": "f9095c8f98073c838ae9c2ec51572c69704db5d86a5d0b2c5dce0eaa042a2621",
+    "ETHUSDT_context_data.csv": "d65834225e77b77185fee9dcd568508635c8c520cf2b5e2d4a2e460d918a1933",
+    "ETHUSDT_raw.json": "6e6b536a29cc2774eac0ae66af5f0a4078bb61dcf26eabee233b7defd46d3bf8",
+    "ETHUSDT_samples.npz": "de45bee5b0f87b805a728346f44072741e6af5d1c4625b971bd7fcf727eb3250",
+    "forecast_manifest.json": "7863f99e13e11d3a221d7de4dab5287de021269fb12b0143a22d56f1c7e19f01",
+    "forecast_paths.csv": "f239e0de78812ab4a516dd584394976746c29411a66304c98b7ceb031ab58941",
+    "plan.json": "635dd998dec7ca2360d96abca5880464ca54b91df5ecc5d70bb4f4736496771c",
+    "snapshot.json": "a4e65248968a2ad027e38c341ffe82da10da22a70c0d0298e8e4c41f9cbd4052"
+  },
+  "paper_only": true,
+  "real_orders": 0
+}

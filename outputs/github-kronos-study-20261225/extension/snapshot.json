@@ -1,0 +1,33 @@
+{
+  "venue": "https://data-api.binance.vision",
+  "server_time_ms": 1798164293607,
+  "start": "2026-11-02 12:00:00+00:00",
+  "cutoff": "2026-12-22 12:00:00+00:00",
+  "plan_sha256": "fb3abfc3458cafb2e53ef4a5b48dc4ff3d666aa2566fcfd519c911c3b456b544",
+  "assets": {
+    "BTCUSDT": {
+      "symbol": "BTCUSDT",
+      "source": "https://data-api.binance.vision/api/v3/klines",
+      "start_inclusive": "2026-11-02 12:00:00+00:00",
+      "end_exclusive": "2026-12-22 12:00:00+00:00",
+      "last_open": "2026-12-22 11:00:00+00:00",
+      "rows": 1200,
+      "file": "BTCUSDT.csv",
+      "sha256": "b64d60445a01b4398d9ea6dd24c884a062331e1a051b1d6c56f00d1530419fae",
+      "amount": "Actual quote-asset traded volume from Binance field 7; USDT",
+      "instrument": "Binance spot crypto/USDT"
+    },
+    "ETHUSDT": {
+      "symbol": "ETHUSDT",
+      "source": "https://data-api.binance.vision/api/v3/klines",
+      "start_inclusive": "2026-11-02 12:00:00+00:00",
+      "end_exclusive": "2026-12-22 12:00:00+00:00",
+      "last_open": "2026-12-22 11:00:00+00:00",
+      "rows": 1200,
+      "file": "ETHUSDT.csv",
+      "sha256": "9e845966a912b19a769d2733c6d02c9184672d16d57771874f7bbf2fec95a79b",
+      "amount": "Actual quote-asset traded volume from Binance field 7; USDT",
+      "instrument": "Binance spot crypto/USDT"
+    }
+  }
+}

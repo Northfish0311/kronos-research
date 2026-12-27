@@ -1,0 +1,1336 @@
+{
+  "version": 1,
+  "lookback": 400,
+  "horizon": 120,
+  "sample_count": 64,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "seed": 20261102,
+  "window_counts_per_asset": {
+    "calibration": 24,
+    "validation": 6,
+    "test": 18
+  },
+  "data_start": "2024-11-02 12:00:00+00:00",
+  "data_end_exclusive": "2026-11-02 12:00:00+00:00",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "data_hashes": {
+    "BTCUSDT": "33eb27f4762a4ccdef6dcbc41b2551a5a28183d57eb951947adcbf694b4352ff",
+    "ETHUSDT": "35268f2a652f39b7aadfdf2e5f8240c3b00e66a3b9c44d19a27d15f4332bc121",
+    "PAXGUSDT": "2f47290c7fe27903ab054bee00da9781929eda80ae9c45eec597f65cd55ed43c"
+  },
+  "amount": "actual_quote_volume",
+  "windows": [
+    {
+      "id": "calibration_400_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 400,
+      "context_start": "2024-11-02 12:00:00+00:00",
+      "anchor_open": "2024-11-19 03:00:00+00:00",
+      "issued_at": "2024-11-19 04:00:00+00:00",
+      "target_end_exclusive": "2024-11-24 04:00:00+00:00"
+    },
+    {
+      "id": "calibration_400_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 400,
+      "context_start": "2024-11-02 12:00:00+00:00",
+      "anchor_open": "2024-11-19 03:00:00+00:00",
+      "issued_at": "2024-11-19 04:00:00+00:00",
+      "target_end_exclusive": "2024-11-24 04:00:00+00:00"
+    },
+    {
+      "id": "calibration_951_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 951,
+      "context_start": "2024-11-25 11:00:00+00:00",
+      "anchor_open": "2024-12-12 02:00:00+00:00",
+      "issued_at": "2024-12-12 03:00:00+00:00",
+      "target_end_exclusive": "2024-12-17 03:00:00+00:00"
+    },
+    {
+      "id": "calibration_951_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 951,
+      "context_start": "2024-11-25 11:00:00+00:00",
+      "anchor_open": "2024-12-12 02:00:00+00:00",
+      "issued_at": "2024-12-12 03:00:00+00:00",
+      "target_end_exclusive": "2024-12-17 03:00:00+00:00"
+    },
+    {
+      "id": "calibration_1502_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 1502,
+      "context_start": "2024-12-18 10:00:00+00:00",
+      "anchor_open": "2025-01-04 01:00:00+00:00",
+      "issued_at": "2025-01-04 02:00:00+00:00",
+      "target_end_exclusive": "2025-01-09 02:00:00+00:00"
+    },
+    {
+      "id": "calibration_1502_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 1502,
+      "context_start": "2024-12-18 10:00:00+00:00",
+      "anchor_open": "2025-01-04 01:00:00+00:00",
+      "issued_at": "2025-01-04 02:00:00+00:00",
+      "target_end_exclusive": "2025-01-09 02:00:00+00:00"
+    },
+    {
+      "id": "calibration_2053_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 2053,
+      "context_start": "2025-01-10 09:00:00+00:00",
+      "anchor_open": "2025-01-27 00:00:00+00:00",
+      "issued_at": "2025-01-27 01:00:00+00:00",
+      "target_end_exclusive": "2025-02-01 01:00:00+00:00"
+    },
+    {
+      "id": "calibration_2053_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 2053,
+      "context_start": "2025-01-10 09:00:00+00:00",
+      "anchor_open": "2025-01-27 00:00:00+00:00",
+      "issued_at": "2025-01-27 01:00:00+00:00",
+      "target_end_exclusive": "2025-02-01 01:00:00+00:00"
+    },
+    {
+      "id": "calibration_2605_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 2605,
+      "context_start": "2025-02-02 09:00:00+00:00",
+      "anchor_open": "2025-02-19 00:00:00+00:00",
+      "issued_at": "2025-02-19 01:00:00+00:00",
+      "target_end_exclusive": "2025-02-24 01:00:00+00:00"
+    },
+    {
+      "id": "calibration_2605_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 2605,
+      "context_start": "2025-02-02 09:00:00+00:00",
+      "anchor_open": "2025-02-19 00:00:00+00:00",
+      "issued_at": "2025-02-19 01:00:00+00:00",
+      "target_end_exclusive": "2025-02-24 01:00:00+00:00"
+    },
+    {
+      "id": "calibration_3156_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 3156,
+      "context_start": "2025-02-25 08:00:00+00:00",
+      "anchor_open": "2025-03-13 23:00:00+00:00",
+      "issued_at": "2025-03-14 00:00:00+00:00",
+      "target_end_exclusive": "2025-03-19 00:00:00+00:00"
+    },
+    {
+      "id": "calibration_3156_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 3156,
+      "context_start": "2025-02-25 08:00:00+00:00",
+      "anchor_open": "2025-03-13 23:00:00+00:00",
+      "issued_at": "2025-03-14 00:00:00+00:00",
+      "target_end_exclusive": "2025-03-19 00:00:00+00:00"
+    },
+    {
+      "id": "calibration_3707_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 3707,
+      "context_start": "2025-03-20 07:00:00+00:00",
+      "anchor_open": "2025-04-05 22:00:00+00:00",
+      "issued_at": "2025-04-05 23:00:00+00:00",
+      "target_end_exclusive": "2025-04-10 23:00:00+00:00"
+    },
+    {
+      "id": "calibration_3707_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 3707,
+      "context_start": "2025-03-20 07:00:00+00:00",
+      "anchor_open": "2025-04-05 22:00:00+00:00",
+      "issued_at": "2025-04-05 23:00:00+00:00",
+      "target_end_exclusive": "2025-04-10 23:00:00+00:00"
+    },
+    {
+      "id": "calibration_4259_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 4259,
+      "context_start": "2025-04-12 07:00:00+00:00",
+      "anchor_open": "2025-04-28 22:00:00+00:00",
+      "issued_at": "2025-04-28 23:00:00+00:00",
+      "target_end_exclusive": "2025-05-03 23:00:00+00:00"
+    },
+    {
+      "id": "calibration_4259_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 4259,
+      "context_start": "2025-04-12 07:00:00+00:00",
+      "anchor_open": "2025-04-28 22:00:00+00:00",
+      "issued_at": "2025-04-28 23:00:00+00:00",
+      "target_end_exclusive": "2025-05-03 23:00:00+00:00"
+    },
+    {
+      "id": "calibration_4810_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 4810,
+      "context_start": "2025-05-05 06:00:00+00:00",
+      "anchor_open": "2025-05-21 21:00:00+00:00",
+      "issued_at": "2025-05-21 22:00:00+00:00",
+      "target_end_exclusive": "2025-05-26 22:00:00+00:00"
+    },
+    {
+      "id": "calibration_4810_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 4810,
+      "context_start": "2025-05-05 06:00:00+00:00",
+      "anchor_open": "2025-05-21 21:00:00+00:00",
+      "issued_at": "2025-05-21 22:00:00+00:00",
+      "target_end_exclusive": "2025-05-26 22:00:00+00:00"
+    },
+    {
+      "id": "calibration_5361_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 5361,
+      "context_start": "2025-05-28 05:00:00+00:00",
+      "anchor_open": "2025-06-13 20:00:00+00:00",
+      "issued_at": "2025-06-13 21:00:00+00:00",
+      "target_end_exclusive": "2025-06-18 21:00:00+00:00"
+    },
+    {
+      "id": "calibration_5361_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 5361,
+      "context_start": "2025-05-28 05:00:00+00:00",
+      "anchor_open": "2025-06-13 20:00:00+00:00",
+      "issued_at": "2025-06-13 21:00:00+00:00",
+      "target_end_exclusive": "2025-06-18 21:00:00+00:00"
+    },
+    {
+      "id": "calibration_5913_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 5913,
+      "context_start": "2025-06-20 05:00:00+00:00",
+      "anchor_open": "2025-07-06 20:00:00+00:00",
+      "issued_at": "2025-07-06 21:00:00+00:00",
+      "target_end_exclusive": "2025-07-11 21:00:00+00:00"
+    },
+    {
+      "id": "calibration_5913_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 5913,
+      "context_start": "2025-06-20 05:00:00+00:00",
+      "anchor_open": "2025-07-06 20:00:00+00:00",
+      "issued_at": "2025-07-06 21:00:00+00:00",
+      "target_end_exclusive": "2025-07-11 21:00:00+00:00"
+    },
+    {
+      "id": "calibration_6464_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 6464,
+      "context_start": "2025-07-13 04:00:00+00:00",
+      "anchor_open": "2025-07-29 19:00:00+00:00",
+      "issued_at": "2025-07-29 20:00:00+00:00",
+      "target_end_exclusive": "2025-08-03 20:00:00+00:00"
+    },
+    {
+      "id": "calibration_6464_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 6464,
+      "context_start": "2025-07-13 04:00:00+00:00",
+      "anchor_open": "2025-07-29 19:00:00+00:00",
+      "issued_at": "2025-07-29 20:00:00+00:00",
+      "target_end_exclusive": "2025-08-03 20:00:00+00:00"
+    },
+    {
+      "id": "calibration_7015_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 7015,
+      "context_start": "2025-08-05 03:00:00+00:00",
+      "anchor_open": "2025-08-21 18:00:00+00:00",
+      "issued_at": "2025-08-21 19:00:00+00:00",
+      "target_end_exclusive": "2025-08-26 19:00:00+00:00"
+    },
+    {
+      "id": "calibration_7015_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 7015,
+      "context_start": "2025-08-05 03:00:00+00:00",
+      "anchor_open": "2025-08-21 18:00:00+00:00",
+      "issued_at": "2025-08-21 19:00:00+00:00",
+      "target_end_exclusive": "2025-08-26 19:00:00+00:00"
+    },
+    {
+      "id": "calibration_7566_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 7566,
+      "context_start": "2025-08-28 02:00:00+00:00",
+      "anchor_open": "2025-09-13 17:00:00+00:00",
+      "issued_at": "2025-09-13 18:00:00+00:00",
+      "target_end_exclusive": "2025-09-18 18:00:00+00:00"
+    },
+    {
+      "id": "calibration_7566_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 7566,
+      "context_start": "2025-08-28 02:00:00+00:00",
+      "anchor_open": "2025-09-13 17:00:00+00:00",
+      "issued_at": "2025-09-13 18:00:00+00:00",
+      "target_end_exclusive": "2025-09-18 18:00:00+00:00"
+    },
+    {
+      "id": "calibration_8118_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 8118,
+      "context_start": "2025-09-20 02:00:00+00:00",
+      "anchor_open": "2025-10-06 17:00:00+00:00",
+      "issued_at": "2025-10-06 18:00:00+00:00",
+      "target_end_exclusive": "2025-10-11 18:00:00+00:00"
+    },
+    {
+      "id": "calibration_8118_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 8118,
+      "context_start": "2025-09-20 02:00:00+00:00",
+      "anchor_open": "2025-10-06 17:00:00+00:00",
+      "issued_at": "2025-10-06 18:00:00+00:00",
+      "target_end_exclusive": "2025-10-11 18:00:00+00:00"
+    },
+    {
+      "id": "calibration_8669_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 8669,
+      "context_start": "2025-10-13 01:00:00+00:00",
+      "anchor_open": "2025-10-29 16:00:00+00:00",
+      "issued_at": "2025-10-29 17:00:00+00:00",
+      "target_end_exclusive": "2025-11-03 17:00:00+00:00"
+    },
+    {
+      "id": "calibration_8669_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 8669,
+      "context_start": "2025-10-13 01:00:00+00:00",
+      "anchor_open": "2025-10-29 16:00:00+00:00",
+      "issued_at": "2025-10-29 17:00:00+00:00",
+      "target_end_exclusive": "2025-11-03 17:00:00+00:00"
+    },
+    {
+      "id": "calibration_9220_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 9220,
+      "context_start": "2025-11-05 00:00:00+00:00",
+      "anchor_open": "2025-11-21 15:00:00+00:00",
+      "issued_at": "2025-11-21 16:00:00+00:00",
+      "target_end_exclusive": "2025-11-26 16:00:00+00:00"
+    },
+    {
+      "id": "calibration_9220_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 9220,
+      "context_start": "2025-11-05 00:00:00+00:00",
+      "anchor_open": "2025-11-21 15:00:00+00:00",
+      "issued_at": "2025-11-21 16:00:00+00:00",
+      "target_end_exclusive": "2025-11-26 16:00:00+00:00"
+    },
+    {
+      "id": "calibration_9772_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 9772,
+      "context_start": "2025-11-28 00:00:00+00:00",
+      "anchor_open": "2025-12-14 15:00:00+00:00",
+      "issued_at": "2025-12-14 16:00:00+00:00",
+      "target_end_exclusive": "2025-12-19 16:00:00+00:00"
+    },
+    {
+      "id": "calibration_9772_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 9772,
+      "context_start": "2025-11-28 00:00:00+00:00",
+      "anchor_open": "2025-12-14 15:00:00+00:00",
+      "issued_at": "2025-12-14 16:00:00+00:00",
+      "target_end_exclusive": "2025-12-19 16:00:00+00:00"
+    },
+    {
+      "id": "calibration_10323_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 10323,
+      "context_start": "2025-12-20 23:00:00+00:00",
+      "anchor_open": "2026-01-06 14:00:00+00:00",
+      "issued_at": "2026-01-06 15:00:00+00:00",
+      "target_end_exclusive": "2026-01-11 15:00:00+00:00"
+    },
+    {
+      "id": "calibration_10323_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 10323,
+      "context_start": "2025-12-20 23:00:00+00:00",
+      "anchor_open": "2026-01-06 14:00:00+00:00",
+      "issued_at": "2026-01-06 15:00:00+00:00",
+      "target_end_exclusive": "2026-01-11 15:00:00+00:00"
+    },
+    {
+      "id": "calibration_10874_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 10874,
+      "context_start": "2026-01-12 22:00:00+00:00",
+      "anchor_open": "2026-01-29 13:00:00+00:00",
+      "issued_at": "2026-01-29 14:00:00+00:00",
+      "target_end_exclusive": "2026-02-03 14:00:00+00:00"
+    },
+    {
+      "id": "calibration_10874_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 10874,
+      "context_start": "2026-01-12 22:00:00+00:00",
+      "anchor_open": "2026-01-29 13:00:00+00:00",
+      "issued_at": "2026-01-29 14:00:00+00:00",
+      "target_end_exclusive": "2026-02-03 14:00:00+00:00"
+    },
+    {
+      "id": "calibration_11426_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 11426,
+      "context_start": "2026-02-04 22:00:00+00:00",
+      "anchor_open": "2026-02-21 13:00:00+00:00",
+      "issued_at": "2026-02-21 14:00:00+00:00",
+      "target_end_exclusive": "2026-02-26 14:00:00+00:00"
+    },
+    {
+      "id": "calibration_11426_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 11426,
+      "context_start": "2026-02-04 22:00:00+00:00",
+      "anchor_open": "2026-02-21 13:00:00+00:00",
+      "issued_at": "2026-02-21 14:00:00+00:00",
+      "target_end_exclusive": "2026-02-26 14:00:00+00:00"
+    },
+    {
+      "id": "calibration_11977_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 11977,
+      "context_start": "2026-02-27 21:00:00+00:00",
+      "anchor_open": "2026-03-16 12:00:00+00:00",
+      "issued_at": "2026-03-16 13:00:00+00:00",
+      "target_end_exclusive": "2026-03-21 13:00:00+00:00"
+    },
+    {
+      "id": "calibration_11977_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 11977,
+      "context_start": "2026-02-27 21:00:00+00:00",
+      "anchor_open": "2026-03-16 12:00:00+00:00",
+      "issued_at": "2026-03-16 13:00:00+00:00",
+      "target_end_exclusive": "2026-03-21 13:00:00+00:00"
+    },
+    {
+      "id": "calibration_12528_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 12528,
+      "context_start": "2026-03-22 20:00:00+00:00",
+      "anchor_open": "2026-04-08 11:00:00+00:00",
+      "issued_at": "2026-04-08 12:00:00+00:00",
+      "target_end_exclusive": "2026-04-13 12:00:00+00:00"
+    },
+    {
+      "id": "calibration_12528_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 12528,
+      "context_start": "2026-03-22 20:00:00+00:00",
+      "anchor_open": "2026-04-08 11:00:00+00:00",
+      "issued_at": "2026-04-08 12:00:00+00:00",
+      "target_end_exclusive": "2026-04-13 12:00:00+00:00"
+    },
+    {
+      "id": "calibration_13080_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "calibration",
+      "end": 13080,
+      "context_start": "2026-04-14 20:00:00+00:00",
+      "anchor_open": "2026-05-01 11:00:00+00:00",
+      "issued_at": "2026-05-01 12:00:00+00:00",
+      "target_end_exclusive": "2026-05-06 12:00:00+00:00"
+    },
+    {
+      "id": "calibration_13080_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "calibration",
+      "end": 13080,
+      "context_start": "2026-04-14 20:00:00+00:00",
+      "anchor_open": "2026-05-01 11:00:00+00:00",
+      "issued_at": "2026-05-01 12:00:00+00:00",
+      "target_end_exclusive": "2026-05-06 12:00:00+00:00"
+    },
+    {
+      "id": "validation_13200_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "validation",
+      "end": 13200,
+      "context_start": "2026-04-19 20:00:00+00:00",
+      "anchor_open": "2026-05-06 11:00:00+00:00",
+      "issued_at": "2026-05-06 12:00:00+00:00",
+      "target_end_exclusive": "2026-05-11 12:00:00+00:00"
+    },
+    {
+      "id": "validation_13200_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "validation",
+      "end": 13200,
+      "context_start": "2026-04-19 20:00:00+00:00",
+      "anchor_open": "2026-05-06 11:00:00+00:00",
+      "issued_at": "2026-05-06 12:00:00+00:00",
+      "target_end_exclusive": "2026-05-11 12:00:00+00:00"
+    },
+    {
+      "id": "validation_13608_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "validation",
+      "end": 13608,
+      "context_start": "2026-05-06 20:00:00+00:00",
+      "anchor_open": "2026-05-23 11:00:00+00:00",
+      "issued_at": "2026-05-23 12:00:00+00:00",
+      "target_end_exclusive": "2026-05-28 12:00:00+00:00"
+    },
+    {
+      "id": "validation_13608_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "validation",
+      "end": 13608,
+      "context_start": "2026-05-06 20:00:00+00:00",
+      "anchor_open": "2026-05-23 11:00:00+00:00",
+      "issued_at": "2026-05-23 12:00:00+00:00",
+      "target_end_exclusive": "2026-05-28 12:00:00+00:00"
+    },
+    {
+      "id": "validation_14016_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "validation",
+      "end": 14016,
+      "context_start": "2026-05-23 20:00:00+00:00",
+      "anchor_open": "2026-06-09 11:00:00+00:00",
+      "issued_at": "2026-06-09 12:00:00+00:00",
+      "target_end_exclusive": "2026-06-14 12:00:00+00:00"
+    },
+    {
+      "id": "validation_14016_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "validation",
+      "end": 14016,
+      "context_start": "2026-05-23 20:00:00+00:00",
+      "anchor_open": "2026-06-09 11:00:00+00:00",
+      "issued_at": "2026-06-09 12:00:00+00:00",
+      "target_end_exclusive": "2026-06-14 12:00:00+00:00"
+    },
+    {
+      "id": "validation_14424_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "validation",
+      "end": 14424,
+      "context_start": "2026-06-09 20:00:00+00:00",
+      "anchor_open": "2026-06-26 11:00:00+00:00",
+      "issued_at": "2026-06-26 12:00:00+00:00",
+      "target_end_exclusive": "2026-07-01 12:00:00+00:00"
+    },
+    {
+      "id": "validation_14424_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "validation",
+      "end": 14424,
+      "context_start": "2026-06-09 20:00:00+00:00",
+      "anchor_open": "2026-06-26 11:00:00+00:00",
+      "issued_at": "2026-06-26 12:00:00+00:00",
+      "target_end_exclusive": "2026-07-01 12:00:00+00:00"
+    },
+    {
+      "id": "validation_14832_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "validation",
+      "end": 14832,
+      "context_start": "2026-06-26 20:00:00+00:00",
+      "anchor_open": "2026-07-13 11:00:00+00:00",
+      "issued_at": "2026-07-13 12:00:00+00:00",
+      "target_end_exclusive": "2026-07-18 12:00:00+00:00"
+    },
+    {
+      "id": "validation_14832_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "validation",
+      "end": 14832,
+      "context_start": "2026-06-26 20:00:00+00:00",
+      "anchor_open": "2026-07-13 11:00:00+00:00",
+      "issued_at": "2026-07-13 12:00:00+00:00",
+      "target_end_exclusive": "2026-07-18 12:00:00+00:00"
+    },
+    {
+      "id": "validation_15240_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "validation",
+      "end": 15240,
+      "context_start": "2026-07-13 20:00:00+00:00",
+      "anchor_open": "2026-07-30 11:00:00+00:00",
+      "issued_at": "2026-07-30 12:00:00+00:00",
+      "target_end_exclusive": "2026-08-04 12:00:00+00:00"
+    },
+    {
+      "id": "validation_15240_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "validation",
+      "end": 15240,
+      "context_start": "2026-07-13 20:00:00+00:00",
+      "anchor_open": "2026-07-30 11:00:00+00:00",
+      "issued_at": "2026-07-30 12:00:00+00:00",
+      "target_end_exclusive": "2026-08-04 12:00:00+00:00"
+    },
+    {
+      "id": "test_15360_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 15360,
+      "context_start": "2026-07-18 20:00:00+00:00",
+      "anchor_open": "2026-08-04 11:00:00+00:00",
+      "issued_at": "2026-08-04 12:00:00+00:00",
+      "target_end_exclusive": "2026-08-09 12:00:00+00:00"
+    },
+    {
+      "id": "test_15360_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 15360,
+      "context_start": "2026-07-18 20:00:00+00:00",
+      "anchor_open": "2026-08-04 11:00:00+00:00",
+      "issued_at": "2026-08-04 12:00:00+00:00",
+      "target_end_exclusive": "2026-08-09 12:00:00+00:00"
+    },
+    {
+      "id": "test_15480_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 15480,
+      "context_start": "2026-07-23 20:00:00+00:00",
+      "anchor_open": "2026-08-09 11:00:00+00:00",
+      "issued_at": "2026-08-09 12:00:00+00:00",
+      "target_end_exclusive": "2026-08-14 12:00:00+00:00"
+    },
+    {
+      "id": "test_15480_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 15480,
+      "context_start": "2026-07-23 20:00:00+00:00",
+      "anchor_open": "2026-08-09 11:00:00+00:00",
+      "issued_at": "2026-08-09 12:00:00+00:00",
+      "target_end_exclusive": "2026-08-14 12:00:00+00:00"
+    },
+    {
+      "id": "test_15600_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 15600,
+      "context_start": "2026-07-28 20:00:00+00:00",
+      "anchor_open": "2026-08-14 11:00:00+00:00",
+      "issued_at": "2026-08-14 12:00:00+00:00",
+      "target_end_exclusive": "2026-08-19 12:00:00+00:00"
+    },
+    {
+      "id": "test_15600_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 15600,
+      "context_start": "2026-07-28 20:00:00+00:00",
+      "anchor_open": "2026-08-14 11:00:00+00:00",
+      "issued_at": "2026-08-14 12:00:00+00:00",
+      "target_end_exclusive": "2026-08-19 12:00:00+00:00"
+    },
+    {
+      "id": "test_15720_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 15720,
+      "context_start": "2026-08-02 20:00:00+00:00",
+      "anchor_open": "2026-08-19 11:00:00+00:00",
+      "issued_at": "2026-08-19 12:00:00+00:00",
+      "target_end_exclusive": "2026-08-24 12:00:00+00:00"
+    },
+    {
+      "id": "test_15720_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 15720,
+      "context_start": "2026-08-02 20:00:00+00:00",
+      "anchor_open": "2026-08-19 11:00:00+00:00",
+      "issued_at": "2026-08-19 12:00:00+00:00",
+      "target_end_exclusive": "2026-08-24 12:00:00+00:00"
+    },
+    {
+      "id": "test_15840_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 15840,
+      "context_start": "2026-08-07 20:00:00+00:00",
+      "anchor_open": "2026-08-24 11:00:00+00:00",
+      "issued_at": "2026-08-24 12:00:00+00:00",
+      "target_end_exclusive": "2026-08-29 12:00:00+00:00"
+    },
+    {
+      "id": "test_15840_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 15840,
+      "context_start": "2026-08-07 20:00:00+00:00",
+      "anchor_open": "2026-08-24 11:00:00+00:00",
+      "issued_at": "2026-08-24 12:00:00+00:00",
+      "target_end_exclusive": "2026-08-29 12:00:00+00:00"
+    },
+    {
+      "id": "test_15960_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 15960,
+      "context_start": "2026-08-12 20:00:00+00:00",
+      "anchor_open": "2026-08-29 11:00:00+00:00",
+      "issued_at": "2026-08-29 12:00:00+00:00",
+      "target_end_exclusive": "2026-09-03 12:00:00+00:00"
+    },
+    {
+      "id": "test_15960_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 15960,
+      "context_start": "2026-08-12 20:00:00+00:00",
+      "anchor_open": "2026-08-29 11:00:00+00:00",
+      "issued_at": "2026-08-29 12:00:00+00:00",
+      "target_end_exclusive": "2026-09-03 12:00:00+00:00"
+    },
+    {
+      "id": "test_16080_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 16080,
+      "context_start": "2026-08-17 20:00:00+00:00",
+      "anchor_open": "2026-09-03 11:00:00+00:00",
+      "issued_at": "2026-09-03 12:00:00+00:00",
+      "target_end_exclusive": "2026-09-08 12:00:00+00:00"
+    },
+    {
+      "id": "test_16080_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 16080,
+      "context_start": "2026-08-17 20:00:00+00:00",
+      "anchor_open": "2026-09-03 11:00:00+00:00",
+      "issued_at": "2026-09-03 12:00:00+00:00",
+      "target_end_exclusive": "2026-09-08 12:00:00+00:00"
+    },
+    {
+      "id": "test_16200_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 16200,
+      "context_start": "2026-08-22 20:00:00+00:00",
+      "anchor_open": "2026-09-08 11:00:00+00:00",
+      "issued_at": "2026-09-08 12:00:00+00:00",
+      "target_end_exclusive": "2026-09-13 12:00:00+00:00"
+    },
+    {
+      "id": "test_16200_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 16200,
+      "context_start": "2026-08-22 20:00:00+00:00",
+      "anchor_open": "2026-09-08 11:00:00+00:00",
+      "issued_at": "2026-09-08 12:00:00+00:00",
+      "target_end_exclusive": "2026-09-13 12:00:00+00:00"
+    },
+    {
+      "id": "test_16320_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 16320,
+      "context_start": "2026-08-27 20:00:00+00:00",
+      "anchor_open": "2026-09-13 11:00:00+00:00",
+      "issued_at": "2026-09-13 12:00:00+00:00",
+      "target_end_exclusive": "2026-09-18 12:00:00+00:00"
+    },
+    {
+      "id": "test_16320_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 16320,
+      "context_start": "2026-08-27 20:00:00+00:00",
+      "anchor_open": "2026-09-13 11:00:00+00:00",
+      "issued_at": "2026-09-13 12:00:00+00:00",
+      "target_end_exclusive": "2026-09-18 12:00:00+00:00"
+    },
+    {
+      "id": "test_16440_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 16440,
+      "context_start": "2026-09-01 20:00:00+00:00",
+      "anchor_open": "2026-09-18 11:00:00+00:00",
+      "issued_at": "2026-09-18 12:00:00+00:00",
+      "target_end_exclusive": "2026-09-23 12:00:00+00:00"
+    },
+    {
+      "id": "test_16440_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 16440,
+      "context_start": "2026-09-01 20:00:00+00:00",
+      "anchor_open": "2026-09-18 11:00:00+00:00",
+      "issued_at": "2026-09-18 12:00:00+00:00",
+      "target_end_exclusive": "2026-09-23 12:00:00+00:00"
+    },
+    {
+      "id": "test_16560_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 16560,
+      "context_start": "2026-09-06 20:00:00+00:00",
+      "anchor_open": "2026-09-23 11:00:00+00:00",
+      "issued_at": "2026-09-23 12:00:00+00:00",
+      "target_end_exclusive": "2026-09-28 12:00:00+00:00"
+    },
+    {
+      "id": "test_16560_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 16560,
+      "context_start": "2026-09-06 20:00:00+00:00",
+      "anchor_open": "2026-09-23 11:00:00+00:00",
+      "issued_at": "2026-09-23 12:00:00+00:00",
+      "target_end_exclusive": "2026-09-28 12:00:00+00:00"
+    },
+    {
+      "id": "test_16680_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 16680,
+      "context_start": "2026-09-11 20:00:00+00:00",
+      "anchor_open": "2026-09-28 11:00:00+00:00",
+      "issued_at": "2026-09-28 12:00:00+00:00",
+      "target_end_exclusive": "2026-10-03 12:00:00+00:00"
+    },
+    {
+      "id": "test_16680_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 16680,
+      "context_start": "2026-09-11 20:00:00+00:00",
+      "anchor_open": "2026-09-28 11:00:00+00:00",
+      "issued_at": "2026-09-28 12:00:00+00:00",
+      "target_end_exclusive": "2026-10-03 12:00:00+00:00"
+    },
+    {
+      "id": "test_16800_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 16800,
+      "context_start": "2026-09-16 20:00:00+00:00",
+      "anchor_open": "2026-10-03 11:00:00+00:00",
+      "issued_at": "2026-10-03 12:00:00+00:00",
+      "target_end_exclusive": "2026-10-08 12:00:00+00:00"
+    },
+    {
+      "id": "test_16800_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 16800,
+      "context_start": "2026-09-16 20:00:00+00:00",
+      "anchor_open": "2026-10-03 11:00:00+00:00",
+      "issued_at": "2026-10-03 12:00:00+00:00",
+      "target_end_exclusive": "2026-10-08 12:00:00+00:00"
+    },
+    {
+      "id": "test_16920_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 16920,
+      "context_start": "2026-09-21 20:00:00+00:00",
+      "anchor_open": "2026-10-08 11:00:00+00:00",
+      "issued_at": "2026-10-08 12:00:00+00:00",
+      "target_end_exclusive": "2026-10-13 12:00:00+00:00"
+    },
+    {
+      "id": "test_16920_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 16920,
+      "context_start": "2026-09-21 20:00:00+00:00",
+      "anchor_open": "2026-10-08 11:00:00+00:00",
+      "issued_at": "2026-10-08 12:00:00+00:00",
+      "target_end_exclusive": "2026-10-13 12:00:00+00:00"
+    },
+    {
+      "id": "test_17040_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 17040,
+      "context_start": "2026-09-26 20:00:00+00:00",
+      "anchor_open": "2026-10-13 11:00:00+00:00",
+      "issued_at": "2026-10-13 12:00:00+00:00",
+      "target_end_exclusive": "2026-10-18 12:00:00+00:00"
+    },
+    {
+      "id": "test_17040_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 17040,
+      "context_start": "2026-09-26 20:00:00+00:00",
+      "anchor_open": "2026-10-13 11:00:00+00:00",
+      "issued_at": "2026-10-13 12:00:00+00:00",
+      "target_end_exclusive": "2026-10-18 12:00:00+00:00"
+    },
+    {
+      "id": "test_17160_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 17160,
+      "context_start": "2026-10-01 20:00:00+00:00",
+      "anchor_open": "2026-10-18 11:00:00+00:00",
+      "issued_at": "2026-10-18 12:00:00+00:00",
+      "target_end_exclusive": "2026-10-23 12:00:00+00:00"
+    },
+    {
+      "id": "test_17160_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 17160,
+      "context_start": "2026-10-01 20:00:00+00:00",
+      "anchor_open": "2026-10-18 11:00:00+00:00",
+      "issued_at": "2026-10-18 12:00:00+00:00",
+      "target_end_exclusive": "2026-10-23 12:00:00+00:00"
+    },
+    {
+      "id": "test_17280_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 17280,
+      "context_start": "2026-10-06 20:00:00+00:00",
+      "anchor_open": "2026-10-23 11:00:00+00:00",
+      "issued_at": "2026-10-23 12:00:00+00:00",
+      "target_end_exclusive": "2026-10-28 12:00:00+00:00"
+    },
+    {
+      "id": "test_17280_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 17280,
+      "context_start": "2026-10-06 20:00:00+00:00",
+      "anchor_open": "2026-10-23 11:00:00+00:00",
+      "issued_at": "2026-10-23 12:00:00+00:00",
+      "target_end_exclusive": "2026-10-28 12:00:00+00:00"
+    },
+    {
+      "id": "test_17400_BTCUSDT",
+      "asset": "BTCUSDT",
+      "split": "test",
+      "end": 17400,
+      "context_start": "2026-10-11 20:00:00+00:00",
+      "anchor_open": "2026-10-28 11:00:00+00:00",
+      "issued_at": "2026-10-28 12:00:00+00:00",
+      "target_end_exclusive": "2026-11-02 12:00:00+00:00"
+    },
+    {
+      "id": "test_17400_ETHUSDT",
+      "asset": "ETHUSDT",
+      "split": "test",
+      "end": 17400,
+      "context_start": "2026-10-11 20:00:00+00:00",
+      "anchor_open": "2026-10-28 11:00:00+00:00",
+      "issued_at": "2026-10-28 12:00:00+00:00",
+      "target_end_exclusive": "2026-11-02 12:00:00+00:00"
+    }
+  ],
+  "comparison": [
+    {
+      "id": "compare_15360_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 15360,
+      "issued_at": "2026-08-04 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15360_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 15360,
+      "issued_at": "2026-08-04 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15360_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 15360,
+      "issued_at": "2026-08-04 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15480_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 15480,
+      "issued_at": "2026-08-09 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15480_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 15480,
+      "issued_at": "2026-08-09 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15480_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 15480,
+      "issued_at": "2026-08-09 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15600_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 15600,
+      "issued_at": "2026-08-14 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15600_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 15600,
+      "issued_at": "2026-08-14 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15600_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 15600,
+      "issued_at": "2026-08-14 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15720_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 15720,
+      "issued_at": "2026-08-19 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15720_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 15720,
+      "issued_at": "2026-08-19 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15720_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 15720,
+      "issued_at": "2026-08-19 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15840_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 15840,
+      "issued_at": "2026-08-24 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15840_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 15840,
+      "issued_at": "2026-08-24 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15840_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 15840,
+      "issued_at": "2026-08-24 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15960_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 15960,
+      "issued_at": "2026-08-29 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15960_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 15960,
+      "issued_at": "2026-08-29 12:00:00+00:00"
+    },
+    {
+      "id": "compare_15960_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 15960,
+      "issued_at": "2026-08-29 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16080_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 16080,
+      "issued_at": "2026-09-03 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16080_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 16080,
+      "issued_at": "2026-09-03 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16080_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 16080,
+      "issued_at": "2026-09-03 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16200_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 16200,
+      "issued_at": "2026-09-08 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16200_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 16200,
+      "issued_at": "2026-09-08 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16200_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 16200,
+      "issued_at": "2026-09-08 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16320_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 16320,
+      "issued_at": "2026-09-13 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16320_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 16320,
+      "issued_at": "2026-09-13 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16320_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 16320,
+      "issued_at": "2026-09-13 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16440_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 16440,
+      "issued_at": "2026-09-18 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16440_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 16440,
+      "issued_at": "2026-09-18 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16440_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 16440,
+      "issued_at": "2026-09-18 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16560_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 16560,
+      "issued_at": "2026-09-23 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16560_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 16560,
+      "issued_at": "2026-09-23 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16560_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 16560,
+      "issued_at": "2026-09-23 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16680_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 16680,
+      "issued_at": "2026-09-28 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16680_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 16680,
+      "issued_at": "2026-09-28 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16680_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 16680,
+      "issued_at": "2026-09-28 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16800_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 16800,
+      "issued_at": "2026-10-03 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16800_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 16800,
+      "issued_at": "2026-10-03 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16800_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 16800,
+      "issued_at": "2026-10-03 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16920_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 16920,
+      "issued_at": "2026-10-08 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16920_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 16920,
+      "issued_at": "2026-10-08 12:00:00+00:00"
+    },
+    {
+      "id": "compare_16920_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 16920,
+      "issued_at": "2026-10-08 12:00:00+00:00"
+    },
+    {
+      "id": "compare_17040_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 17040,
+      "issued_at": "2026-10-13 12:00:00+00:00"
+    },
+    {
+      "id": "compare_17040_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 17040,
+      "issued_at": "2026-10-13 12:00:00+00:00"
+    },
+    {
+      "id": "compare_17040_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 17040,
+      "issued_at": "2026-10-13 12:00:00+00:00"
+    },
+    {
+      "id": "compare_17160_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 17160,
+      "issued_at": "2026-10-18 12:00:00+00:00"
+    },
+    {
+      "id": "compare_17160_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 17160,
+      "issued_at": "2026-10-18 12:00:00+00:00"
+    },
+    {
+      "id": "compare_17160_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 17160,
+      "issued_at": "2026-10-18 12:00:00+00:00"
+    },
+    {
+      "id": "compare_17280_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 17280,
+      "issued_at": "2026-10-23 12:00:00+00:00"
+    },
+    {
+      "id": "compare_17280_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 17280,
+      "issued_at": "2026-10-23 12:00:00+00:00"
+    },
+    {
+      "id": "compare_17280_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 17280,
+      "issued_at": "2026-10-23 12:00:00+00:00"
+    },
+    {
+      "id": "compare_17400_BTCUSDT",
+      "asset": "BTCUSDT",
+      "end": 17400,
+      "issued_at": "2026-10-28 12:00:00+00:00"
+    },
+    {
+      "id": "compare_17400_ETHUSDT",
+      "asset": "ETHUSDT",
+      "end": 17400,
+      "issued_at": "2026-10-28 12:00:00+00:00"
+    },
+    {
+      "id": "compare_17400_PAXGUSDT",
+      "asset": "PAXGUSDT",
+      "end": 17400,
+      "issued_at": "2026-10-28 12:00:00+00:00"
+    }
+  ],
+  "objective": "Mean per-window mean absolute percentage CLOSE error across 120 steps; percent units",
+  "selection": "Fit on calibration; choose lowest mean validation MAPE with deterministic alphabetical tie break; freeze before test",
+  "candidates": [
+    "flat",
+    "raw_mean32",
+    "old_mean32_s065",
+    "raw_mean64",
+    "raw_median64",
+    "raw_trimmed64",
+    "scalar_mean32",
+    "scalar_mean64",
+    "scalar_median64",
+    "horizon_mean64",
+    "horizon_median64",
+    "affine_mean64"
+  ],
+  "calibration": "shrink grid 0..1.2 by .05; 5 nonoverlapping 24-hour horizon bins; affine candidate adds one linear-in-time drift via weighted median. All fitted ONLY on calibration data",
+  "decision": "Promote only if frozen winner beats old_mean32_s065 AND flat on test; otherwise report no verified edge. No second selection on test.",
+  "uncertainty": "Paired date-block bootstrap (all assets grouped), descriptive 95% interval, not trading profitability",
+  "weights": "Pretrained frozen; this is local calibration, not neural-network retraining",
+  "contamination": "Historical data may overlap foundation-model pretraining; calibration/test split does not establish pretraining independence",
+  "comparison_note": "54 recent windows; correct tokenizer per model, native max_context, SC=8, same per-window seeds and actual quote volume. PAXG is NOT XAU/USD."
+}

@@ -1,0 +1,6 @@
+-r requirements.txt
+# Install the appropriate PyTorch build separately before using a GPU.
+safetensors==0.7.0
+huggingface-hub==1.8.0
+einops==0.8.2
+tqdm==4.67.3
