@@ -37,7 +37,7 @@ def check(p, expected):
 def main():
     if not __debug__:
         raise RuntimeError("Run without -O")
-    for f in [ROOT/"README.md", ROOT/"CONTRIBUTING.md", *ROOT.glob('docs/*.md'), FACTORS/"report.md"]:
+    for f in [ROOT/"README.md", ROOT/"CONTRIBUTING.md", ROOT/"THIRD_PARTY.md", *ROOT.glob('docs/*.md'), FACTORS/"report.md"]:
         content = f.read_text(encoding="utf-8")
         for name in re.findall(r'\]\(([^)\s]+)\)', content):
             if name.startswith(("https://", "http://", "#")):
@@ -54,6 +54,8 @@ def main():
         v = load(p)
         assert v["passed"]
         check(SERIES / "plan.json",v["plan_sha256"])
+        if "amendment" in v:
+            check(SERIES / "amendment.json",v["amendment"])
         for file, digest in v["files"].items():
             check(p.parent / file, digest)
         if p.parent.name=="03_history":
@@ -63,6 +65,14 @@ def main():
             assert len(samples)==2*v["included"]
             for item in samples:
                 check(p.parent/"samples"/item["name"],item["sha256"])
+        if p.parent.name=="04_flows":
+            for name,key in [("features","input"),("availability","availability"),("sources","sources")]:
+                check(p.parent/(name+(".json" if name=="sources" else ".csv")),v[key+"_sha256"])
+        if "samples.json" in v["files"]:
+            samples=load(p.parent/"samples.json")
+            assert len(samples)==v.get("additional_batches",v.get("matched"))
+            for item in samples:
+                check(p.parent/"samples"/item["file"],item["sha256"])
     check(FWD / "forecast_manifest.json", load(SERIES/"plan.json")["inputs"]["forward_manifest"])
     protocol = load(BASE/"protocol.json")
     check(BASE/"protocol.json", load(BASE/"selection.json")["protocol_sha256"])

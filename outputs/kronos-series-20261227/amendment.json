@@ -1,0 +1,13 @@
+{
+  "scope": "Before step 07 training. Replace the proposed mini tuning with a larger checkpoint following the request to change mini. Keep the original plan file intact. Base and small use the base tokenizer and 512 context. Previous scores have already been viewed.",
+  "07": {
+    "method": "Fit each asset separately. Freeze tokenizer and backbone. Fit both projections of the last dual head on next-token classification. Retain epoch zero if no improvement. Epoch loss is not price accuracy.",
+    "epochs": 12, "lr": 0.0003, "seed": 271828, "stride": 48, "context": 400,
+    "split": "Original training and validation jobs, training before 2026-05-06, validation before 2026-08-04. Compare original and validation-selected weights with identical seeds. Include an explicitly experimental best nonzero epoch when epoch zero wins.",
+    "comparison": "Historical 18 dated BTC/ETH pairs, SC8 raw, 120h terminal and path errors, same top-p 0.9 and temperature 0.7. No tuning on test. Early scores already known."
+  },
+  "08": {
+    "sampling": "Estimate SC16/32/64/128 for the frozen mini reference on all 25 BTC/ETH pairs. Use nested samples. First 64 from pinned archives, second 64 independently seeded GPU paths. Report descriptive endpoint error plus paired shifts and direction. The seed of the second draw is the bitwise XOR of the first seed with 0x9e3779b9. These are simulated closes, not confidence bounds.",
+    "model_sizes": "For mini, small and base compare 18 paired BTC/ETH test dates, original SC8, using the matching saved samples and tokenizer. Exclude the gold proxy."
+  }
+}

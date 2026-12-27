@@ -1,0 +1,89 @@
+{
+  "tag": "small",
+  "parity": [
+    {
+      "passed": true,
+      "steps": 5,
+      "start_length": 400,
+      "max_logit_error_s1": 3.62396240234375e-05,
+      "max_logit_error_s2": 1.71661376953125e-05
+    },
+    {
+      "passed": true,
+      "steps": 5,
+      "start_length": 510,
+      "max_logit_error_s1": 1.430511474609375e-05,
+      "max_logit_error_s2": 2.47955322265625e-05
+    }
+  ],
+  "engine": {
+    "model": "Kronos-small",
+    "revision": "901c26c1332695a2a8f243eb2f37243a37bea320",
+    "tokenizer": "Kronos-Tokenizer-base",
+    "tokenizer_revision": "0e0117387f39004a9016484a186a908917e22426",
+    "max_context": 512,
+    "device": "cuda",
+    "torch": "2.13.0+cu126",
+    "threads": 2,
+    "Kronos-Tokenizer-base_sha256": "59d85f6af76a2c3b8240ea06cb21db4213b4eeca053f246b23e29cf832fc6bee",
+    "Kronos-small_sha256": "b082dfcbd8e8c142a725c8bbb99781802f38fec81210e13479effb32b3c3e020"
+  },
+  "trainable": 1050624,
+  "total": 24741376,
+  "initial_head": "5df4bfe2e55a17ffb7dc314c2183c3e2cb08db590057ca65e539d22686feb7ec",
+  "assets": {
+    "BTCUSDT": {
+      "train": 265,
+      "validation": 43,
+      "train_last_due": "2026-05-01 05:00:00+00:00",
+      "validation_last_due": "2026-07-29 13:00:00+00:00",
+      "validation_losses": [
+        3.1260576248168945,
+        3.143008232116699,
+        3.1592822074890137,
+        3.1785695552825928,
+        3.198050022125244,
+        3.2151591777801514,
+        3.2309041023254395,
+        3.2490763664245605,
+        3.264681339263916,
+        3.279963970184326,
+        3.295119285583496,
+        3.3086118698120117,
+        3.3236451148986816
+      ],
+      "selected_epoch": 0,
+      "best_nonzero": 1,
+      "trained_head": "f21e7a9ac9ef689c4714171c493e8006bd7afaefa0536fb08a1be08580bd5e4b",
+      "weight_sha256": "b90c1fa4be2ea666d464589126a32ee7eb5c1dadb5ed9bab4b04cadec1d20ecd"
+    },
+    "ETHUSDT": {
+      "train": 265,
+      "validation": 43,
+      "train_last_due": "2026-05-01 05:00:00+00:00",
+      "validation_last_due": "2026-07-29 13:00:00+00:00",
+      "validation_losses": [
+        2.7889060974121094,
+        2.8154101371765137,
+        2.8456718921661377,
+        2.873694896697998,
+        2.9000611305236816,
+        2.9252467155456543,
+        2.9511842727661133,
+        2.977187156677246,
+        3.0022077560424805,
+        3.026937484741211,
+        3.0490365028381348,
+        3.068565845489502,
+        3.086751937866211
+      ],
+      "selected_epoch": 0,
+      "best_nonzero": 1,
+      "trained_head": "7f2958c4bf82da3c521e9c4b9d249c93fff7644622dd576341c4f7e266fa80f1",
+      "weight_sha256": "24bfa8270daff51f3ae6a9415d64318bd72b540a7f5e0635760b59424026cacf"
+    }
+  },
+  "plan": "3f3e71ba5bc0b6b4168dc784ae7d5ac31d3505b8d41ff6ec6b766afef102bb76",
+  "source": "74ba78d8f68eb2a83d97b2f3290c88b9b03138d2b1a91fd162af81209bd36caf",
+  "peak_allocated_mib": 191.9
+}
