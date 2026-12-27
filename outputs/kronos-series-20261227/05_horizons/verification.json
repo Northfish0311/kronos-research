@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "11682b13d830e9866befe072e881b5b97b2514e1608a0541874f27f21f6de1c9",
+  "common_sha256": "65c1860a0ad6ac2215adab2f5d436dd066d2c73c66cabb120116fbce926a6356",
+  "files": {
+    "windows.csv": "e08dbf41cc122a13f8c09c2df24ffd2bc8bada7e621bffdb537b592ddd2e639d",
+    "metrics.csv": "1ae9379c890c458bab9a3827426f495353ffdb65008c1aebbf421b996cd40717"
+  },
+  "same_paths": true,
+  "early_dates": 41,
+  "recent_dates": 25,
+  "asset_horizons": 660,
+  "samples": 64
+}
