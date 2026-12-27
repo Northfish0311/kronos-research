@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "9088dc0abeae28640c0e17e8d814bb6c11c3118984e4239c682bb2e885667688",
+  "common_sha256": "65c1860a0ad6ac2215adab2f5d436dd066d2c73c66cabb120116fbce926a6356",
+  "files": {
+    "endpoints.csv": "b06b8bb74e551b651f2786916eaa8a3058410042e328403b2ef53833ddc6bc16",
+    "scales.csv": "4b154e00e16576dd321da713ebad290d79083e6ff117f46b0554c8824947841a",
+    "calibrated_metrics.csv": "012abcb74eacf3be3ffa7e75c5fb67db072c1558726ac5f46e6fa79e7341e2bb",
+    "raw_metrics.csv": "07cb950a989d3db50d60f3b54b4e4de8b7d58db1d69817324104701ccf63c33c",
+    "manifest.json": "2aaf461351bf7bdb11d3ed6992865cf00cf10ceda307f892d62d9f810351327b"
+  },
+  "scheduled": 46,
+  "included": 41,
+  "excluded_gaps": [
+    "2021-02-15 12:00:00+00:00",
+    "2021-03-15 12:00:00+00:00",
+    "2021-04-15 12:00:00+00:00",
+    "2021-08-15 12:00:00+00:00",
+    "2021-10-15 12:00:00+00:00"
+  ],
+  "warmup": 12,
+  "input_sha256": "cb9aa868f5c56cc8af90840bc86741d62a17c1eaf77ef61ea7a23f1c92e0656b",
+  "sources_sha256": "05fe94ee22ef41e3f4fd3316d0249a067407c129b6d63f8ee965021a4cc9e222",
+  "device": "cuda"
+}

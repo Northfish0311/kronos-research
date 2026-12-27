@@ -53,8 +53,16 @@ def main():
     for p in SERIES.glob("*/verification.json"):
         v = load(p)
         assert v["passed"]
+        check(SERIES / "plan.json",v["plan_sha256"])
         for file, digest in v["files"].items():
             check(p.parent / file, digest)
+        if p.parent.name=="03_history":
+            check(p.parent / "windows_h1.csv",v["input_sha256"])
+            check(p.parent / "sources.json",v["sources_sha256"])
+            samples=load(p.parent / "manifest.json")["samples"]
+            assert len(samples)==2*v["included"]
+            for item in samples:
+                check(p.parent/"samples"/item["name"],item["sha256"])
     check(FWD / "forecast_manifest.json", load(SERIES/"plan.json")["inputs"]["forward_manifest"])
     protocol = load(BASE/"protocol.json")
     check(BASE/"protocol.json", load(BASE/"selection.json")["protocol_sha256"])

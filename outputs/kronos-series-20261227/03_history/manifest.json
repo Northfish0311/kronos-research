@@ -1,0 +1,679 @@
+{
+  "samples": [
+    {
+      "name": "BTCUSDT_20210115.npz",
+      "sha256": "8e5c047816d8d9ede442d2ed44676201d548e0879a194873246d835a61a7958d",
+      "asset": "BTCUSDT",
+      "issue": "2021-01-15 12:00:00+00:00",
+      "context": "482f4190c59dd7f86ff3f781b1f137672fbc5e405f44bd9287c4731af13a3af2",
+      "seed": 1416261199
+    },
+    {
+      "name": "ETHUSDT_20210115.npz",
+      "sha256": "cf8a21a9a7e52f317309e18e35e814b4018dd67e447f5ee5957cc0e8b8816380",
+      "asset": "ETHUSDT",
+      "issue": "2021-01-15 12:00:00+00:00",
+      "context": "d2ab76a08d37e1ddc8a745e3f518c38a0163416600cf90a5270f86c7873712ba",
+      "seed": 198908073
+    },
+    {
+      "name": "BTCUSDT_20210515.npz",
+      "sha256": "e03da7d1b69387b8ddcf8a905d2b398683969bcd29f9000c037ecbc6b7055e35",
+      "asset": "BTCUSDT",
+      "issue": "2021-05-15 12:00:00+00:00",
+      "context": "746212756c944d638720362c289c671ee35e72ff2b695f67f00285986c46981e",
+      "seed": 1274029778
+    },
+    {
+      "name": "ETHUSDT_20210515.npz",
+      "sha256": "056bd3b8cee0edb2f8cb5e2bb229dc21a811a9077df6a841ebb351db4d5b22a9",
+      "asset": "ETHUSDT",
+      "issue": "2021-05-15 12:00:00+00:00",
+      "context": "ad46398daab11620318848b4392b5070a067263a1648a911b1592ca867b927ac",
+      "seed": 2307127667
+    },
+    {
+      "name": "BTCUSDT_20210615.npz",
+      "sha256": "3658c573d9a3ecb340a1d2474c63bf765e6a6d65bce4dc77058cb488fdbdb2d7",
+      "asset": "BTCUSDT",
+      "issue": "2021-06-15 12:00:00+00:00",
+      "context": "fed46ae04fffd9cc1927b8edc2931aa23acc0de0bf1f63e8efba58d7685f766c",
+      "seed": 3943016069
+    },
+    {
+      "name": "ETHUSDT_20210615.npz",
+      "sha256": "b0ea910a47bed80f449e84beb763d242c1fbd16977f2905f50f656057d9045fc",
+      "asset": "ETHUSDT",
+      "issue": "2021-06-15 12:00:00+00:00",
+      "context": "52259a4e7e6a49c75347f00b98195db33b6dd4f06d088ba3df9c0d6bf79fdca2",
+      "seed": 3597960908
+    },
+    {
+      "name": "BTCUSDT_20210715.npz",
+      "sha256": "6541abaa9325c9e5362aa8361d0690d56cef2b9216d9ccc9e4703d06a0924c1e",
+      "asset": "BTCUSDT",
+      "issue": "2021-07-15 12:00:00+00:00",
+      "context": "2a08c4f6dca22cdea298f7bd335aa53a7a626abb18ef22be1bbcaa27c1e6e9a6",
+      "seed": 1175020054
+    },
+    {
+      "name": "ETHUSDT_20210715.npz",
+      "sha256": "a4c6acbdd5858f557f8272ca03da75502dc3b0ad410ac81e2eb8c2e3b7e7bacb",
+      "asset": "ETHUSDT",
+      "issue": "2021-07-15 12:00:00+00:00",
+      "context": "70e4a375345df4b308d35503033c3bc58eeec26b4c3264c3456fb3e85ebbf1cb",
+      "seed": 1274777775
+    },
+    {
+      "name": "BTCUSDT_20210915.npz",
+      "sha256": "e7105db0d02a5ba284020d6ea39b87281ff200bb719ad4e28d14f3ff2519b0d8",
+      "asset": "BTCUSDT",
+      "issue": "2021-09-15 12:00:00+00:00",
+      "context": "7cd5ce0416d026f13f6f8db76f1c6cefbb1f28bbeb49d6837c154dfbd76afbb9",
+      "seed": 2888094779
+    },
+    {
+      "name": "ETHUSDT_20210915.npz",
+      "sha256": "c4cfe34048d4ed9bf061bccebcb65d713d276ee23ada285deab1f266815f5668",
+      "asset": "ETHUSDT",
+      "issue": "2021-09-15 12:00:00+00:00",
+      "context": "b667baa579c5587e8f1e4e3b7728dd0d12b13f5912833c3090cb5561876fa222",
+      "seed": 4225134017
+    },
+    {
+      "name": "BTCUSDT_20211115.npz",
+      "sha256": "ea18e66ba6f903d0803338dc0ef9935e500eb999033a8d378b7ac47485626268",
+      "asset": "BTCUSDT",
+      "issue": "2021-11-15 12:00:00+00:00",
+      "context": "22bef850ec680d5041e49a5ba0f9282f1508daf6401cfb3fd1899a8ea047a28c",
+      "seed": 405759663
+    },
+    {
+      "name": "ETHUSDT_20211115.npz",
+      "sha256": "eee0199f9405a2c4a29f305c7975232d6565862bcb49347eba259d40b010c559",
+      "asset": "ETHUSDT",
+      "issue": "2021-11-15 12:00:00+00:00",
+      "context": "091f7c8303041905ecffe2b4f24c7171e869c0a87a86afae0883ac69ea1eba90",
+      "seed": 1293072323
+    },
+    {
+      "name": "BTCUSDT_20211215.npz",
+      "sha256": "d3ce78df04c88cb7dfa6211883aa8bca8e10de282e6fc21afeade0d765032bb1",
+      "asset": "BTCUSDT",
+      "issue": "2021-12-15 12:00:00+00:00",
+      "context": "de6fc2e87ac357a576e7c3936da140d205c0eac753c2d48f395d4f1a9369d51a",
+      "seed": 749898109
+    },
+    {
+      "name": "ETHUSDT_20211215.npz",
+      "sha256": "c1e0845a35cbae9edeb4c2318a0db1f58959d162ea622bbe57bac36434552a89",
+      "asset": "ETHUSDT",
+      "issue": "2021-12-15 12:00:00+00:00",
+      "context": "3ece2ccaa802e98b162a3c3980a01e038ba5a5f53b263746e8c9646b407c6b40",
+      "seed": 2917703012
+    },
+    {
+      "name": "BTCUSDT_20220115.npz",
+      "sha256": "c135dbb4524d26e5ee6ce9d2c86b035c0e06c786a81c72f485960567bf7b3b39",
+      "asset": "BTCUSDT",
+      "issue": "2022-01-15 12:00:00+00:00",
+      "context": "9b4f928eb262bc1c8765f9f7ffa50a622c15bf99b0d3ca690eb68c091a6ba5e0",
+      "seed": 1387136986
+    },
+    {
+      "name": "ETHUSDT_20220115.npz",
+      "sha256": "f0d3ed3cec01759c0c22f7e4c3cb8e2c9ecba0c09ccbc5b3bc45ae92d66c2619",
+      "asset": "ETHUSDT",
+      "issue": "2022-01-15 12:00:00+00:00",
+      "context": "3291621739b47ff0d49d58947a622f11410055bc7238a173c66d6d46c13dd13d",
+      "seed": 2260600851
+    },
+    {
+      "name": "BTCUSDT_20220215.npz",
+      "sha256": "2a15259272bcf9389c5f66e84f9ef18b5a6b30fecf6e95c9c16b0a8901ab7a0b",
+      "asset": "BTCUSDT",
+      "issue": "2022-02-15 12:00:00+00:00",
+      "context": "171cc4e73760e524e2864a60941322cdb7dc3a9f0371ca07dc3dfd4515505144",
+      "seed": 1635206286
+    },
+    {
+      "name": "ETHUSDT_20220215.npz",
+      "sha256": "b2fef7e66b093437981eabaf843c602981338e863a642d7210467a3470c275ef",
+      "asset": "ETHUSDT",
+      "issue": "2022-02-15 12:00:00+00:00",
+      "context": "71b1cb1e3042639800c903267dade4e599a94d363708b2242a4b3d0f1d799ced",
+      "seed": 204484403
+    },
+    {
+      "name": "BTCUSDT_20220315.npz",
+      "sha256": "01cc27642ead5a5127ac08eb508323e8318337ebeab5fa0dafa35353ec90e4c1",
+      "asset": "BTCUSDT",
+      "issue": "2022-03-15 12:00:00+00:00",
+      "context": "28e753d4df8799dc1d9b363ba9ce12a1641701644977117f0690dca250e2c33a",
+      "seed": 1393885725
+    },
+    {
+      "name": "ETHUSDT_20220315.npz",
+      "sha256": "55eefcd70bfad0a4ffab8315a71d60044b9165cf27d5d995e374c4df8279f3ed",
+      "asset": "ETHUSDT",
+      "issue": "2022-03-15 12:00:00+00:00",
+      "context": "2644a64bc6a97ead5bf7a2d9b4fd1fcf3a0c32a99c31e3e919942485a2d6f5b4",
+      "seed": 2067009229
+    },
+    {
+      "name": "BTCUSDT_20220415.npz",
+      "sha256": "a9db88a074ba7d1c64a57308827a7111c46f1219639def4f9af097984ad54821",
+      "asset": "BTCUSDT",
+      "issue": "2022-04-15 12:00:00+00:00",
+      "context": "5f5c49874c74bb2a69210898455ce19e66c8487b01b2a569f23322953ff91276",
+      "seed": 4033124217
+    },
+    {
+      "name": "ETHUSDT_20220415.npz",
+      "sha256": "ea879345db4c84858753c19dcf5159f08898476dfdd0e7e7bf79f279671ba01f",
+      "asset": "ETHUSDT",
+      "issue": "2022-04-15 12:00:00+00:00",
+      "context": "bec86db416ade741fbaec34e360665e0c90a77bfc868f3399454d3aae5614b19",
+      "seed": 3212474232
+    },
+    {
+      "name": "BTCUSDT_20220515.npz",
+      "sha256": "cfcda79ab06e945f3fd6184a4fac9d87b97d4a338cb3a3e967e2df97302acaae",
+      "asset": "BTCUSDT",
+      "issue": "2022-05-15 12:00:00+00:00",
+      "context": "694fc1a23f6120e730486c8953c6d2bad5385a014bc39ea6394936d2e22039f7",
+      "seed": 2281400772
+    },
+    {
+      "name": "ETHUSDT_20220515.npz",
+      "sha256": "562f9450ffb4a821a8600478d3827e917190ca285590cb81817813c623bade93",
+      "asset": "ETHUSDT",
+      "issue": "2022-05-15 12:00:00+00:00",
+      "context": "02ba890ef1ae9c9239f194d75ed40af668037abef2462057288aa2e6106685c4",
+      "seed": 2030691226
+    },
+    {
+      "name": "BTCUSDT_20220615.npz",
+      "sha256": "94c5380385976a395f278a3f14fb7120f06af5a9c4d59564852a87ed6afc8a43",
+      "asset": "BTCUSDT",
+      "issue": "2022-06-15 12:00:00+00:00",
+      "context": "f0796cc63287bac678ce8d08e769de4aca54065ccd92d5bcc66164880d26ad98",
+      "seed": 2310891034
+    },
+    {
+      "name": "ETHUSDT_20220615.npz",
+      "sha256": "5ff39f0e723a9b4dad7bff9da743b89be6eac95510f3b5a60d499a33d0d94426",
+      "asset": "ETHUSDT",
+      "issue": "2022-06-15 12:00:00+00:00",
+      "context": "da3ba3746ec6d0cdafc64c09b9945d670de430a739a1e7c35da662757d9ccaae",
+      "seed": 397382991
+    },
+    {
+      "name": "BTCUSDT_20220715.npz",
+      "sha256": "dcde3b09bb052277310742a2cb15c50e67ce8d44e6fddfc7c318f58ce410fc1d",
+      "asset": "BTCUSDT",
+      "issue": "2022-07-15 12:00:00+00:00",
+      "context": "967a616884b815af92c459a7b8b0e922bac5ff0de3395f16dd74e7fe58a4bf63",
+      "seed": 257952141
+    },
+    {
+      "name": "ETHUSDT_20220715.npz",
+      "sha256": "f32e3f6e4d8c611b108dabb917d8693b1e930a32b366d742c0dd2495ed624960",
+      "asset": "ETHUSDT",
+      "issue": "2022-07-15 12:00:00+00:00",
+      "context": "c0b138c9c506cbe645b17e621c4c260a4e52501e1c4ec74046a1003466010d9a",
+      "seed": 3477355901
+    },
+    {
+      "name": "BTCUSDT_20220815.npz",
+      "sha256": "b063aeabea1006536ad6f4ebc72d31338a5099a4d519789f84c661ecd8c8d0a2",
+      "asset": "BTCUSDT",
+      "issue": "2022-08-15 12:00:00+00:00",
+      "context": "61b390b01cb8cfb3888b964871bdc921a715c6d99b61649e85ea9eb2055b67c8",
+      "seed": 4068477498
+    },
+    {
+      "name": "ETHUSDT_20220815.npz",
+      "sha256": "44bd82e7df0aab01110e50862b5e6d338b1b97e149a6ba6a6f8aba7b8e69d4c3",
+      "asset": "ETHUSDT",
+      "issue": "2022-08-15 12:00:00+00:00",
+      "context": "5d9dcaa82567a4edeb2a85dc352418fcd174641530769dead1317ac477d39327",
+      "seed": 899740182
+    },
+    {
+      "name": "BTCUSDT_20220915.npz",
+      "sha256": "6e7e0deb6a3259b1e775f5b1775d5e33cc51ccb5ecf87d14f709d899eac6beb3",
+      "asset": "BTCUSDT",
+      "issue": "2022-09-15 12:00:00+00:00",
+      "context": "cf86b2618c7773ac2f6ab3435498d8ac275b1149b06659751cb6c416ef1e96a9",
+      "seed": 1563766065
+    },
+    {
+      "name": "ETHUSDT_20220915.npz",
+      "sha256": "9742e9c202b1f0fad720cc5978f11a3d7a09e1d5268b92c29181adf006d2ffc3",
+      "asset": "ETHUSDT",
+      "issue": "2022-09-15 12:00:00+00:00",
+      "context": "0e69f042c85ad711cb744245b6f88a58c2100e570984c6c78c5612cbbabf9820",
+      "seed": 1457511875
+    },
+    {
+      "name": "BTCUSDT_20221015.npz",
+      "sha256": "b96cb3b90ac9f591ad548c2e0d69027932802050b23a1afd96905c999446a6f4",
+      "asset": "BTCUSDT",
+      "issue": "2022-10-15 12:00:00+00:00",
+      "context": "b92e9d1d2f5cefbdee69453ebdcdb4a95e17671bf3eebeb6a11bd1b7b54b1ad7",
+      "seed": 1294954657
+    },
+    {
+      "name": "ETHUSDT_20221015.npz",
+      "sha256": "43718d6d74504c240d9030c471b1c236e61f20558b8dcfb059ef744bc53c0b5f",
+      "asset": "ETHUSDT",
+      "issue": "2022-10-15 12:00:00+00:00",
+      "context": "633e3aa1c73e532458d4fbe3cef5974d2ce4c4969207bff321665be8a0d09f32",
+      "seed": 1464570063
+    },
+    {
+      "name": "BTCUSDT_20221115.npz",
+      "sha256": "72455ec823d3a9b638167e1c016c78f109ee0befb542cab933ab122a7ea54d6e",
+      "asset": "BTCUSDT",
+      "issue": "2022-11-15 12:00:00+00:00",
+      "context": "8d292e85d1050fa93ef00dc4a660bf9414459b60adbc3a1df8520442f1e729ef",
+      "seed": 318205583
+    },
+    {
+      "name": "ETHUSDT_20221115.npz",
+      "sha256": "7d533437c00e71aaaa9119cc5729b7607463f2932602d6b9e3f368b44264e69f",
+      "asset": "ETHUSDT",
+      "issue": "2022-11-15 12:00:00+00:00",
+      "context": "3272a660c158024cc8e32974aa2e69aefd5e86d91ad80043e7f7e21188c2ee02",
+      "seed": 2026064523
+    },
+    {
+      "name": "BTCUSDT_20221215.npz",
+      "sha256": "737e1eb0c2eabd5aea157fc0474eb3aca4cd1f9e51c8917c69bd919924061cea",
+      "asset": "BTCUSDT",
+      "issue": "2022-12-15 12:00:00+00:00",
+      "context": "e976d155214c75e45432c971d5b5b7e4dd0b9147ab1797f60c310a9b433259dc",
+      "seed": 1302808984
+    },
+    {
+      "name": "ETHUSDT_20221215.npz",
+      "sha256": "d74de2625462ebe89fadbe4431f560302cadb63653a651b4bcc2be77e2671c16",
+      "asset": "ETHUSDT",
+      "issue": "2022-12-15 12:00:00+00:00",
+      "context": "3f6bb7f8dca94a9e0c1412787bec8ec4a5d6cef1b4586db6cfd6b3a32707b701",
+      "seed": 1084253101
+    },
+    {
+      "name": "BTCUSDT_20230115.npz",
+      "sha256": "7c65458584356e1a7c2f55f45db09e7949e33f73d272ad67a492fc81b97af277",
+      "asset": "BTCUSDT",
+      "issue": "2023-01-15 12:00:00+00:00",
+      "context": "cd9924eddf0844de70a399a766fb3af26bc2893531cbf9f78a90d95176a52981",
+      "seed": 2562670563
+    },
+    {
+      "name": "ETHUSDT_20230115.npz",
+      "sha256": "2fcc3bfe0cbaf587bf448f17751a8b23f7715fa0fb82467eb86652a18b071917",
+      "asset": "ETHUSDT",
+      "issue": "2023-01-15 12:00:00+00:00",
+      "context": "43cf77a1e85c8ae706cbe85573b3c97f3f84ec915bab8a5a4815acd1e33e9296",
+      "seed": 2961792085
+    },
+    {
+      "name": "BTCUSDT_20230215.npz",
+      "sha256": "2928872f9134c32190484409e6ec6f057fded54d50f2e7bad3600fc19a41915b",
+      "asset": "BTCUSDT",
+      "issue": "2023-02-15 12:00:00+00:00",
+      "context": "e928459ba268a568d426ce57121114f5eb4b184c4e20a4abe9e3d5b41ae1f5b0",
+      "seed": 1945402909
+    },
+    {
+      "name": "ETHUSDT_20230215.npz",
+      "sha256": "10e6ec7ba4b4945323557aa5862589d667590be66f5d300afa560a4d507c7148",
+      "asset": "ETHUSDT",
+      "issue": "2023-02-15 12:00:00+00:00",
+      "context": "fb722d3ac00845d95697c47251f1682bc74bc2449089fe73c686136d88c0db1b",
+      "seed": 1507330151
+    },
+    {
+      "name": "BTCUSDT_20230315.npz",
+      "sha256": "afdb92c86c3de2c722fcd7235565117c5fd7bee86732f60f7b793b035ba03978",
+      "asset": "BTCUSDT",
+      "issue": "2023-03-15 12:00:00+00:00",
+      "context": "4fd7253babdfe112e8b7a4bc299a827ddfd3c6cae26cfc91e010b2ccc9bcb4f3",
+      "seed": 162545943
+    },
+    {
+      "name": "ETHUSDT_20230315.npz",
+      "sha256": "a5dbf20abe521827df82485a2081eb18fad06c903578f4422cabfc57442ba2a8",
+      "asset": "ETHUSDT",
+      "issue": "2023-03-15 12:00:00+00:00",
+      "context": "06520a2e2643c5a3730eeeef4509abbb2f9730b3a22dbbf08a0a460b403cc401",
+      "seed": 3747964242
+    },
+    {
+      "name": "BTCUSDT_20230415.npz",
+      "sha256": "4c552d7b90343cd47873d3f61618864afc73db4e8b8403acd01e7fcee716a133",
+      "asset": "BTCUSDT",
+      "issue": "2023-04-15 12:00:00+00:00",
+      "context": "f3da2215554056d9dbc164aa01f97f49a70ea8597c9375b510e656d4403b72cb",
+      "seed": 3034345045
+    },
+    {
+      "name": "ETHUSDT_20230415.npz",
+      "sha256": "2b254d1668c88c9f776333d6b01048919277e3c8b5e256bcc279411377cddb7c",
+      "asset": "ETHUSDT",
+      "issue": "2023-04-15 12:00:00+00:00",
+      "context": "7aff67426ee374cb77bfc37399da4afb412e56fb50975fec85e8793466d03026",
+      "seed": 1693329687
+    },
+    {
+      "name": "BTCUSDT_20230515.npz",
+      "sha256": "755cfc14d51f372bb604bed90ba6234a9472b430cf7d1e144af3dd24ec769165",
+      "asset": "BTCUSDT",
+      "issue": "2023-05-15 12:00:00+00:00",
+      "context": "354541b23009428601f0792977669262e04766db7f1852cdb9bde28b8c6d95d5",
+      "seed": 3244748054
+    },
+    {
+      "name": "ETHUSDT_20230515.npz",
+      "sha256": "3d145d906d073ef5262d2875f8b3bbcba7b84030988ec22787a972379e9c1b3f",
+      "asset": "ETHUSDT",
+      "issue": "2023-05-15 12:00:00+00:00",
+      "context": "8885171dcc48766e81c996e639bb19118d17b3b029d4e5b42338a2a264ea4257",
+      "seed": 1901660400
+    },
+    {
+      "name": "BTCUSDT_20230615.npz",
+      "sha256": "b653ee23999c61b38a91f7fda1acc39316c33685f12c791d239e73fcf49d9d46",
+      "asset": "BTCUSDT",
+      "issue": "2023-06-15 12:00:00+00:00",
+      "context": "a48afc94617a4172168094d37316bfd32280165e5cdf79800f6ea801ded5cfb9",
+      "seed": 3837220685
+    },
+    {
+      "name": "ETHUSDT_20230615.npz",
+      "sha256": "8c1292058294d929099193d44f26784270662a73d1118e8a70598619239ae59a",
+      "asset": "ETHUSDT",
+      "issue": "2023-06-15 12:00:00+00:00",
+      "context": "a8dcb04753a6600a47b887168f420fe9297a3c91219a65f474e3924b64144985",
+      "seed": 1523287464
+    },
+    {
+      "name": "BTCUSDT_20230715.npz",
+      "sha256": "fb15018e0e1da6706fd69f2bc662a36893e1d03182d50ca2601852705571eaee",
+      "asset": "BTCUSDT",
+      "issue": "2023-07-15 12:00:00+00:00",
+      "context": "047b4cdfd56c4164f7628f9fd85945aa97d869bd549855383649f0b24ee987f5",
+      "seed": 1336821633
+    },
+    {
+      "name": "ETHUSDT_20230715.npz",
+      "sha256": "de10393a1b5e6a02d25cdd156de6abc45d58f4d034275ecd09ac9c5a6e9d751d",
+      "asset": "ETHUSDT",
+      "issue": "2023-07-15 12:00:00+00:00",
+      "context": "c6faa6a2673509a416ade367599baf161321123d3294cf084c2224899127ffec",
+      "seed": 2107652247
+    },
+    {
+      "name": "BTCUSDT_20230815.npz",
+      "sha256": "1f78b41f081a4083db8c9cc58f6e7f43c2943b20751f13b56110a99a9c70e181",
+      "asset": "BTCUSDT",
+      "issue": "2023-08-15 12:00:00+00:00",
+      "context": "f46c5827d91afa470e32f8c601d8e54371f21696b303cbad54e01c093890448f",
+      "seed": 4153187482
+    },
+    {
+      "name": "ETHUSDT_20230815.npz",
+      "sha256": "e5dada9bc02085f6e835358496fb759cf41041eaa67cfba56f07dbeb40cb213f",
+      "asset": "ETHUSDT",
+      "issue": "2023-08-15 12:00:00+00:00",
+      "context": "caf4685d35bc4703034c2dd760f4a3be8559d31448ad3e1f865fdb5eb1ca43f1",
+      "seed": 3542040829
+    },
+    {
+      "name": "BTCUSDT_20230915.npz",
+      "sha256": "8b93c69acf4ea8295b7510cda13072aa1bc32efc8db5d809aa7e13b2f5b5b773",
+      "asset": "BTCUSDT",
+      "issue": "2023-09-15 12:00:00+00:00",
+      "context": "ecfce27476b9ee4b15c411002623dff23a266cd592ddb3f1db73a842d0db2870",
+      "seed": 1353321566
+    },
+    {
+      "name": "ETHUSDT_20230915.npz",
+      "sha256": "d4d31d1a09edff6dcf673226d20fef15a8e9f3a771a26c47e103aeeafbbd8e7b",
+      "asset": "ETHUSDT",
+      "issue": "2023-09-15 12:00:00+00:00",
+      "context": "5ef4e25428b5acd536785cf481b0ba22cf51521da0281824e5edc2cedd7babda",
+      "seed": 934535932
+    },
+    {
+      "name": "BTCUSDT_20231015.npz",
+      "sha256": "d7c780c9de9890439f6e113970a55fb4b97020b28381cf6e31fdae71e037fd60",
+      "asset": "BTCUSDT",
+      "issue": "2023-10-15 12:00:00+00:00",
+      "context": "fc617e90fc17590e2e7fbf8a0b09db585c4c28b8b06ef7b68944d39f3a6e6357",
+      "seed": 3162609081
+    },
+    {
+      "name": "ETHUSDT_20231015.npz",
+      "sha256": "6a39ba690d3bfc473cb3bf697c2e470d30841a077d31b70dc8beb436e4fabf80",
+      "asset": "ETHUSDT",
+      "issue": "2023-10-15 12:00:00+00:00",
+      "context": "96400bc0403e54dd3419bdef835b1d22c0524384a260dc33797719b961050ba4",
+      "seed": 130393519
+    },
+    {
+      "name": "BTCUSDT_20231115.npz",
+      "sha256": "b81cb300ed72767cfda108af406d4a80d87507140637116421368994bbda7bf2",
+      "asset": "BTCUSDT",
+      "issue": "2023-11-15 12:00:00+00:00",
+      "context": "629f0f063ef8592aebd8f1ece54f42f7cbb145a9e531da42350afa04eac57739",
+      "seed": 2900532515
+    },
+    {
+      "name": "ETHUSDT_20231115.npz",
+      "sha256": "d37fd4501938de5e3c2d71e709b8765f9db0de1f56ce729ca2479fa2ded635e4",
+      "asset": "ETHUSDT",
+      "issue": "2023-11-15 12:00:00+00:00",
+      "context": "bf23eab87c9f7d06ee28da378b8f2bd5f01c3c6f0b061d7fe41d722d6d3453c0",
+      "seed": 256828600
+    },
+    {
+      "name": "BTCUSDT_20231215.npz",
+      "sha256": "b5f98bcfc9da861b1fa42d708b6425f2ad96e499daab1606205ed462d78790a3",
+      "asset": "BTCUSDT",
+      "issue": "2023-12-15 12:00:00+00:00",
+      "context": "e8f3a20ec085b0ac6440c4188669661264bba65ba6e5ecbea730c993463ff780",
+      "seed": 386692329
+    },
+    {
+      "name": "ETHUSDT_20231215.npz",
+      "sha256": "d352d12051bca32055ee7e0a45a3a8a9c8428fe477783cdca0196c6922ee7906",
+      "asset": "ETHUSDT",
+      "issue": "2023-12-15 12:00:00+00:00",
+      "context": "2dd41f96f55cf11e4b7b63dc560a71b2f38eba6d3f999b190e369092fa77b2fe",
+      "seed": 1814600426
+    },
+    {
+      "name": "BTCUSDT_20240115.npz",
+      "sha256": "13e01571fb2d8f303619945d60c179826e1715f09067496b9e871ec07e015945",
+      "asset": "BTCUSDT",
+      "issue": "2024-01-15 12:00:00+00:00",
+      "context": "1db4f2e218566309ebe963d96cb7f94cbfe8694deae55db753cfab4addd97955",
+      "seed": 3977831781
+    },
+    {
+      "name": "ETHUSDT_20240115.npz",
+      "sha256": "9924fc48d3d8c06d412d6e53c12d53cd1d1b227bd3496aa2d5c7f8b7cf1b3912",
+      "asset": "ETHUSDT",
+      "issue": "2024-01-15 12:00:00+00:00",
+      "context": "33ef744fc62065e724b409f4a9d9a1d968660b3804c3db3c0b51874861c6bfa3",
+      "seed": 2570302896
+    },
+    {
+      "name": "BTCUSDT_20240215.npz",
+      "sha256": "0fef7afb65de7a0b9381b9fc9a308e5b45735ae090786345e401988ae18970f3",
+      "asset": "BTCUSDT",
+      "issue": "2024-02-15 12:00:00+00:00",
+      "context": "dfe1cb775ab8aa9280c548bb5f688157c40db6f6311211f76a70b0342880388a",
+      "seed": 1574288950
+    },
+    {
+      "name": "ETHUSDT_20240215.npz",
+      "sha256": "e0d1035c4198f5855bce3ce71242b1ffefbed93cdc1a116782db8b7b03d40347",
+      "asset": "ETHUSDT",
+      "issue": "2024-02-15 12:00:00+00:00",
+      "context": "8ab15bb2cf27964339d55a82a8c2cad15bac7e81cbdd2d15db08ded4692933f3",
+      "seed": 560208923
+    },
+    {
+      "name": "BTCUSDT_20240315.npz",
+      "sha256": "a4f2ed23697fa680f42167539b2916cc6794dc5295431e3142cba150fcb58417",
+      "asset": "BTCUSDT",
+      "issue": "2024-03-15 12:00:00+00:00",
+      "context": "6685810364d094d153c8bdde0f420378c1fe56fd4cec97828bdd77c5779cafe1",
+      "seed": 4103318359
+    },
+    {
+      "name": "ETHUSDT_20240315.npz",
+      "sha256": "806830bf2083bb5a4fb4630a4f08f4ee2247ba6568819ab3971f81d5874cf5d3",
+      "asset": "ETHUSDT",
+      "issue": "2024-03-15 12:00:00+00:00",
+      "context": "44e447e26f34746f8d51c87ac52b986dd61ba3e1c9f9811dad6b9335aa88b755",
+      "seed": 274819081
+    },
+    {
+      "name": "BTCUSDT_20240415.npz",
+      "sha256": "05f538cd23d57610acde54fc0aa84d5e3f0ef5be881169075618628cbb453587",
+      "asset": "BTCUSDT",
+      "issue": "2024-04-15 12:00:00+00:00",
+      "context": "11b9015d967cd6c7acbad40cb41b003d29bd538d5cef07101b115503664638f0",
+      "seed": 1310671443
+    },
+    {
+      "name": "ETHUSDT_20240415.npz",
+      "sha256": "dd23699a140e51754d721d4d6bc8e9f3c50d27fa212ca0926640d6d17e877c06",
+      "asset": "ETHUSDT",
+      "issue": "2024-04-15 12:00:00+00:00",
+      "context": "9f6ad3368406753168e9af1b7f2ea5b870926feb1c0a761033850cc98ba2c710",
+      "seed": 698651501
+    },
+    {
+      "name": "BTCUSDT_20240515.npz",
+      "sha256": "387cd8ce1429858ce4a5ffbce5837599e2eb2140765d850a96c2d8f4d7b7cb71",
+      "asset": "BTCUSDT",
+      "issue": "2024-05-15 12:00:00+00:00",
+      "context": "0880e758ddc5ecf0f95c8bb0f38994b77c99ef20a2113d25e9d11d8b3270576d",
+      "seed": 763846688
+    },
+    {
+      "name": "ETHUSDT_20240515.npz",
+      "sha256": "2c2cf483c38e22dc589c0d28d3e303138817c925c3a48c3423479b5d832455f2",
+      "asset": "ETHUSDT",
+      "issue": "2024-05-15 12:00:00+00:00",
+      "context": "171b0e9838e1ec7f08bc4fb1e89ac4a18f3d0e95c0bd3904bf595fcfe876165d",
+      "seed": 1286493460
+    },
+    {
+      "name": "BTCUSDT_20240615.npz",
+      "sha256": "c06b11649df3a43d5d1ee45a4de4b37e21e0b13f3255dd3e2fb51a3b3ddd0a12",
+      "asset": "BTCUSDT",
+      "issue": "2024-06-15 12:00:00+00:00",
+      "context": "0d639961f7ec4cc09b4e2494b22c5467c14f819b439763b19c2cb2aed1b8cd06",
+      "seed": 1593495165
+    },
+    {
+      "name": "ETHUSDT_20240615.npz",
+      "sha256": "6d49622cfb636578f083f10733242e09cf35627ebae34a7b73079bcc4f095886",
+      "asset": "ETHUSDT",
+      "issue": "2024-06-15 12:00:00+00:00",
+      "context": "95ccca05df58b76aaa98c0dc396f4ddaf9333f794db497840ef99e20fe9287f5",
+      "seed": 2596513014
+    },
+    {
+      "name": "BTCUSDT_20240715.npz",
+      "sha256": "3f9b8bb1d44a502602797d523ae01164e69756a80450fdff43ea978bbca650e7",
+      "asset": "BTCUSDT",
+      "issue": "2024-07-15 12:00:00+00:00",
+      "context": "104db3d0dcc81f4292788f3ee42835c028a544b44cdc18be5512b85d43bf2067",
+      "seed": 459017653
+    },
+    {
+      "name": "ETHUSDT_20240715.npz",
+      "sha256": "4bee2aaa362058a340ce0b98998cdfc2e770926a8d3124fb21fae3463fabaaac",
+      "asset": "ETHUSDT",
+      "issue": "2024-07-15 12:00:00+00:00",
+      "context": "83c97422b47f21e96fb5d5b02ec8bb9fd5c23879a61b3c13e46ff823fb4609ee",
+      "seed": 3475382624
+    },
+    {
+      "name": "BTCUSDT_20240815.npz",
+      "sha256": "f9d812ea500049d15c879572b7a7a79d28a9db37a53e0187f61a88596a8b64f4",
+      "asset": "BTCUSDT",
+      "issue": "2024-08-15 12:00:00+00:00",
+      "context": "1542aaf4966a4012182a09adc9f6dc3cdf43929088484aa1b4c2934ed571a348",
+      "seed": 3490253492
+    },
+    {
+      "name": "ETHUSDT_20240815.npz",
+      "sha256": "83114740eaf86f22cab8f088cbfb16a473cd581eb111a512093a5907ff41682d",
+      "asset": "ETHUSDT",
+      "issue": "2024-08-15 12:00:00+00:00",
+      "context": "dbc00354189c6359b75aa6b781a779bf9e9dcd6ea44b77b1c7b8db34fc05af0d",
+      "seed": 4030728113
+    },
+    {
+      "name": "BTCUSDT_20240915.npz",
+      "sha256": "18f85914f66907c9896babe508e3166a2d5cf6dc3cef0c003dd3becddd4bc76e",
+      "asset": "BTCUSDT",
+      "issue": "2024-09-15 12:00:00+00:00",
+      "context": "cf8751f5f6b17d7d92cf5ea3c5c436f26b56f2d4f7e13783ab1b800c6a6e3e77",
+      "seed": 4294568485
+    },
+    {
+      "name": "ETHUSDT_20240915.npz",
+      "sha256": "53e6bd562515413427fdc2a14d8a56f95d27cb933104636bd8adb46b6fafbcf9",
+      "asset": "ETHUSDT",
+      "issue": "2024-09-15 12:00:00+00:00",
+      "context": "1251c2bbcd53ead9fcb7ca396e7f35efa057f30f4be9c9d696db19398493591e",
+      "seed": 2441697889
+    },
+    {
+      "name": "BTCUSDT_20241015.npz",
+      "sha256": "1de0add5a1a29ecd2683290c6109b4fcc8817c7164f3835c6d614bcb6eba5079",
+      "asset": "BTCUSDT",
+      "issue": "2024-10-15 12:00:00+00:00",
+      "context": "ade7c9273f1de5266d72b1494fa2292c8ab69a776e3f24673eff57b981254a45",
+      "seed": 1001750745
+    },
+    {
+      "name": "ETHUSDT_20241015.npz",
+      "sha256": "e83c49cfc5c835a2d2feefc8829ea3a8a4ce1a21e90747dff65a7edd25bdd15c",
+      "asset": "ETHUSDT",
+      "issue": "2024-10-15 12:00:00+00:00",
+      "context": "b6411b5f379149b85dbedeb01d1403c217159330fc447c24cf6b01f5f45bbc62",
+      "seed": 3796879720
+    }
+  ],
+  "model": {
+    "model": "Kronos-mini",
+    "revision": "f4e68697d9d5aed55cef5c96aabc3376bcad9f81",
+    "tokenizer": "Kronos-Tokenizer-2k",
+    "tokenizer_revision": "26966d0035065a0cae0ebad7af8ece35bc1fb51c",
+    "max_context": 2048,
+    "device": "cuda",
+    "torch": "2.13.0+cu126",
+    "threads": 2,
+    "Kronos-Tokenizer-2k_sha256": "b97ec46b3b72160509e289183eaf7bdf5f0dac5bb9b49522f6d46638a99a8717",
+    "Kronos-mini_sha256": "a7d5f37e2e9fbd9891f7d7d4f72574512dd1f704fee14223e0a8cd0fbf54197c"
+  },
+  "parity": {
+    "passed": true,
+    "steps": 5,
+    "start_length": 400,
+    "max_logit_error_s1": 7.62939453125e-06,
+    "max_logit_error_s2": 1.049041748046875e-05
+  }
+}

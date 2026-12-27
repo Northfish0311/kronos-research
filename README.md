@@ -22,7 +22,7 @@ python -B verify.py
 
 ## 当前结论
 
-原固定校准的五日终点误差低于价格不变基线，优势主要来自 BTC。历史只有 25 个测试日期，同日两币可能一起涨跌，尚无稳定优势的证据。当前保留原固定校准为研究对照。
+2026 年回放中，固定校准的五日终点误差低于价格不变基线，优势主要来自 BTC。扩展到 2021 至 2024 年的 41 个完整月度日期后，原始 mini 五日方向只命中 39/82，终点误差 7.346%，价格不变为 6.885%。历史尚未证明稳定优势。[扩展回测](outputs/kronos-series-20261227/03_history/raw_metrics.csv)
 
 | 120 小时终点平均绝对百分比误差，越低越好 | 旧 90 天 | 新增 35 天 | 25 日期合计 |
 | --- | ---: | ---: | ---: |
@@ -51,4 +51,6 @@ python -B verify.py
 - [模拟交易](outputs/github-kronos-study-20261225/replay.csv) 设单边手续费 0.10%、滑点 0.05%，以现金和持有作对照。研究代码仅用公开行情。
 - XAU/USD 国际现货黄金单独核对，现有数据止于 2026 年 9 月。[报价核验](outputs/github-kronos-study-20261225/xau/quality.json) 与早期黄金期货、PAXG、A 股实验分开保存。
 
-[第三方来源与许可说明](THIRD_PARTY.md) · [实验流程与数据边界](docs/reproduce.md)
+## 许可与来源
+
+原创研究代码采用 [MIT 许可](LICENSE)。欢迎修改、复用和提交改进，请保留署名及许可文本。上游 Kronos 保留[原 MIT 许可](work/kronos_research/vendor/LICENSE)。第三方数据和模型权重按各自来源的条件使用。[来源说明](THIRD_PARTY.md) · [数据边界](docs/reproduce.md)
