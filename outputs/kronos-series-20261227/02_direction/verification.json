@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "8cd8cccb392c68282b8e3dfb0e7d4b0301cfc4d9540d73a5efbe5f388ee132e9",
+  "common_sha256": "65c1860a0ad6ac2215adab2f5d436dd066d2c73c66cabb120116fbce926a6356",
+  "files": {
+    "windows.csv": "13433bf90fb1cf4de43ca9eca36589e3e636635753eeb6383abbe7392efa3385",
+    "metrics.csv": "d30f576c3edc7a1b4bf8c711ea8d30f346896f090049172144e3567cef41829e",
+    "components.csv": "f836b31e6f1396c955ae691f1080c8f5e7129f6adb2ceda376fe6722d34c8b1e",
+    "magnitude.csv": "630df221d7a1dc0a6a50dc3cf2d783dc59279cad65673a736e3f11e8a4ca8ce9",
+    "coefficients.json": "048e4dfdcff3c32d32577393557ca5f68c05400a059029242e8a9a8720a5abba"
+  },
+  "paired_dates": 25,
+  "models": 8,
+  "last_label": "2026-05-06 04:00:00+00:00",
+  "first_scored": "2026-08-04 12:00:00+00:00"
+}
