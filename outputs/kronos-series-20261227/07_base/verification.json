@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "74ba78d8f68eb2a83d97b2f3290c88b9b03138d2b1a91fd162af81209bd36caf",
+  "common_sha256": "65c1860a0ad6ac2215adab2f5d436dd066d2c73c66cabb120116fbce926a6356",
+  "files": {
+    "windows.csv": "ec7089bfc511e342d869bd4a1ded3c0bff4ab051e5a226fc970c71e02c750c2b",
+    "metrics.csv": "1781db7baf346be87c3a11363bc931e7645d63b397b298f81eab0f35c09001c5",
+    "training.json": "578f2842553de72b1272e9e63e86241a473cb08954184d6e930c1d9598f37e41",
+    "samples.json": "ff5b5d75fac512552cd25d8ca5b2b029ed011c46c461c48f8940848ae7c4a6a0"
+  },
+  "tag": "base",
+  "matched": 36,
+  "SC": 8,
+  "amendment": "3f3e71ba5bc0b6b4168dc784ae7d5ac31d3505b8d41ff6ec6b766afef102bb76"
+}

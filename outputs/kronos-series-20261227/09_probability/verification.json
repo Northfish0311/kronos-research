@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "ca50567aec3737e7b11bf711c554de144d03897503e2840696c7517620223c96",
+  "common_sha256": "65c1860a0ad6ac2215adab2f5d436dd066d2c73c66cabb120116fbce926a6356",
+  "files": {
+    "fit.csv": "569d4ffc616b40bbbad6700d608aac70556ad60f3a6e06816f3081fcf08c2a02",
+    "development.csv": "ec12acbd3c322037cff16d3ea8ddfa6e661aabaf9244b3370d753a1f04bc0fcb",
+    "windows.csv": "4f30d833d3a3abfaf170d42014ccb2e0740a279a51d3dc4bb0cba2d4473bfab9",
+    "scores.csv": "7f92ce14e4ba5a1dfea3b1c56e1c74e527dde86e3cb1f020c1825dec567f3b2a",
+    "reliability.csv": "8ac37f760555b604f1231394effa0720a2dbed1bbef7f5c2121423c502a8fe7d",
+    "costs.csv": "5c06670ecc7caf832374348926982d119dc2ca2dac7313adb5b1025b3a8138b6"
+  },
+  "protocol_sha256": "db03ec918d74f32819ba4fbb042b6ebad6e6d458cf417d2b61cddf36342c3eb1",
+  "h": 120,
+  "samples": 64,
+  "development": 84,
+  "scored": 108,
+  "fee_per_side": 0.001,
+  "slip_per_side": 0.0005,
+  "entry_delay_h": 1
+}

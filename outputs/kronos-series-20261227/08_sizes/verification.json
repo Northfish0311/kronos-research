@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "5c07ffd86588bf83d6dff46f1fdc93945d1b7ef5a6149d17d8bf0c1772bb22a2",
+  "common_sha256": "65c1860a0ad6ac2215adab2f5d436dd066d2c73c66cabb120116fbce926a6356",
+  "files": {
+    "windows.csv": "e2b1f5522750817d532d792a7c5634e7d123ec77dd25ba1607565f4977f79627",
+    "metrics.csv": "0ad9d28abf730b10cfefe537b97b2d5c86479354384cd7c93c3ed4ab42bdfa2f"
+  },
+  "device": "cached",
+  "verified_legacy": 108,
+  "SC": 8,
+  "amendment": "3f3e71ba5bc0b6b4168dc784ae7d5ac31d3505b8d41ff6ec6b766afef102bb76"
+}

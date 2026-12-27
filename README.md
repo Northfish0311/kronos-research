@@ -4,7 +4,7 @@
 
 用同一批 BTCUSDT 和 ETHUSDT 现货小时线，检验 Kronos 的五日收盘价预测能否优于沿用最后成交价。研究以模拟回放和提前存档的预测为准。
 
-[研究全文](docs/kronos.md) · [实验记录](docs/experiments.md) · [复现步骤](docs/reproduce.md) · [GitHub 项目索引](outputs/github-kronos-study-20261225/project_index.csv) · [前瞻预测](outputs/kronos-forward-20261227/forecast_manifest.json)
+[概率与交易成本](docs/probability.md) · [模型区别](docs/model-guide.md) · [实验记录](docs/experiments.md) · [复现步骤](docs/reproduce.md) · [历史研究全文](docs/kronos.md) · [GitHub 项目索引](outputs/github-kronos-study-20261225/project_index.csv) · [前瞻预测](outputs/kronos-forward-20261227/forecast_manifest.json)
 
 ## 一起研究
 
@@ -32,6 +32,16 @@ python -B verify.py
 | 多因子等权融合 | 3.257% | 4.883% | 3.712% |
 
 合并时每个日期等权，前后两段分别有 18 和 7 个日期。固定校准的五日方向命中为 BTC 17/25、ETH 12/25。原始 10% 到 90% 采样区间在新增段仅覆盖 4/14 个实绩。命中率、价格误差和扣费后的模拟收益分别报告。[逐窗明细](outputs/kronos-factors-20261227/forecasts.csv) · [多因子与区间实验](outputs/kronos-factors-20261227/report.md)
+
+## 看涨的路径有多少，最后涨了几次
+
+2026 年回放的 50 个资产窗口里，有 25 个至少六成路径看涨。该组平均看涨占比达 79.5%，五天后实际上涨 13 次。按信号后一小时买入、在五日终点卖出的假设，扣除双边手续费和滑点后，平均每笔 +0.026%。剔除表现最好的日期后，平均每笔 −0.829%。更早回放的高组仅 10/20 上涨。[概率校准、模拟成本与局限](docs/probability.md)
+
+## 更大模型和更多采样
+
+以相同的 18 个日期、每币每窗 8 条路径比较三种模型。small 和 base 各自冻结主干，仅训练两个输出层。四组验证均保留原版。下图列出训练后第 1 轮供复核。另用 25 个日期比较 mini 的采样次数，从 64 到 128 路的终点误差从 3.911% 降到 3.904%，两者方向均命中 29/50。[模型说明](docs/model-guide.md) · [逐项实验与复核](docs/experiments.md)
+
+![同一组 36 个资产窗口的模型误差与方向命中，五组终点误差均高于价格不变的 3.338%](docs/model-comparison.png)
 
 ## 前瞻记录
 

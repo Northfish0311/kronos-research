@@ -17,3 +17,33 @@ python -B -X utf8 work/kronos_research/score_forward_20261227.py --status
 - 原始误差、校准误差、路径误差和方向命中均单列。冻结输入的散列用于发现文件变化，无法证明预训练期未接触过历史行情。
 
 [研究全文](kronos.md) · [实验日志](experiments.md) · [项目首页](../README.md)
+
+## 逐项复算
+
+保留工作目录中的原始记录。先安装基础依赖，再运行离线复算。临时副本只含存档和研究脚本，计算完成后逐列比对输出。浮点数按绝对误差 1e−8 或相对误差 1e−10 核对。
+
+~~~bash
+python -B replay.py
+python -B replay.py --only 01_assets
+python -B work/kronos_research/series_06_forward.py status
+~~~
+
+- 第 01、02 项从存档行情、已核验的采样和特征表重新训练回归或分类模型。第 04 项用已经提取的主动买卖、资金费率和持仓量特征，重新拟合所有对照。原始合约归档由 [Binance](https://data.binance.vision/?prefix=data/futures/um/daily/metrics/) 提供，实际使用的文件摘要和特征时间在实验目录。重建特征还需要按现货 meta 清单获取带主动买入字段的原始分页。
+- 第 03 项扩展行情为抽样的 520 小时窗口，存在缺口的原始行也保留。第 05 项从第 03 项和 2026 年的采样复算五个周期的实际误差。每个周期使用同一批日期。
+- 第 06 项的离线测试验证时钟和评分。运行 `series_06_forward.py score` 只在到期后取数；`cycle` 还会在旧预测完成后调用本机 CUDA 与已有权重生成下一批。命令从仓库根目录使用 `work/kronos_research/` 前缀。原首批清单只记录行情截止时刻，后续批次追加实际生成时间。
+
+- 第 07 项从 72 个存档逐窗样本分别检查 small 和 base 的原版、验证所选轮次和第 1 轮。第 08 项用旧样本复核三种原版模型，再用第二批 50 个样本重算 16 至 128 路的差异。两项可在没有显卡和权重的环境复算指标。
+- 第 09 项从两组开发期和测试期的原始 64 路样本复算分组、概率和现货模拟成本。单独运行 `python -B replay.py --only 09_probability`。标准库校验另从表格重算平滑概率、交易延迟、双边扣费、Brier 分数和剔除最佳日期的影响。
+
+## 从权重重新训练
+
+离线复算只审计保存的预测和验证损失。若要重训，请在独立的工作副本中把 `outputs/kronos-series-20261227/07_base` 和 `07_small` 原样移到副本外保存。训练程序使用全新输出目录，比较阶段拒绝覆盖已有核验清单。检查点存放在 Hugging Face 本地缓存，按 [engine.py](../work/kronos_research/engine.py) 的 PINS 表匹配仓库修订。以下命令在该工作副本根目录运行，需要 CUDA 环境。
+
+~~~bash
+python -B work/kronos_research/series_07_heads.py small train
+python -B work/kronos_research/series_07_heads.py small compare
+python -B work/kronos_research/series_07_heads.py base train
+python -B work/kronos_research/series_07_heads.py base compare
+~~~
+
+双输出层权重写入相应的 raw 目录，由 Git 忽略。新环境下显卡、浮点运算和随机数实现可能影响逐条采样。绘图可另装 Matplotlib 后运行 `python -B plot_comparison.py`。若系统没有可用中文字体，用环境变量 `KRONOS_CHINESE_FONT` 指定字体文件。

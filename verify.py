@@ -34,6 +34,64 @@ def check(p, expected):
         raise ValueError(f"Digest mismatch: {p.relative_to(ROOT)}")
 
 
+def check_probabilities(prices):
+    """Independent check from the archived signals, time boundaries and spot closes."""
+    folder = SERIES / "09_probability"
+    training = read_csv(folder/"development.csv")
+    test = read_csv(folder/"windows.csv")
+    assert (len(training), len(test)) == (84, 108)
+    scores = read_csv(folder/"scores.csv")
+    costs = read_csv(folder/"costs.csv")
+    for phase, n, n_high, up in [("early", 58, 20, 10), ("recent", 50, 25, 13)]:
+        train = [r for r in training if r["phase"] == phase]
+        rows = [r for r in test if r["phase"] == phase]
+        assert len(rows) == n
+        assert max(datetime.fromisoformat(r["due"]) for r in train) <= min(
+            datetime.fromisoformat(r["issued_at"]) for r in rows)
+        for part in [train, rows]:
+            assert len({(r["issued_at"], r["asset"]) for r in part}) == len(part)
+            assert all(i == 2 for i in Counter(r["issued_at"] for r in part).values())
+            for r in part:
+                a, t = r["asset"], datetime.fromisoformat(r["issued_at"])
+                assert a in ASSETS
+                due = t + timedelta(hours=120)
+                assert due == datetime.fromisoformat(r["due"])
+                anchor, entry, end = (float(r[k]) for k in ("anchor","entry","exit"))
+                if phase == "recent":
+                    assert (anchor, entry, end) == (prices[a,t], prices[a,t+timedelta(hours=1)], prices[a,due])
+                f = float(r["fraction"])
+                assert 0 <= f <= 1 and (64*f).is_integer()
+                assert r["signal"] == ("high" if f >= .6 else "middle" if f >= .4 else "low")
+                assert int(r["up"]) == int(end > anchor)
+                net = 100*(end/entry * .9995*.999/(1.0005*1.001)-1)
+                assert math.isclose(net, float(r["net_pct"]), abs_tol=1e-9)
+        for r in rows:
+            prior = (sum(int(j["up"]) for j in train) + 3)/(len(train) + 6)
+            group = [j for j in train if j["signal"] == r["signal"]]
+            p = (sum(int(j["up"]) for j in group) + 1)/(len(group) + 2)
+            assert math.isclose(prior, float(r["prior"])) and math.isclose(p, float(r["bayes"]))
+        def combined(x):
+            return x["phase"] == phase and x["asset"] == "ALL" and x["split"] == "combined"
+        for method in ("prior", "fraction", "half", "bayes"):
+            report, = [r for r in scores if combined(r) and r["method"] == method]
+            observed = mean((float(r[method])-int(r["up"]))**2 for r in rows)
+            assert math.isclose(observed, float(report["brier"]), abs_tol=1e-10)
+        high = [r for r in rows if r["signal"] == "high"]
+        assert len(high) == n_high and sum(int(r["up"]) for r in high) == up
+        result, = [r for r in costs if combined(r) and r["rule"] == "high"]
+        avg = mean(float(r["net_pct"]) for r in high)
+        assert math.isclose(avg, float(result["mean_per_trade_pct"]), abs_tol=1e-9)
+        by_day = defaultdict(float)
+        for r in high:
+            by_day[r["issued_at"]] += float(r["net_pct"])
+        best = max(by_day, key=by_day.get)
+        without = mean(float(r["net_pct"]) for r in high if r["issued_at"] != best)
+        if phase == "recent":
+            assert math.isclose(without, -.829099, abs_tol=1e-6)
+        print(phase, "high", f"{up}/{n_high}", "mean net %", round(avg, 6),
+              "excluding best total day", best[:10], round(without, 6))
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run without -O")
@@ -56,6 +114,8 @@ def main():
         check(SERIES / "plan.json",v["plan_sha256"])
         if "amendment" in v:
             check(SERIES / "amendment.json",v["amendment"])
+        if "protocol_sha256" in v:
+            check(p.parent / "protocol.json",v["protocol_sha256"])
         for file, digest in v["files"].items():
             check(p.parent / file, digest)
         if p.parent.name=="03_history":
@@ -128,6 +188,7 @@ def main():
         assert math.isclose(mean(row[2] for row in data),expected,abs_tol=0.00001)
         print(m,round(mean(row[2] for row in data),5))
     assert [sum(x[3] for x in groups["kronos_calibrated"] if x[0]==a) for a in ASSETS]==[17,12]
+    check_probabilities(prices)
     print("PASS: links, historical inputs, 110 main caches, 108 comparison caches, paired endpoints and saved forward record")
 
 

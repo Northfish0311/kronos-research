@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-28",
+  "scope": "Exploratory diagnostic of the probability and cost ideas from https://x.com/poxxwavve/status/2135088698010022143. Prior model results already known. No quotes for binary contracts and no order book. No changes to issued forecasts.",
+  "signal": "For each H120 BTC/ETH pair of forecasts use the share of the original 64 mini paths strictly above last close. Low below 0.40, middle from 0.40 to below 0.60, high at or above 0.60. Fixed illustrative thresholds. No searches.",
+  "fit": "For the 2026 replay pool the 24 calibration and 6 validation dates. Freeze before the 18 old and 7 later dates. For the earlier stress period use only its first 12 complete monthly dates as development and score the remaining 29 dates. Add one count per cell to the three by two signal vs outcome table. Compare conditional probability with its own marginal, raw fraction and constant 0.5 using Brier score. Bootstrap paired dates, 10000 draws, seed 20261228.",
+  "cost": "Spot only. Separate diagnostic of realized net returns on high signals and a fixed rule to accept only bins with positive mean historical net returns. One equal-notional hypothetical round trip per accepted window, hold cash otherwise. Entry at t+1h close, exit at t+120h close. Apply 0.10% fee and 0.05% adverse slippage per side. Compare unfiltered and unconditional training-mean gates, and cash. Disjoint windows. No reinvestment, execution guarantee, market impact, or Kelly sizing."
+}

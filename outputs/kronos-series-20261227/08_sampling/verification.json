@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "5c07ffd86588bf83d6dff46f1fdc93945d1b7ef5a6149d17d8bf0c1772bb22a2",
+  "common_sha256": "65c1860a0ad6ac2215adab2f5d436dd066d2c73c66cabb120116fbce926a6356",
+  "files": {
+    "windows.csv": "67e94c6e522747c465adba26445272756ae28e980368a1a7d9ccdf5f73e08446",
+    "metrics.csv": "7bc437cfc5de90e6332f7a4ddcc6b328b9c8defb7356ad219007adb1b3396039",
+    "samples.json": "31f35e8fc571c2ff1627f9c87f3497dccdc1f45d7584be04e68d8fd7d6aa28fe"
+  },
+  "device": "cuda",
+  "additional_batches": 50,
+  "amendment": "3f3e71ba5bc0b6b4168dc784ae7d5ac31d3505b8d41ff6ec6b766afef102bb76",
+  "flips_between_64": 2,
+  "mean_abs_difference_pct": 0.13782410789928784,
+  "parity": {
+    "passed": true,
+    "steps": 5,
+    "start_length": 400,
+    "max_logit_error_s1": 7.62939453125e-06,
+    "max_logit_error_s2": 1.049041748046875e-05
+  }
+}
