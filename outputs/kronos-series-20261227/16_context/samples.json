@@ -1,0 +1,202 @@
+[
+  {
+    "file": "BTCUSDT_20260804.npz",
+    "sha256": "acc6fc7047498b0f0474248ff2a79c74d557aa9692839d67183dfcb7797d8c00"
+  },
+  {
+    "file": "ETHUSDT_20260804.npz",
+    "sha256": "02e6e294a1e528144fa1c9c27e054b90ce1a5a8f79cc1cdd8ad01569866689b3"
+  },
+  {
+    "file": "BTCUSDT_20260809.npz",
+    "sha256": "afb697e58135e69748adceb93a86ea51490f3e1ea0f0f0f93271263c4b9e596c"
+  },
+  {
+    "file": "ETHUSDT_20260809.npz",
+    "sha256": "e6c23886a843eb650f934e72a0de0a4d24d6c758613bf1c8865136b7447be22d"
+  },
+  {
+    "file": "BTCUSDT_20260814.npz",
+    "sha256": "4605d1ba4d8004d0134590e749ea1c3d3435d40772bd3e71a2f3fffed503dc99"
+  },
+  {
+    "file": "ETHUSDT_20260814.npz",
+    "sha256": "0fbf42ff2feb3cb46e4145db7b5616e7c9f149ea90c643b168b554e468ce3ef8"
+  },
+  {
+    "file": "BTCUSDT_20260819.npz",
+    "sha256": "9115c5df45b83b2e8477efd801514f37a882b45b9465b44d8e0987965377f708"
+  },
+  {
+    "file": "ETHUSDT_20260819.npz",
+    "sha256": "4a7d9bb8096864869933a3ecd6b1ace731659b2e4043ddbd70e99f394f327393"
+  },
+  {
+    "file": "BTCUSDT_20260824.npz",
+    "sha256": "d2b2e02c3acadf9d6bb783cd4738f087df68f42ac28d282538cf74af56ef3f9f"
+  },
+  {
+    "file": "ETHUSDT_20260824.npz",
+    "sha256": "72890fb14c349fa6df09cbde9eb76165b245879a54c654ed8b6fc834ff08287b"
+  },
+  {
+    "file": "BTCUSDT_20260829.npz",
+    "sha256": "b6d354106ce6ac2443580967e8dcf13d90f63262ab080c0e4d1fb6c3032c2574"
+  },
+  {
+    "file": "ETHUSDT_20260829.npz",
+    "sha256": "7879df7eb7a28e77e39e7588269659da338c5a528699e35996804b1231c643a0"
+  },
+  {
+    "file": "BTCUSDT_20260903.npz",
+    "sha256": "4c45e9589cdc6daf0997634127d339ad53f8ff26f73d23794186ac5366867ec7"
+  },
+  {
+    "file": "ETHUSDT_20260903.npz",
+    "sha256": "cbc6353e3177df347da856b87f83734de75c80d28ef991253f85af2ae63c95b3"
+  },
+  {
+    "file": "BTCUSDT_20260908.npz",
+    "sha256": "ce88edb1645c8777e658b9a7141ccc4ec3466abc40a0a1bb5c588f79fe376b22"
+  },
+  {
+    "file": "ETHUSDT_20260908.npz",
+    "sha256": "9af65dc6490880774799d1b17e61aae2dd55f2969d123a4aca0e1a096ff976a0"
+  },
+  {
+    "file": "BTCUSDT_20260913.npz",
+    "sha256": "c9f3beac9979318317903312b3a65d3f3f2cf477558a65342fbd270bb392e3c9"
+  },
+  {
+    "file": "ETHUSDT_20260913.npz",
+    "sha256": "b80d65d8951b5f467dd537ff1072355a30a6ba13246184a736b9d723a742109e"
+  },
+  {
+    "file": "BTCUSDT_20260918.npz",
+    "sha256": "c250cabfb724cd11742aa9a11b44fb0c77cf06a4ef589053c5380a0fe3cc0de4"
+  },
+  {
+    "file": "ETHUSDT_20260918.npz",
+    "sha256": "fbd7016d147a4fe431faf5493e742a7dc60908c4f309a3f182ea19ea596b41f6"
+  },
+  {
+    "file": "BTCUSDT_20260923.npz",
+    "sha256": "676d789fa69cd816437e5a80abb124dbb9a8e51b73bdb46fe0747957b0bb7403"
+  },
+  {
+    "file": "ETHUSDT_20260923.npz",
+    "sha256": "49f043bb7eee9a42858d4071c2cf31a672c305fa91e4c28adf9048fdf3f4ea3d"
+  },
+  {
+    "file": "BTCUSDT_20260928.npz",
+    "sha256": "1099dcef4c81139f6577be1d63c53eef592af654f440c514bad2f24b462e57cc"
+  },
+  {
+    "file": "ETHUSDT_20260928.npz",
+    "sha256": "f320c0b9caa4bcc2abadda03f97e3625ecec08497a43a7c7c4f7311a47dbebda"
+  },
+  {
+    "file": "BTCUSDT_20261003.npz",
+    "sha256": "c4c865c2230e4dccca599bc2edcd0529dbae210255f5981e796385969073297e"
+  },
+  {
+    "file": "ETHUSDT_20261003.npz",
+    "sha256": "a65668c8c101375ca473b43fbc2d090520259d7967816c16b9ca443930727192"
+  },
+  {
+    "file": "BTCUSDT_20261008.npz",
+    "sha256": "79092443a6766537a520dcbae1b37077d3d74879e292ffa80c4f3f02b3fde2cf"
+  },
+  {
+    "file": "ETHUSDT_20261008.npz",
+    "sha256": "806eef840952fc33354773eeec412ed56c1a7c7a38b70f4ed82627828c97589c"
+  },
+  {
+    "file": "BTCUSDT_20261013.npz",
+    "sha256": "a031e056c885ff9fa01974e971f714e752de658ee0b9624ec6c107e24c22a48c"
+  },
+  {
+    "file": "ETHUSDT_20261013.npz",
+    "sha256": "8efe98cae5ffa14cd0f9c6abfa9cb41ebabf1e1fdb898a55dba64360bd887c2d"
+  },
+  {
+    "file": "BTCUSDT_20261018.npz",
+    "sha256": "8db0b2a974a4fd1e15502d7b49ac6b1a01d083b40a4cda2f4eec25fca45de7fb"
+  },
+  {
+    "file": "ETHUSDT_20261018.npz",
+    "sha256": "66f373372bf9d487db3d3f70e3301789aea7a75dedbdaa4200261e464d255f60"
+  },
+  {
+    "file": "BTCUSDT_20261023.npz",
+    "sha256": "ed71540b07954ae031a5de507e4e7ec90547858132305a2da17e9e321671ca07"
+  },
+  {
+    "file": "ETHUSDT_20261023.npz",
+    "sha256": "c460781785b3f7f4073b92f5881d79f899386d8492b6ef20053bf262d13dac1c"
+  },
+  {
+    "file": "BTCUSDT_20261028.npz",
+    "sha256": "8c0ded95cbc7a653a886ad107a6009d8c88d5a70d827fd52d5c1e4059e0b9b18"
+  },
+  {
+    "file": "ETHUSDT_20261028.npz",
+    "sha256": "97d1502849bbcfbfd9b45e235e7ed3cf8a03b5fdc2acf65118cfa830bd6efc58"
+  },
+  {
+    "file": "BTCUSDT_20261117.npz",
+    "sha256": "42738ca64c42f860c8f991e78fdc6dd4875f08e146f14d29d4c352a684ce644c"
+  },
+  {
+    "file": "ETHUSDT_20261117.npz",
+    "sha256": "47977090ca525963b5d80dfec901449e0a2af73e5502ff63d94d5347780863d9"
+  },
+  {
+    "file": "BTCUSDT_20261122.npz",
+    "sha256": "717f7d5750c91f2ef5cdb94c1a610841e0b6da52b1ea6b542a3f534e9f3dff8a"
+  },
+  {
+    "file": "ETHUSDT_20261122.npz",
+    "sha256": "738ead5eaa4337aed98339c0a95cb14687262cac12d28c582b02809881f8656d"
+  },
+  {
+    "file": "BTCUSDT_20261127.npz",
+    "sha256": "461b4d945401bbea883eae6a2b452c12a65f08861b4b7d2d1b48267e55522300"
+  },
+  {
+    "file": "ETHUSDT_20261127.npz",
+    "sha256": "4961cc9fbbb89ee6e414d0230958a1a56fc71254a7d190c6f4fbf123f54bf331"
+  },
+  {
+    "file": "BTCUSDT_20261202.npz",
+    "sha256": "9fa5f13790bdda17226607203be79d5118f823d6f3cf5acb4d06ea4b61dd2a72"
+  },
+  {
+    "file": "ETHUSDT_20261202.npz",
+    "sha256": "63e4ae3c648d7e2840ea214b7f061669a3f87414f78317c73229383e79580a0f"
+  },
+  {
+    "file": "BTCUSDT_20261207.npz",
+    "sha256": "c5cd19a7bc78490e1844afd0e8e34e258101edb336200af84e0305aa1395c935"
+  },
+  {
+    "file": "ETHUSDT_20261207.npz",
+    "sha256": "64e6319b35f4802c3026481687980add005130b1252a8204278dddc19ff9d4f8"
+  },
+  {
+    "file": "BTCUSDT_20261212.npz",
+    "sha256": "921c241c4b687d11e66a6808310ec26632eaceac7136f13cd8461f8c00e6e60a"
+  },
+  {
+    "file": "ETHUSDT_20261212.npz",
+    "sha256": "1eeba0bc9fba29c6cc5f7c3a5fe3998ab15928fb7ca9b1db20f0365eca067aa6"
+  },
+  {
+    "file": "BTCUSDT_20261217.npz",
+    "sha256": "bb0c32b52f9915f5818f870ae951d651a150d873407a62002710908c736297e2"
+  },
+  {
+    "file": "ETHUSDT_20261217.npz",
+    "sha256": "5876a20fd58e07f9d9955af7d33061bf7d1cd70173988301d3f14f44ab67233f"
+  }
+]

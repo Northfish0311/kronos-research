@@ -1,0 +1,985 @@
+{
+  "protocol": "c9be9c6b60c18daca424a5dbb7cad30d652fe8ab5455bf75ab252f7a215523ed",
+  "gpu": "NVIDIA GeForce MX250",
+  "torch": "2.13.0+cu126",
+  "sources": {
+    "engine.py": "efb888f3981c83a8308519dde32d9b4f1a301df04f0f42ae114a4239a535a624",
+    "engine_cached.py": "67ec387fe391da28ea63e3f7e7a7cf08c7c4c4533e444825a3d7c64868ac3035",
+    "engine_static.py": "8d5ecbfa269d2082a2192e1ab6c3bcc53862128591e93f3dedfc45aff1e74eeb",
+    "series_16_paths.py": "0fe22105a63b0e49ce8355a08cbd235772923fe12e13095f7a81cc1d74df2579",
+    "benchmark_static.py": "157a71148d3760ff4c24ff3661fd8518c3957dd877f837617eaee5eade0a0f4d"
+  },
+  "inference": "2ca5f6234b37775fab968b1595138c3ad587138162203e75b9e1f230db25cc7b",
+  "rows": [
+    {
+      "file": "BTCUSDT_20260804.npz",
+      "method": "cached",
+      "context": 400,
+      "seconds": 5.625385699997423,
+      "peak_allocated_mib": 496.9990234375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260804.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.1734299000090687,
+      "peak_allocated_mib": 402.5966796875,
+      "equal_closes": 7680,
+      "full_pair_checked": true
+    },
+    {
+      "file": "BTCUSDT_20260804.npz",
+      "method": "cached",
+      "context": 1024,
+      "seconds": 56.29659509999328,
+      "peak_allocated_mib": 1015.28271484375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260804.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 6.312588500004495,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": true
+    },
+    {
+      "file": "ETHUSDT_20260804.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.274905199999921,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260804.npz",
+      "method": "cached",
+      "context": 400,
+      "seconds": 5.667903399997158,
+      "peak_allocated_mib": 500.0224609375,
+      "equal_closes": 7680,
+      "full_pair_checked": true
+    },
+    {
+      "file": "ETHUSDT_20260804.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 6.955413400006364,
+      "peak_allocated_mib": 800.53271484375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260804.npz",
+      "method": "cached",
+      "context": 1024,
+      "seconds": 55.030377899995074,
+      "peak_allocated_mib": 1017.11083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": true
+    },
+    {
+      "file": "BTCUSDT_20260809.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.3147805000044173,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260809.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 6.896817100001499,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260809.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.5171268999984022,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260809.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.271756000001915,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260814.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.5323620999988634,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260814.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.3512856000015745,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260814.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.7630686000047717,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260814.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.426177200002712,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260819.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.7035816999996314,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260819.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.560668099991744,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260819.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.7686733000009554,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260819.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.835369899999932,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260824.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.7427281999989646,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260824.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.828625699999975,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260824.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.6941525000002002,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260824.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.676626499989652,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260829.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.7374425000016345,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260829.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.953420599995297,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260829.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.680946699998458,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260829.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.994931699999142,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260903.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.7801334999967366,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260903.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.82910560000164,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260903.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.7535570000036387,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260903.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.895853000009083,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260908.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.834682500004419,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260908.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.944339599998784,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260908.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.7964314999990165,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260908.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 8.177495800002362,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260913.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 4.045241200001328,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260913.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 8.046298699991894,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260913.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.973923099998501,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260913.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.817037100001471,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260918.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.7008922999957576,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260918.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.742925800004741,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260918.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.6134087999962503,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260918.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.356410599997616,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260923.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.614459899996291,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260923.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.347518900001887,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260923.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.5791414999985136,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260923.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.330824400007259,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260928.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.5256722000049194,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20260928.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.3486302999954205,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260928.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.4940638999978546,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20260928.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.308083600000828,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261003.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.501724700006889,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261003.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.149053100001765,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261003.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.515851499993005,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261003.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.335169700003462,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261008.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.7094385999953374,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261008.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.269454499997664,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261008.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.597592899997835,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261008.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.300832699998864,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261013.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.488190400006715,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261013.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.258039399996051,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261013.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.507564400002593,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261013.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.158568600003491,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261018.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.5571907999983523,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261018.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.243392699994729,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261018.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.5652785999991465,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261018.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.266780000005383,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261023.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.562971200008178,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261023.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.2876143000030424,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261023.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.503170099997078,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261023.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.331285299995216,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261028.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 4.8696634999942034,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261028.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.246267299997271,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261028.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.479593099997146,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261028.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.358578500003205,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261117.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.5294799999974202,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261117.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.28381380000792,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261117.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.522618399991188,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261117.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.420914899994386,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261122.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.5286641999991843,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261122.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.347786300000735,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261122.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.6131064999935916,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261122.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.3194071000034455,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261127.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.593533399995067,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261127.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.303344999992987,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261127.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.577297900003032,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261127.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.293611900007818,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261202.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.5599132000061218,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261202.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.299918199991225,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261202.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.5187297999946168,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261202.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.4038889999937965,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261207.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.6511139999929583,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261207.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.4002308000053745,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261207.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.5880210000032093,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261207.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.32639499999641,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261212.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.580270599995856,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261212.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.353828699997393,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261212.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.5268751999974484,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261212.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.330870799996774,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261217.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.499379400003818,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "BTCUSDT_20261217.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.4083233999990625,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261217.npz",
+      "method": "static",
+      "context": 400,
+      "seconds": 3.580211099993903,
+      "peak_allocated_mib": 406.1005859375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    },
+    {
+      "file": "ETHUSDT_20261217.npz",
+      "method": "static",
+      "context": 1024,
+      "seconds": 7.346438099993975,
+      "peak_allocated_mib": 802.36083984375,
+      "equal_closes": 7680,
+      "full_pair_checked": false
+    }
+  ],
+  "parity": {
+    "static": [
+      {
+        "passed": true,
+        "steps": 5,
+        "start_length": 400,
+        "max_logit_error_s1": 7.62939453125e-06,
+        "max_logit_error_s2": 1.049041748046875e-05
+      },
+      {
+        "passed": true,
+        "steps": 5,
+        "start_length": 1024,
+        "max_logit_error_s1": 9.5367431640625e-06,
+        "max_logit_error_s2": 9.5367431640625e-06
+      }
+    ],
+    "cached": [
+      {
+        "passed": true,
+        "steps": 5,
+        "start_length": 400,
+        "max_logit_error_s1": 7.62939453125e-06,
+        "max_logit_error_s2": 1.049041748046875e-05
+      },
+      {
+        "passed": true,
+        "steps": 5,
+        "start_length": 1024,
+        "max_logit_error_s1": 9.5367431640625e-06,
+        "max_logit_error_s2": 9.5367431640625e-06
+      }
+    ]
+  }
+}

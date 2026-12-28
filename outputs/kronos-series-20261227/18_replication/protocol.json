@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-28",
+  "question": "After seeing ETH direction improve on the 25 study 16 dates, check the same comparison on an earlier non-overlapping panel. This is a post-hoc retrospective replication on historical development data. Both assets are reported.",
+  "source": "e6cc87c2756d6fbb879e1ae9c6475a9cb4e2c20e14bf8c81efa387eb1e47f05e",
+  "panel": "Start with all 30 paired recent development dates of study 09. Only Nov 19 and Dec 12 of 2024 lack 1024 closed hours in the frozen input. Explicitly exclude both for both assets. Require 28 remaining paired dates, with disjoint H120 outcome intervals ending no later than the first forecast origin in 16. Input contexts can overlap. Publish coverage for all 60 rows.",
+  "inference": "Archive 400 controls against 1024 using original Kronos-mini, same seeds, SC64, temperature 0.7, top_p 0.9, H120 and tokenizer. Use preallocated KV cache with full-logit parity test after matching both context lengths in study 16. No training, recalibration or signal selection.",
+  "scoring": "Primary count of correct H120 endpoint directions on ETH for arithmetic mean 1024 vs 400, plus counts correct on disagreements. Include BTC, both, always up, always down, flat error, raw endpoint MAPE and mean absolute predicted movement. Report differences using paired dates with seed 20261228 and 10000 bootstrap samples. No merging with study 16 or automatic promotion."
+}

@@ -21,6 +21,13 @@ JOBS={
     "09_probability": ["series_09_probability.py"],
     "10_dynamic": ["series_10_dynamic.py"],
     "11_regime": ["series_11_regime.py"],
+    "12_ofi": ["series_12_ofi.py"],
+    "13_ev": ["series_13_ev.py"],
+    "14_relative": ["series_14_relative.py"],
+    "15_risk": ["series_15_risk.py"],
+    "16_context": ["series_16_context.py"],
+    "17_intervals": ["series_17_intervals.py"],
+    "18_replication": ["series_18_replication.py"],
 }
 
 
@@ -68,8 +75,9 @@ def run(jobs):
                 raise RuntimeError(result.stdout+result.stderr)
             checked=sum(compare(dest/name,ROOT/SERIES/key/name) for name in outputs if name.endswith(".csv"))
             print("Replay OK",key,checked,"rows",flush=True)
-        subprocess.run([sys.executable,"-B","-X","utf8","work/kronos_research/test_series_forward.py"],
-                       cwd=target,check=True)
+        for test in ("test_series_forward.py", "test_series_ofi.py"):
+            subprocess.run([sys.executable,"-B","-X","utf8","work/kronos_research/"+test],
+                           cwd=target,check=True)
 
 
 if __name__=="__main__":

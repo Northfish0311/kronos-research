@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "aa0fd2b3bb3654f8a782e145d0639d5afe9a6e427806d05b9f1a9e43c8540889",
+  "common_sha256": "a4ad503b5e57bdd5827534ed1749bac3ee87b5d74d41b0fd30daabfd81d92306",
+  "files": {
+    "windows.csv": "884096fd496494257385e27d5a9cc941686e8271fc7b41dc1a3e27a071e633b7",
+    "scores.csv": "0375fb2ac5b789a3bb8fe58bc661a725ab4d8677f1cff06b771ea4fbcd96c9fe",
+    "samples.json": "c6242c391f8f731f4f49d2663d2bf998540c1a51f0fb39d2958a69db8265a87e"
+  },
+  "protocol_sha256": "c9be9c6b60c18daca424a5dbb7cad30d652fe8ab5455bf75ab252f7a215523ed",
+  "derived_from": "e6cc87c2756d6fbb879e1ae9c6475a9cb4e2c20e14bf8c81efa387eb1e47f05e",
+  "matched": 50,
+  "inference_sha256": "2ca5f6234b37775fab968b1595138c3ad587138162203e75b9e1f230db25cc7b",
+  "paths": 64,
+  "dates": 25,
+  "contexts": [
+    400,
+    1024
+  ]
+}

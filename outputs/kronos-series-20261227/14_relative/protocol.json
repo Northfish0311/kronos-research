@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-28",
+  "purpose": "Does the other asset add information to five-day direction forecasts beyond the original 64-path mini fraction and the asset's own price history? Retrospective only. No trading or assumed spread convergence.",
+  "source": "e6cc87c2756d6fbb879e1ae9c6475a9cb4e2c20e14bf8c81efa387eb1e47f05e",
+  "panel": "Study 09 development and evaluation rows. Fit separately in early and recent periods, pooling BTC and ETH with a coin indicator. Freeze at the first test date. Use exactly 400 matched, already closed hourly bars for both assets.",
+  "predictors": "Each coin's own past 120h log return and z-score of its last log price against its 399 prior observations. Add the same return and z-score of log(asset price/peer price). Use population standard deviation. No tests on alternate lookbacks. Equal-dollar relative move only, no learned hedge ratio.",
+  "models": "Fit ridge-penalized logistic regressions via series_common.model with training-only scaling and default penalty. Control = coin indicator + mini fraction + own predictors. Candidate = control + both relative predictors. Also compare 0.5, raw fraction, coin + mini, coin + own, coin + own + relative without mini, and step 09 fixed calibration.",
+  "evaluation": "Primary H120 up-event Brier difference, candidate vs control, bootstrapped on paired dates 10000 draws seed 20261228. Coverage and directional hits excluding neutral reported. Secondary contrast with no-mini variant. Report BTC, ETH, both, each period and both recent subperiods. Keep previous forecasts unchanged."
+}

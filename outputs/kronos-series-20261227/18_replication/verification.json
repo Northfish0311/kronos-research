@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "4d3c63b317bed2684237e41f5f5e6b018d3fb84dcac0288cfc2622ed863c2511",
+  "common_sha256": "a4ad503b5e57bdd5827534ed1749bac3ee87b5d74d41b0fd30daabfd81d92306",
+  "files": {
+    "windows.csv": "c0b57f4da31e34cab18e2d3cea481d6453aebbf1904dab8cf8e3e5fe9bf924a8",
+    "scores.csv": "daced2f7a73539a4ca6a282868d56a7568ed3e54aaade7313510b4251a8b85df",
+    "coverage.csv": "06331a417640842e93d14f1fa254060d3026dd0d222cd1407dbb7fb73446a231",
+    "samples.json": "9d243a164a90b2f85862c9d4bbf058162b5b79a1ae087d3ae2fe82e282e011c3"
+  },
+  "protocol_sha256": "8f8542619004eabf800852e59b488cf8c705234fef6808fd3eac31557e808b29",
+  "derived_from": "e6cc87c2756d6fbb879e1ae9c6475a9cb4e2c20e14bf8c81efa387eb1e47f05e",
+  "inference_sha256": "531c33a9b71fb34f123315250662871193b02d6a00adbc2f0bf5aab8087c4e04",
+  "matched": 56,
+  "dates": 28,
+  "scheduled": 60,
+  "paths": 64
+}

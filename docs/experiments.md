@@ -12,7 +12,21 @@
 | 12 月 27 日 · 多因子 | 融合在最近 7 期有改善，剔除 11 月 17 日一期，优势消失。过滤器模拟收益变化也仅由一期 ETH 造成 | [实验报告](../outputs/kronos-factors-20261227/report.md) |
 | 12 月 27 日 · 前瞻 | 本机 GPU 已生成两个币种的 64 路样本，只使用收盘价。模型生成的 OHLC 中，BTC 有 8 根、ETH 有 15 根高低关系异常，每币总计 7,680 根 | [原预测清单](../outputs/kronos-forward-20261227/forecast_manifest.json) |
 
-## 逐项检验
+## 12 至 18 项更新
+
+| 实验 | 主要观察 | 原始表格 |
+| --- | --- | --- |
+| 12 月初盘口 | 2026 年加入订单流不平衡后，五日方向仍命中 7/24 | [按周期评分](../outputs/kronos-series-20261227/12_ofi/scores.csv) |
+| 13 扣费后期望 | 2026 年模拟买入 3 笔，盈利 1 笔 | [逐笔明细](../outputs/kronos-series-20261227/13_ev/windows.csv) |
+| 14 相对强弱 | 2026 年 BTC 概率分数改善、ETH 变差 | [对照表](../outputs/kronos-series-20261227/14_relative/scores.csv) |
+| 15 仓位 | 波动率减仓降低回撤，去掉最佳日期后两期均亏损 | [净值账本](../outputs/kronos-series-20261227/15_risk/ledger.csv) |
+| 16 长上下文 | 25 个日期中，1,024 小时原始价格误差更小的有 11 个 | [同日期对照](../outputs/kronos-series-20261227/16_context/scores.csv) |
+| 17 价格区间 | 2026 年使用已到期误差将覆盖从 17/50 提高到 42/50，区间明显变宽 | [区间评分](../outputs/kronos-series-20261227/17_intervals/scores.csv) |
+| 18 历史复核 | 更早 28 期 ETH 长窗口命中 20 次，短窗口命中 18 次，BTC 方向仍少对 1 次 | [复核评分](../outputs/kronos-series-20261227/18_replication/scores.csv) |
+
+[盘口与模拟仓位说明](spot.md) · [长上下文、区间与缓存说明](context.md) · [复现步骤](reproduce.md)
+
+## 01 至 11 项记录
 
 [预先记录的顺序和比较规则](../outputs/kronos-series-20261227/plan.json) 覆盖分币训练、方向与幅度、历史扩展、资金数据、多周期、前瞻追踪、微调和采样。优先比较相同测试日期，所有修改以独立记录追加。
 

@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "d713f38b29829a3cc160ba23ce6b9ccbb1d427761664f86fe4f13c3934effffe",
+  "common_sha256": "a4ad503b5e57bdd5827534ed1749bac3ee87b5d74d41b0fd30daabfd81d92306",
+  "files": {
+    "windows.csv": "e6eb2cbbd19cef33085a9bbd6eaad5ad6100048a0cd1b7a6eff8e4c57a4e29b7",
+    "scores.csv": "24e9660a82e02b17663902b217a09b4f2e597e2dd24ce85ab591b14955a99cf7",
+    "ledger.csv": "9bee27cd844584cfde6089fc4b391fdf1e43577246fbf63a4c4dd3fa45818e8a",
+    "paired.csv": "35b5b1763e613092d43b2e6d3a3f4ddd1793c2e61818c6afc68a427e21a0236e"
+  },
+  "protocol_sha256": "dac5577220b81ce80530e6a3bf38a2e3f63b92b60faae046a4613a2c257606e9",
+  "derived_from": "e6cc87c2756d6fbb879e1ae9c6475a9cb4e2c20e14bf8c81efa387eb1e47f05e",
+  "matched": 108,
+  "dates": 54,
+  "scale": 0.03,
+  "rv_hours": 120,
+  "marks_per_date": 120,
+  "fee": 0.001,
+  "slippage": 0.0005,
+  "delay_h": 1,
+  "diagnostic_only": [
+    "matched_ex_post"
+  ]
+}

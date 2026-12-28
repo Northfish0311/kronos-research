@@ -1,13 +1,16 @@
 """Read-only audit of the saved primary BTC/ETH experiment, standard library only."""
 from pathlib import Path
 from collections import Counter, defaultdict
-from statistics import mean
-from datetime import datetime, timedelta
+from statistics import mean, pstdev
+from datetime import datetime, timedelta, timezone
 import csv
 import hashlib
 import json
 import math
 import re
+import struct
+import zipfile
+from work.kronos_research.audit_risk import check_risk
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
@@ -18,6 +21,7 @@ FWD = OUT / "kronos-forward-20261227"
 STARS = OUT / "kronos-stars-20261227"
 SERIES = OUT / "kronos-series-20261227"
 ASSETS = ["BTCUSDT", "ETHUSDT"]
+SCRIPTS = ROOT / "work/kronos_research"
 
 
 def load(p):
@@ -102,15 +106,6 @@ def check_extensions(prices):
         assert meta["derived_from"] == digest
         check(prev/"verification.json", digest)
 
-    def key(r):
-        return r["phase"], r["asset"], datetime.fromisoformat(r["issued_at"])
-
-    def indexed(path, count):
-        rows = read_csv(path)
-        table = {key(r): r for r in rows}
-        assert len(table) == len(rows) == count
-        return table
-
     dev = indexed(prev/"development.csv", 84)
     test = indexed(prev/"windows.csv", 108)
     features = indexed(state/"features.csv", 192)
@@ -126,7 +121,7 @@ def check_extensions(prices):
         phase, a, t = k
         p = prices if phase == "recent" else early
         assert datetime.fromisoformat(r["due"]) == t + 120*hour
-        assert (p[a,t], p[a,t+120*hour]) == (float(r["anchor"]), float(r["exit"]))
+        assert (p[a,t], p[a,t+hour], p[a,t+120*hour]) == tuple(float(r[c]) for c in ("anchor","entry","exit"))
         f = features[k]
         assert datetime.fromisoformat(f["last_open"]) + hour == t
         assert f["signal"] == r["signal"] and f["up"] == r["up"] and f["split"] == r["split"]
@@ -179,6 +174,429 @@ def check_extensions(prices):
             assert sum(float(r[method]) == .5 for r in sample) == int(record["abstain"])
             assert sum((float(r[method])-.5)*(int(r["up"])-.5)>0 for r in sample) == int(record["hits"])
     print("PASS: 192 market states, 108 paired forecasts per method and 156 Brier summaries")
+    check_ev({**dev, **test}, test)
+    check_relative({**dev, **test}, test, {"early": early, "recent": prices})
+
+
+def indexed(path, count, keys=("phase", "asset")):
+    rows = read_csv(path)
+    table = {(*(r[c] for c in keys), datetime.fromisoformat(r["issued_at"])): r for r in rows}
+    assert len(table) == len(rows) == count
+    return table
+
+
+def near(actual, expected):
+    assert math.isclose(float(actual), expected, abs_tol=1e-9, rel_tol=0), (actual, expected)
+
+
+def select_rows(table, score):
+    subset = [r for r in table.values() if score["asset"] in ("ALL", r["asset"])
+              and r.get("phase") == score.get("phase") and r.get("h") == score.get("h")
+              and score.get("split") in ("combined", r.get("split"))]
+    pairs = Counter(r["issued_at"] for r in subset)
+    assert len(subset) == int(score["n"]) and len(pairs) == int(score["dates"])
+    assert set(pairs.values()) == {2 if score["asset"] == "ALL" else 1}
+    return subset
+
+
+def daily(rows, value):
+    groups = defaultdict(list)
+    for r in rows:
+        groups[r["issued_at"]].append(value(r))
+    return [mean(groups[t]) for t in sorted(groups)]
+
+
+def check_delta(score, values, field, lower_is_better):
+    near(score[field], mean(values))
+    sign = -1 if lower_is_better else 1
+    assert int(score["better"]) == sum(x*sign > 1e-12 for x in values)
+    assert int(score["worse"]) == sum(x*sign < -1e-12 for x in values)
+    # Exact seeded bootstrap percentiles are recomputed separately by replay.py.
+    assert min(values)-1e-10 <= float(score["lo"]) <= float(score["hi"]) <= max(values)+1e-10
+
+
+def check_ev(history, test):
+    folder = SERIES/"13_ev"
+    windows = indexed(folder/"windows.csv", 108)
+    assert windows.keys() == test.keys()
+    for (phase, a, t), row in windows.items():
+        src = test[phase,a,t]
+        assert all(row[c] == src[c] for c in ("signal", "split", "entry", "exit"))
+        hist = [r for (p,_,_),r in history.items() if p == phase and datetime.fromisoformat(r["due"]) <= t]
+        group = [r for r in hist if r["signal"] == src["signal"]]
+        assert row["last_due"] == max(r["due"] for r in hist) and len(hist) == 2*int(row["dates"])
+        assert len(group) == int(row["group_n"]) and int(row["group_positive"]) == sum(float(r["net_pct"])>0 for r in group)
+        prior = mean(float(r["net_pct"]) for r in hist)
+        estimate = (sum(float(r["net_pct"]) for r in group) + 10*prior)/(len(group)+10)
+        gross_estimate = (100+estimate)*1.001*1.0005/(.999*.9995)-100
+        ratio = float(src["exit"])/float(src["entry"])
+        near(row["unconditional"], prior)
+        near(row["expected"], estimate)
+        near(row["expected_gross"], gross_estimate)
+        near(row["net_pct"], float(src["net_pct"]))
+        near(row["gross"], 100*(ratio-1))
+        near(row["double_cost"], 100*(ratio*.999*.998/(1.001*1.002)-1))
+        gates = dict(cash=False, all=True, high=src["signal"]=="high", fixed_bin=src["bin_mean"]=="True",
+                     live_all=prior>0, live_net=estimate>0, live_gross=gross_estimate>0)
+        assert all(row[c] == str(b) for c,b in gates.items())
+    scores, paired = read_csv(folder/"scores.csv"), read_csv(folder/"paired.csv")
+    assert len(scores) == 84 and len(paired) == 48
+    for s in scores:
+        rows = select_rows(windows, s)
+        trades = [r for r in rows if r[s["rule"]] == "True"]
+        assert int(s["accepted"]) == len(trades) and int(s["wins"]) == sum(float(r["net_pct"])>0 for r in trades)
+        near(s["allocation_pct"], 100*len(trades)/len(rows))
+        if trades:
+            near(s["net_per_trade_pct"], mean(float(r["net_pct"]) for r in trades))
+        for field, col in [("gross","gross"), ("net","net_pct"), ("double","double_cost")]:
+            near(s[field+"_per_window_pct"], sum(float(r[col]) for r in trades)/len(rows))
+        equity = peak = 100.
+        drawdown = 0.
+        for pnl in daily(rows, lambda r: float(r["net_pct"]) if r[s["rule"]] == "True" else 0):
+            equity += pnl
+            peak = max(peak, equity)
+            drawdown = min(drawdown, 100*(equity/peak-1))
+        near(s["cumulative_pct"], equity-100)
+        near(s["drawdown_pct"], drawdown)
+    for s in paired:
+        assert s["rule"] == "live_net"
+        diff = daily(select_rows(windows, s), lambda r: float(r["net_pct"]) *
+                     ((r["live_net"] == "True") - (r[s["reference"]] == "True")))
+        check_delta(s, diff, "difference_pp", False)
+    print("PASS: 108 mature-history EV decisions and paired fixed-notional cost summaries")
+
+
+def check_fit(params, train, test, predictions, specification):
+    """Verify the first-order condition of the penalized fit using only mature labels."""
+    assert params.keys() == specification.keys()
+    for name, p in params.items():
+        cols, w = p["features"], p["weights"]
+        assert cols == specification[name] and len(w) == len(cols)+1
+        assert p["n"] == len(train) and p["latest_label"] == max(r["due"] for r in train)
+        assert p["latest_label"] <= min(r["issued_at"] for r in test.values())
+        for i,c in enumerate(cols):
+            values = [float(r[c]) for r in train]
+            near(p["mean"][i], mean(values))
+            near(p["std"][i], pstdev(values))
+
+        def predict(r):
+            x = [1.] + [max(-5., min(5., (float(r[c])-p["mean"][i])/p["std"][i])) for i,c in enumerate(cols)]
+            score = sum(a*b for a,b in zip(x,w))
+            return x, 1/(1+math.exp(-score))
+
+        gradient = [0.] + [.1*v for v in w[1:]]
+        for r in train:
+            x, prob = predict(r)
+            for i, v in enumerate(x):
+                gradient[i] += v*(prob-int(r["up"]))/len(train)
+        assert max(map(abs, gradient)) < 1e-9
+        for key, record in test.items():
+            near(predictions[key][name], predict(record)[1])
+
+
+def check_brier(folder, windows, ref, count):
+    scores = read_csv(folder/"scores.csv")
+    assert len(scores) == count
+    for s in scores:
+        method = s["method"]
+        rows = select_rows(windows, s)
+        def loss(r, c):
+            p = float(r[c])
+            assert 0 <= p <= 1
+            return (p-int(r["up"]))**2
+        near(s["brier"], mean(loss(r,method) for r in rows))
+        delta = daily(rows, lambda r: loss(r,method)-loss(r,ref))
+        check_delta(s, delta, "vs_"+ref, True)
+        assert int(s["hits"]) == sum((float(r[method])-.5)*(int(r["up"])-.5)>0 for r in rows)
+        assert int(s["abstain"]) == sum(float(r[method]) == .5 for r in rows)
+        if "vs_without_mini" in s:
+            near(s["vs_without_mini"], mean(loss(r,method)-loss(r,"without_mini") for r in rows))
+        else:
+            assert int(s["actual_up"]) == sum(int(r["up"]) for r in rows)
+
+
+def check_relative(history, test, prices):
+    folder = SERIES/"14_relative"
+    features = indexed(folder/"features.csv", 192)
+    windows = indexed(folder/"windows.csv", 108)
+    assert features.keys() == history.keys() and windows.keys() == test.keys()
+    for k, src in history.items():
+        phase, a, t = k
+        f, p = features[k], prices[phase]
+        assert all(f[c] == src[c] for c in ("split","due","fraction","signal","up"))
+        assert datetime.fromisoformat(f["last_open"]) == t-timedelta(hours=1)
+        assert int(f["eth"]) == int(a=="ETHUSDT")
+        other, = set(ASSETS)-{a}
+        times = [t-timedelta(hours=i) for i in range(400)]
+        for name, series in [("own", [math.log(p[a,u]) for u in times]),
+                             ("relative", [math.log(p[a,u]/p[other,u]) for u in times])]:
+            near(f[name+"_ret"], series[0]-series[120])
+            near(f[name+"_z"], (series[0]-mean(series[1:]))/pstdev(series[1:]))
+        if k in test:
+            assert all(windows[k][c] == src[c] for c in ("up","fraction","split"))
+            near(windows[k]["fixed"], float(src["bayes"]))
+            near(windows[k]["half"], .5)
+    own, relative = ["own_ret","own_z"], ["relative_ret","relative_z"]
+    spec = dict(mini=["eth","fraction"], own=["eth",*own], without_mini=["eth",*own,*relative],
+                control=["eth","fraction",*own], candidate=["eth","fraction",*own,*relative])
+    for phase in ("recent","early"):
+        train = [f for k,f in features.items() if k[0]==phase and k not in test]
+        target = {k:features[k] for k in test if k[0]==phase}
+        check_fit(load(folder/"coefficients.json")[phase], train, target, windows, spec)
+    check_brier(folder, windows, "control", 96)
+    print("PASS: 192 matched relative price features, frozen fits and 96 Brier summaries")
+
+
+def read_closes(path):
+    """The two extra panels store C-order NPY v1 float32 matrices."""
+    with zipfile.ZipFile(path) as z:
+        assert sorted(z.namelist()) == ["closes.npy","metadata.npy"]
+        header, payload = z.read("closes.npy").split(b"\n",1)
+    assert header.startswith(b"\x93NUMPY\x01\x00") and b"'<f4'" in header and b"(64, 120)" in header
+    assert b"'fortran_order': False" in header
+    values = struct.unpack("<7680f", payload)
+    assert all(math.isfinite(x) and x > 0 for x in values)
+    return values
+
+
+def check_context(prices, seed, extra):
+    folder = SERIES/"16_context"
+    v = load(folder/"verification.json")
+    check(folder/"inference.json", v["inference_sha256"])
+    run = load(folder/"inference.json")
+    check(SCRIPTS/"series_16_paths.py", run["source"])
+    assert run["protocol"] == v["protocol_sha256"] and run["files"] == load(folder/"samples.json")
+    assert run["parity"]["passed"] and run["parity"]["start_length"] == 1024
+    assert run["model"] == load(SERIES/"12_ofi/inference.json")["model"]
+    table = indexed(folder/"windows.csv", 50, ("asset",))
+    original = {(r["asset"],datetime.fromisoformat(r["issued_at"])):r.get("cache_sha256",r.get("sha256"))
+                for r in seed+extra}
+    ref = {(r["asset"],datetime.fromisoformat(r["issued_at"])):r for r in read_csv(FACTORS/"forecasts.csv")
+           if r["split"] in ("old","later") and r["h"]=="120" and r["model"]=="kronos_raw"}
+    assert ref.keys() == table.keys()
+    assert {r["file"] for r in run["files"]} == {f"{a}_{t:%Y%m%d}.npz" for a,t in table}
+    for (a,t), r in table.items():
+        assert r["original"] == original[a,t] and r["split"] == ref[a,t]["split"]
+        assert datetime.fromisoformat(r["first_open"]) == t-timedelta(hours=1024)
+        assert datetime.fromisoformat(r["due"]) == t+timedelta(hours=120)
+        p = prices[a,t]
+        assert (p,prices[a,t+timedelta(hours=120)]) == (float(r["flat"]),float(r["actual"]))
+        x = float(ref[a,t]["predicted"])
+        y = mean(read_closes(folder/"samples"/f"{a}_{t:%Y%m%d}.npz")[119::120])
+        for name, value in dict(raw400=x, raw1024=y, fixed400=(p+x)/2, fixed1024=(p+y)/2,
+                                blend=(2*p+x+y)/4).items():
+            near(r[name], value)
+    scores = read_csv(folder/"scores.csv")
+    assert len({(s["split"],s["asset"],s["method"]) for s in scores}) == len(scores) == 54
+    for s in scores:
+        rows = select_rows(table,s)
+        m = s["method"]
+        base = "fixed400" if m in ("fixed400","fixed1024","blend") else "raw400"
+        assert s["reference"] == base
+        def loss(r, k):
+            return 100*abs(float(r[k])/float(r["actual"])-1)
+        near(s["mape"], mean(loss(r,m) for r in rows))
+        near(s["vs_flat_pp"], mean(loss(r,m)-loss(r,"flat") for r in rows))
+        near(s["mean_abs_move_pct"], mean(100*abs(float(r[m])/float(r["flat"])-1) for r in rows))
+        delta = daily(rows, lambda r:loss(r,m)-loss(r,base))
+        check_delta(s,delta,"delta_pp",True)
+        leave = [(sum(delta)-x)/(len(delta)-1) for x in delta]
+        near(s["omit_min"],min(leave))
+        near(s["omit_max"],max(leave))
+        signs = [(float(r[m])-float(r["flat"]))*(float(r["actual"])-float(r["flat"])) for r in rows]
+        assert int(s["hits"]) == sum(x>0 for x in signs) and int(s["abstain"]) == signs.count(0)
+    print("PASS: 50 matched 400/1024 contexts, 54 price and direction summaries")
+
+
+def check_replication(prices, seed):
+    folder = SERIES/"18_replication"
+    v = load(folder/"verification.json")
+    check(folder/"inference.json",v["inference_sha256"])
+    run = load(folder/"inference.json")
+    assert run["source"]==v["source_sha256"] and run["protocol"]==v["protocol_sha256"]
+    assert run["files"]==load(folder/"samples.json") and run["parity"]["passed"]
+    bench = SERIES/"16_context/cache_benchmark.json"
+    check(bench,run["benchmark"])
+    b = load(bench)
+    prior = load(bench.parent/"inference.json")
+    check(bench.parent/"inference.json",b["inference"])
+    assert b["protocol"] == prior["protocol"] and run["model"] == prior["model"]
+    for script,digest in b["sources"].items():
+        check(SCRIPTS/script,digest)
+    for mode,n in [("static",50),("cached",2)]:
+        rows = [r for r in b["rows"] if r["method"]==mode]
+        assert len(rows)==2*n and all(r["passed"] for r in b["parity"][mode])
+        assert {(r["file"],r["context"]) for r in rows} == {
+            (item["file"],k) for item in prior["files"][:n] for k in (400,1024)}
+        assert all(r["equal_closes"]==7680 and r["seconds"]>0 and r["peak_allocated_mib"]>0 for r in rows)
+    assert len(b["rows"])==104 and sum(r["full_pair_checked"] for r in b["rows"])==4
+    coverage = indexed(folder/"coverage.csv",60,("asset",))
+    table = indexed(folder/"windows.csv",56,("asset",))
+    dev = {(r["asset"],datetime.fromisoformat(r["issued_at"])):r for r in seed if r["split"]!="test"}
+    assert coverage.keys() == dev.keys()
+    assert {r["file"] for r in run["files"]}=={f"{a}_{t:%Y%m%d}.npz" for a,t in table}
+    first = min(t for a,t in prices)-timedelta(hours=1)
+    ts = sorted({t for a,t in table})
+    assert len(ts)==28 and all(y-x>=timedelta(hours=120) for x,y in zip(ts,ts[1:]))
+    assert ts[-1]+timedelta(hours=120)==min(t for a,t in indexed(bench.parent/"windows.csv",50,("asset",)))
+    for (a,t),c in coverage.items():
+        ready = t-first>=timedelta(hours=1024)
+        assert (t-first)==timedelta(hours=int(c["available_hours"]))
+        assert c["included"]==str(ready) and ((a,t) in table)==ready
+        assert c["reason"]==("ok" if ready else "insufficient_context")
+        assert c["original"]==dev[a,t]["cache_sha256"]
+        if not ready:
+            continue
+        r = table[a,t]
+        assert datetime.fromisoformat(r["due"])==t+timedelta(hours=120)
+        near(r["anchor"],prices[a,t])
+        near(r["actual"],prices[a,t+timedelta(hours=120)])
+        with zipfile.ZipFile(BASE/"cache"/dev[a,t]["cache"]) as z:
+            head,payload = z.read("paths.npy").split(b"\n",1)
+        assert b"(64, 120, 6)" in head and b"'<f4'" in head and b"'fortran_order': False" in head
+        near(r["raw400"],mean(struct.unpack_from("<f",payload,4*(i*720+717))[0] for i in range(64)))
+        near(r["raw1024"],mean(read_closes(folder/"samples"/f"{a}_{t:%Y%m%d}.npz")[119::120]))
+    scores = read_csv(folder/"scores.csv")
+    assert len(scores)==3 and {r["asset"] for r in scores}=={"ALL",*ASSETS}
+    for s in scores:
+        rows = select_rows(table,s)
+        up = sum(float(r["actual"])>float(r["anchor"]) for r in rows)
+        assert (int(s["up"]),int(s["down"]))==(up,len(rows)-up)
+        near(s["flat_mape"],mean(100*abs(float(r["anchor"])/float(r["actual"])-1) for r in rows))
+        hits = {}
+        for n in ("400","1024"):
+            key = "raw"+n
+            assert all(float(r[key])!=float(r["anchor"]) for r in rows) and int(s["abstain"+n])==0
+            hits[n] = {i for i,r in enumerate(rows) if
+                (float(r[key])-float(r["anchor"]))*(float(r["actual"])-float(r["anchor"]))>0}
+            assert len(hits[n])==int(s["hits"+n])
+            for metric,ref in [("move","anchor"),("mape","actual")]:
+                near(s[metric+n],mean(100*abs(float(r[key])/float(r[ref])-1) for r in rows))
+        assert int(s["only400"])==len(hits["400"]-hits["1024"])
+        assert int(s["only1024"])==len(hits["1024"]-hits["400"])
+        near(s["accuracy_diff_pp"],100*(len(hits["1024"])-len(hits["400"]))/len(rows))
+        near(s["mape_diff_pp"],float(s["mape1024"])-float(s["mape400"]))
+    print("PASS: GPU benchmark manifest and 56 earlier paired forecasts, 4 explicit exclusions")
+
+
+def check_intervals():
+    folder = SERIES/"17_intervals"
+    data = indexed(folder/"panel.csv",192)
+    test = indexed(SERIES/"15_risk/windows.csv",108)
+    all_rows = {**test, **indexed(SERIES/"09_probability/development.csv",84)}
+    assert data.keys() == all_rows.keys()
+    for key,r in data.items():
+        assert all(r[c] == all_rows[key][c] for c in ("anchor","due","exit","split"))
+        if key in test:
+            near(r["rv"],float(test[key]["rv120"]))
+    methods = {"flat_constant":("anchor","constant"),"half_constant":("mid","constant"),
+               "flat_rv":("anchor","rv"),"half_rv":("mid","rv"),"half_paths":("mid","dispersion")}
+    table = indexed(folder/"windows.csv",648,("method","phase","asset"))
+    for (phase,a,t),r in test.items():
+        past = [x for (p,_,_),x in data.items() if p==phase and datetime.fromisoformat(x["due"])<=t]
+        x = data[phase,a,t]
+        k = (4*(len(past)+1)+4)//5
+        bands = {"raw":(float(x["low"]),float(x["high"]))}
+        for m,(center,scale) in methods.items():
+            residuals = sorted(abs(math.log(float(q["exit"])/float(q[center])))/float(q[scale]) for q in past)
+            factor = math.exp(float(x[scale])*residuals[k-1])
+            bands[m] = float(x[center])/factor, float(x[center])*factor
+        for m,(l,u) in bands.items():
+            w = table[m,phase,a,t]
+            assert w["latest_due"]==max(q["due"] for q in past) and int(w["n_history"])==len(past)
+            assert all(w[c]==r[c] for c in ("anchor","exit","split"))
+            near(w["lower"],l)
+            near(w["upper"],u)
+            p,y = float(r["anchor"]),float(r["exit"])
+            near(w["score"],100*(u-l+10*max(0,l-y,y-u))/p)
+            near(w["half_width_pct"],50*(u-l)/p)
+            for col, flag in zip(("below","covered","above"),(y<l,l<=y<=u,y>u)):
+                assert w[col]==str(flag)
+    scores = read_csv(folder/"scores.csv")
+    assert len({tuple(r[k] for k in ("phase","split","asset","method")) for r in scores}) == len(scores)==72
+    for s in scores:
+        subset = {k:r for k,r in table.items() if k[0]==s["method"]}
+        rows = select_rows(subset,s)
+        for c in ("covered","below","above"):
+            assert int(s[c])==sum(w[c]=="True" for w in rows)
+        for c in ("score","half_width_pct"):
+            near(s[c],mean(float(w[c]) for w in rows))
+        def diff(w):
+            key = ("half_constant",w["phase"],w["asset"],datetime.fromisoformat(w["issued_at"]))
+            return float(w["score"])-float(table[key]["score"])
+        check_delta(s,daily(rows,diff),"vs_half_constant",True)
+    print("PASS: 648 maturity-gated intervals, scores and coverage")
+
+
+def check_ofi(prices):
+    """Audit saved summaries and path endpoints. Raw order book events stay outside the archive."""
+    folder = SERIES/"12_ofi"
+    meta = load(folder/"verification.json")
+    for name, script in [("quotes","quotes"), ("inference","paths")]:
+        check(folder/(name+".json"), meta[name+"_sha256"])
+        source = load(folder/(name+".json"))
+        check(SCRIPTS/f"series_12_{script}.py", source["source"])
+        assert source["protocol"] == meta["protocol_sha256"]
+    model = load(folder/"inference.json")
+    assert model["parity"]["passed"] and model["files"] == load(folder/"samples.json")
+    dates = [datetime(y,m,1,1,tzinfo=timezone.utc) for y in (2025,2026) for m in range(1,13)]
+    assert {r["file"] for r in model["files"]} == {f"{a}_{t:%Y%m%d}.npz" for a in ASSETS for t in dates}
+    assert len(model["files"]) == 48 and meta["paths"] == 64
+    records = load(folder/"quotes.json")["records"]
+    quotes = {(r["asset"], datetime.fromisoformat(r["issued_at"])):r for r in records}
+    coverage = indexed(folder/"coverage.csv", 48, ("asset",))
+    assert len(quotes) == len(records) == 48 and coverage.keys() == quotes.keys()
+    valid = [t for t in dates if all(quotes[a,t]["reason"]=="ok" for a in ASSETS)]
+    for year, label in [(2025,"train_dates"), (2026,"test_dates")]:
+        assert 8 <= sum(t.year==year for t in valid) == meta[label]
+    obs = indexed(folder/"observations.csv", 4*len(valid), ("h","asset"))
+    windows = indexed(folder/"windows.csv", 4*meta["test_dates"], ("h","asset"))
+    for (a,t), q in quotes.items():
+        source = f"https://datasets.tardis.dev/v1/binance/book_ticker/{t:%Y/%m/%d}/{a}.csv.gz"
+        assert q["source"] == source and q["reason"] == coverage[a,t]["reason"]
+        assert q["reason"] == "ok"
+        assert (int(coverage[a,t]["events"]),int(coverage[a,t]["max_gap_us"])) == (q["events"],q["max_gap_us"])
+        assert coverage[a,t]["paired"] == str(t in valid)
+        if t not in valid:
+            continue
+        cutoff = int(t.timestamp())*1_000_000
+        assert cutoff-3_600_000_000 <= q["first_us"] <= q["last_us"] < cutoff <= q["boundary_us"]
+        assert 0 <= q["max_gap_us"] <= 60_000_000 and q["events"] >= 2 and abs(q["ofi"]) <= 1
+        assert re.fullmatch("[a-f0-9]{64}", q["prefix_sha256"])
+        values = read_closes(folder/"samples"/f"{a}_{t:%Y%m%d}.npz")
+        for h in (1,120):
+            key = str(h),a,t
+            r = obs[key]
+            due = t+timedelta(hours=h)
+            anchor, actual = prices[a,t], prices[a,due]
+            paths = values[h-1::120]
+            fraction = sum(x>anchor for x in paths)/64
+            assert datetime.fromisoformat(r["due"]) == due and int(r["up"]) == int(actual>anchor)
+            assert (float(r["anchor"]), float(r["actual"])) == (anchor,actual)
+            assert float(r["fraction"]) == fraction and int(r["signal"]) == (fraction>=.4)+(fraction>=.6)
+            near(r["ofi"], q["ofi"])
+            near(r["raw"], mean(paths))
+            near(r["raw_ape"], 100*abs(mean(paths)/actual-1))
+            near(r["flat_ape"], 100*abs(anchor/actual-1))
+            if t.year==2026:
+                w = windows[key]
+                assert all(w[c]==r[c] for c in ("due","up","signal","fraction","ofi","raw_ape","flat_ape"))
+                near(w["half"], .5)
+    spec = dict(ofi_only=["ofi"], kronos=["fraction"], kronos_ofi=["fraction","ofi"])
+    for h in ("1","120"):
+        train = [r for (i,_,t),r in obs.items() if i==h and t.year==2025]
+        test = {k:obs[k] for k in windows if k[0]==h}
+        check_fit(load(folder/"coefficients.json")[h], train, test, windows, spec)
+        for k, r in test.items():
+            subset = [q for q in train if q["signal"] == r["signal"]]
+            near(windows[k]["bins"], (1+sum(int(q["up"]) for q in subset))/(2+len(subset)))
+            near(windows[k]["train_rate"], mean(int(q["up"]) for q in train))
+    for row in read_csv(folder/"prices.csv"):
+        for metric in ("raw_ape","flat_ape"):
+            near(row[metric], mean(float(r[metric]) for (h,a,t),r in windows.items()
+                                   if h==row["h"] and a==row["asset"]))
+    check_brier(folder, windows, "kronos", 42)
+    print("PASS: 48 scheduled quote records,", len(valid), "paired months, H1/H120 paths and OFI fits")
 
 
 def main():
@@ -200,6 +618,12 @@ def main():
     for p in SERIES.glob("*/verification.json"):
         v = load(p)
         assert v["passed"]
+        if p.parent.name in ("12_ofi","13_ev","14_relative","15_risk","16_context","17_intervals","18_replication"):
+            check(SCRIPTS/f"series_{p.parent.name}.py", v["source_sha256"])
+            check(SCRIPTS/"series_common.py", v["common_sha256"])
+            if p.parent.name != "12_ofi":
+                assert v["derived_from"] == load(p.parent/"protocol.json")["source"]
+                check(SERIES/"09_probability/verification.json", v["derived_from"])
         check(SERIES / "plan.json",v["plan_sha256"])
         if "amendment" in v:
             check(SERIES / "amendment.json",v["amendment"])
@@ -279,6 +703,11 @@ def main():
     assert [sum(x[3] for x in groups["kronos_calibrated"] if x[0]==a) for a in ASSETS]==[17,12]
     check_probabilities(prices)
     check_extensions(prices)
+    check_ofi(prices)
+    check_risk(ROOT,prices)
+    check_context(prices,seed,extra)
+    check_intervals()
+    check_replication(prices,seed)
     print("PASS: links, historical inputs, 110 main caches, 108 comparison caches, paired endpoints and saved forward record")
 
 

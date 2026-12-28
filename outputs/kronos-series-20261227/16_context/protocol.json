@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-28",
+  "purpose": "Retest a previously suggested 1024-candle context against 400 on the identical 2026 panel. This is an exploratory ablation on already reviewed observations. No model selection, refit, hyperparameter search or changes to forward predictions.",
+  "source": "e6cc87c2756d6fbb879e1ae9c6475a9cb4e2c20e14bf8c81efa387eb1e47f05e",
+  "panel": "Use all 25 recent test dates from study 09, both BTCUSDT and ETHUSDT, 18 old and 7 later. Require exact contexts and 120-hour outcomes on both assets. Fail on missing observations. Early snapshots have only 400 history bars and are outside this design.",
+  "inference": "Original Kronos-mini and Tokenizer-2k with the archived revisions. Same hourly OHLCVA, 64 paths, seed_for, T=0.7, top_p=0.9, horizon=120. Compare archived 400 to fresh 1024. Recheck cached decoding against the full model at the longer length. No tuning on the labels.",
+  "evaluation": "Primary test: H120 terminal close MAPE of the raw arithmetic mean across 64 paths, 1024 minus 400. Also compare flat and a common fixed 0.5 move on each, as well as the equal mean of the two fixed predictions. Fixed scale is a benchmark only. Report all 25 dates, old and later, and asset slices. Include counts of correct direction excluding abstentions, predicted movement and descriptive 95 percent paired date bootstrap intervals (seed 20261228, 10000 resamples). Include a leave-one-date-out range for the primary contrast."
+}

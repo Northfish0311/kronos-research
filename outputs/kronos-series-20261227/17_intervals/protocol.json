@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-28",
+  "purpose": "Retrospective H120 price intervals with a nominal 80 percent target. Study 09 development and test windows. Evaluate misses and width together. No model or threshold selection. Do not modify the paper forecast.",
+  "source": "e6cc87c2756d6fbb879e1ae9c6475a9cb4e2c20e14bf8c81efa387eb1e47f05e",
+  "panel": "Pool assets within each phase. Start with 12 early or 30 recent development dates. Expand using only outcomes due at or before issue. Each observation is one asset. Report on the 29 early and 25 recent paired dates. Crypto returns are dependent. These ranks imply no exchangeability or coverage guarantee.",
+  "methods": "Compute log-price prediction bands. Center is either the latest close (flat) or the midpoint of that close and the 64-path arithmetic H120 mean (half). Half is a common historical reference used on already inspected data, not refitted. Set historical scores to absolute log error divided by scale. Scale is either 1 (constant), square root of sum of squared returns over 120 hourly log returns ending at issue (rv), or standard deviation of the 64 terminal log prices (paths). Require all scales positive. Multiply the current scale by historical score rank ceil(0.8*(n+1)) to get the log half width. Include the raw path 10th to 90th percentile interval without calibration.",
+  "evaluation": "Primary comparison half_rv versus half_constant. Also compare flat_rv, flat_constant, half_paths, and raw. Interval score in percent of anchor = 100*(width+10*distance outside)/anchor, lower is better. Report mean half width, coverage count, below/above, group and asset slices. Date-paired descriptive bootstrap with 10000 draws seed 20261228. Keep both assets on each date together. No real trades."
+}

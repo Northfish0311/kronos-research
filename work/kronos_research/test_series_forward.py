@@ -54,7 +54,15 @@ def run():
             assert fetch.call_count==2
         with patch.object(fw,"now",return_value=origin["due"]-fw.ONE),patch.object(fw,"clock") as clock:
             fw.main("cycle")
+            fw.main("cycle",cache="static")
             clock.assert_not_called()
+        with patch.object(fw,"records",side_effect=[[origin],[origin,object()]]), \
+             patch.object(fw,"now",return_value=origin["due"]), \
+             patch.object(fw,"clock",return_value=origin["due"]), \
+             patch.object(fw,"scored",return_value=True),patch.object(fw,"issue") as issue:
+            fw.main("cycle",cache="static")
+            issue.assert_called_once()
+            assert issue.call_args.kwargs == {"cache":"static"}
     print("PASS: 12 historical metrics, no premature download, maturity boundary, duplicate protection")
 
 

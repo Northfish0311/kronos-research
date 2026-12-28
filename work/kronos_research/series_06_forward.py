@@ -116,8 +116,7 @@ def settle(s,item,server):
     print("Verified",folder.name,flush=True)
 
 
-def issue(s,previous,srv):
-    from engine_cached import CachedEngine
+def issue(s,previous,srv,cache="cached"):
     from series_03_history import table
     t=srv.floor("h")
     assert scored(previous) and t>=previous["due"]
@@ -127,7 +126,13 @@ def issue(s,previous,srv):
     assert sha(OLD/"selection.json")==plan["pinned"]["selection"]
     scale=np.asarray(load(OLD/"selection.json")["spec"]["scale"])
     assert np.allclose(scale,np.repeat([.5,.85,.75,.8,.5],24))
-    engine=CachedEngine("mini","cuda",threads=2)
+    if cache=="static":
+        from engine_static import StaticEngine as Engine
+    elif cache=="cached":
+        from engine_cached import CachedEngine as Engine
+    else:
+        raise ValueError("Unknown cache implementation")
+    engine=Engine("mini","cuda",threads=2)
     assert engine.parity()["passed"]
     assert engine.metadata["Kronos-mini_sha256"]==plan["model_sha256"]
     assert engine.metadata["Kronos-Tokenizer-2k_sha256"]==plan["tokenizer_sha256"]
@@ -160,14 +165,14 @@ def issue(s,previous,srv):
         assert t<=made<t+ONE,"Crossed hour during generation. Retry on a newer closed bar."
         immutable(folder,"forecast_manifest.json",dict(forecast_issued_utc=str(t),forecast_due_utc=str(t+LENGTH),
             previous_sha256=previous["digest"],gap_hours=int((t-previous["due"])/ONE),created_utc=str(made),
-            estimated=estimates,model=engine.metadata,source=HOST,lookback=400,sc=64,temperature=.7,
+            estimated=estimates,model=engine.metadata,cache=cache,source=HOST,lookback=400,sc=64,temperature=.7,
             top_p=.9,paper_only=True,calibration=scale[::24].tolist(),
             files={p.name:sha(p) for p in sorted(folder.iterdir())}))
         folder.rename(dest)
     print("Frozen",stamp(t),"due",str(t+LENGTH),flush=True)
 
 
-def main(mode):
+def main(mode,cache="cached"):
     items=records()
     waiting=[x for x in items if not scored(x)]
     last=items[-1]
@@ -181,11 +186,14 @@ def main(mode):
     for item in waiting:
         if server>=item["due"]: settle(s,item,server)
     if mode=="cycle" and server>=last["due"] and scored(last):
-        issue(s,last,clock(s))
+        issue(s,last,clock(s),cache=cache)
         assert len(records())==len(items)+1
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("mode",choices=["status","score","cycle"])
-    main(parser.parse_args().mode)
+    parser.add_argument("--cache",choices=["cached","static"],default="cached",
+                        help="Optional GPU inference cache for a new paper forecast during cycle")
+    args=parser.parse_args()
+    main(args.mode,cache=args.cache)

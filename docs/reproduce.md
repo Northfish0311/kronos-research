@@ -39,6 +39,33 @@ python -B work/kronos_research/series_06_forward.py status
 
 - 第 10 项用 `python -B replay.py --only 10_dynamic` 重算逐期概率，遮住每个时点尚未到期的标签并核对输出。第 11 项用 `python -B replay.py --only 11_regime` 重建 192 个窗口的行情状态，并验证去掉未来行情后的分类一致。两项均保留第 09 项固定校准的对照值。[结果与局限](dynamic.md)
 
+## 盘口、风险与长上下文
+
+完整的 `python -B replay.py` 会在临时目录重建第 12 至 18 项的 CSV，最后执行前瞻保护测试和盘口边界测试。单项命令中的目录名与实验编号对应。测试程序会模拟到期时间和接口返回，不会修改真实前瞻或连接交易账户。
+
+~~~bash
+python -B replay.py --only 12_ofi
+python -B replay.py --only 13_ev
+python -B replay.py --only 14_relative
+python -B replay.py --only 15_risk
+python -B replay.py --only 16_context
+python -B replay.py --only 17_intervals
+python -B replay.py --only 18_replication
+~~~
+
+- 第 12 项离线使用保存的小时 OFI 统计和样本。若需从头重建，在独立工作副本里将该实验目录移到副本外，再建立同名目录并仅放回原 `protocol.json`。运行 [series_12_quotes.py](../work/kronos_research/series_12_quotes.py) 读取免费首日归档。若出现限流，请等待数据服务恢复再续传。所有记录完成后运行 [series_12_paths.py](../work/kronos_research/series_12_paths.py) 和 [series_12_ofi.py](../work/kronos_research/series_12_ofi.py)。不要公开原始报价、重定向地址或包含临时签名的异常日志。
+- 第 13 至 15、17 项以第 09 项所用的同一批路径和小时线为基础。标准库另从行情复算逐小时净值及回撤，从已保存的误差和尺度复核区间排名。离线回放重建样本特征、概率拟合与日期配对的重采样区间。
+- 第 16 和 18 项离线重算需保留全部样本。若要重新生成，使用已装模型依赖和原版权重的独立副本，先分别将第 16、18 项原目录移到副本外，各自新建同名目录并只放回原 `protocol.json`。依次运行下面的 GPU 命令。不同硬件、库版本或随机数实现可能使逐值核对失败，遇到差异应保留原存档排查。
+
+~~~bash
+python -B work/kronos_research/series_16_paths.py
+python -B work/kronos_research/series_16_context.py
+python -B work/kronos_research/benchmark_static.py outputs/kronos-series-20261227/16_context/cache_benchmark.json
+python -B work/kronos_research/series_18_replication.py --generate
+~~~
+
+已有完整存档时，可单独运行 `python -B work/kronos_research/benchmark_static.py my-timings.json --limit 2` 做一次双币 GPU 检查。去掉 `--limit 2` 才会重算 50 个窗口的两种上下文。程序拒绝覆盖原计时文件。运行 `python -B plot_context.py` 可重绘[长上下文图](context.png)，所需字体与下方说明相同。
+
 ## 从权重重新训练
 
 离线复算只审计保存的预测和验证损失。若要重训，请在独立的工作副本中把 `outputs/kronos-series-20261227/07_base` 和 `07_small` 原样移到副本外保存。训练程序使用全新输出目录，比较阶段拒绝覆盖已有核验清单。检查点存放在 Hugging Face 本地缓存，按 [engine.py](../work/kronos_research/engine.py) 的 PINS 表匹配仓库修订。以下命令在该工作副本根目录运行，需要 CUDA 环境。
