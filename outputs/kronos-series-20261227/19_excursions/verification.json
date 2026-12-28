@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "7a4d13ee1ad940fc0ea1166ef65333b892f2678995507cd71f770c2f62b71fb6",
+  "common_sha256": "a4ad503b5e57bdd5827534ed1749bac3ee87b5d74d41b0fd30daabfd81d92306",
+  "files": {
+    "windows.csv": "5b3ad55fd880c7832c2d56e305e8c86b63a59d9f1198a2d6ce8d382d88c53005",
+    "scores.csv": "20cc36d8fe55d3e76e55449b916e33c12b9c9616e75406642caa2b3505c08479",
+    "first_touch.csv": "788f0dfc9694e05d92f670c1260d973936bf2615178d21089954fa42fbac2c49"
+  },
+  "protocol_sha256": "89c5d8297dceee00ccad8cb3788c21e7db42d5ecd30cc170d8c5769c9a2105bb",
+  "sources": {
+    "18_replication": "85e571618e378b2302cb526416bd363e72cd02d79b1a8be8096bd993a99558ce",
+    "16_context": "d45d6ca2d5431f5cb51fcc6cedad727b5c7564a46d595175634779dc0ff768d8"
+  },
+  "matched": 106,
+  "dates": 53,
+  "levels_pct": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "reference_h": 1,
+  "horizon_h": 120,
+  "bars_per_window": 119
+}

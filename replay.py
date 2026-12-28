@@ -28,6 +28,10 @@ JOBS={
     "16_context": ["series_16_context.py"],
     "17_intervals": ["series_17_intervals.py"],
     "18_replication": ["series_18_replication.py"],
+    "19_excursions": ["series_19_excursions.py"],
+    "20_history": ["series_20_history.py"],
+    "21_barriers": ["series_21_barriers.py"],
+    "22_strength": ["series_22_strength.py"],
 }
 
 

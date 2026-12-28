@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-29",
+  "scope": "Exploratory replay on already examined ETHUSDT dates. The known 17 correct calls among 20 bearish raw1024 forecasts motivated the question. No independent confirmation, trading, retraining or change to the paper ledger.",
+  "source": {
+    "16_context": "d45d6ca2d5431f5cb51fcc6cedad727b5c7564a46d595175634779dc0ff768d8",
+    "18_replication": "85e571618e378b2302cb526416bd363e72cd02d79b1a8be8096bd993a99558ce"
+  },
+  "windows_sha256_lf": {
+    "16_context": "c6a31eda9198debe1af445f9ada90d616c08ab6f500382a247016c8d0919129b",
+    "18_replication": "052ae111310a29a173ff91bd828ec69fc598b6e68a19084e673f77027759d33f"
+  },
+  "ohlc_sha256": {
+    "original": "35268f2a652f39b7aadfdf2e5f8240c3b00e66a3b9c44d19a27d15f4332bc121",
+    "extension": "9e845966a912b19a769d2733c6d02c9184672d16d57771874f7bbf2fec95a79b"
+  },
+  "panel": "Use the same 28 earlier dates from 18 and 25 recent dates from 16. Act only if the 64-path raw mean close at horizon 120 is strictly below the close at issue t. Compare raw1024, raw400 and a short on every date. Direction is scored from t to t+120 even after a simulated early exit. No grid search.",
+  "execution": "Unit fixed pre-cost notional short. Entry P is the first hourly close at t+1. Inspect only the next 119 hourly Binance spot candles with open times from t+1 through t+119. No re-entry. These are spot price proxies only, with no borrowing, funding, basis, collateral, liquidation, market impact or order queue model. No compounding.",
+  "exits": "Four fixed rules. Hold to t+120 close, stop at 1.02 P only, stop at 1.02 P and target 0.98 P, or stop at 1.02 P and target 0.97 P. Check open first. If at or past a barrier exit at the open. Otherwise use the first inclusive intrabar touch at the theoretical barrier without tick rounding. If both hit in the same candle and the open resolves neither, assign stop first in the conservative scenario and target first in the favorable scenario. Hold any untriggered position to the final close.",
+  "cost": "For reference exit Q, return in percent is 100 * ((1-s)*(1-f) - Q/P*(1+s)*(1+f)). Per-side slippage s=0.0005 and fee f=0.001. Also set both to zero and double both without changing exit events.",
+  "evaluation": "Summarize each phase and the pooled sample separately. Show scheduled dates, trades, coverage, correct bearish calls, exits, ambiguous bars, positive and negative net trades and average per trade. Also report the mean per scheduled date with skips at zero, and the mean per trade with the single best trade removed. Report both intrabar bounds even when they agree. All results are descriptive."
+}

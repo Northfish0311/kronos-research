@@ -1,0 +1,23 @@
+{
+  "title": "Five calendar years of paired monthly H120 forecasts, retrospective stress test",
+  "calendar": "15th 12:00 UTC each month, 2022-01 to 2026-12 inclusive",
+  "grid": "Exclude a whole date for both assets and both lookbacks if any bar is missing or irregular in [t-1024h,t+120h). No imputation.",
+  "assets": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "lookbacks": [
+    400,
+    1024
+  ],
+  "model": "Kronos-mini",
+  "paths": 64,
+  "horizon_h": 120,
+  "T": 0.7,
+  "top_p": 0.9,
+  "seed": "series_common.seed_for(asset, t), shared across contexts",
+  "price": "mean of 64 end prices, no shrinkage. Flat = last completed close at issue",
+  "primary": "ETH raw1024 predicted declines: direction at H120 in rows without label overlap with studies 16/18. Compare observed down frequency and raw400. Also report all dates, by year, both assets, endpoint APE and paired differences to flat.",
+  "secondary": "Hold synthetic short to H120 after H1 close, 10bp fee and 5bp slip each way as in 21, no borrowing or funding. Descriptive stress test only. No threshold search.",
+  "limits": "Some labels were already evaluated in 03 and other studies or may have been seen during pretraining. Excluding 16/18 target overlap does not make results prospective. No claim of live validation or complete 5-day coverage."
+}

@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-29",
+  "sources": {
+    "18_replication": "85e571618e378b2302cb526416bd363e72cd02d79b1a8be8096bd993a99558ce",
+    "16_context": "d45d6ca2d5431f5cb51fcc6cedad727b5c7564a46d595175634779dc0ff768d8"
+  },
+  "scope": "Retrospective path audit motivated by a previous review of the bearish ETH subset. Retain every BTC and ETH row from 18 (early, 28 dates) and 16 (recent, 25 dates). Report these periods separately and pool descriptively without treating same-date coins as independent trials. No new inference, fitting, signal selection, orders, cost model, stop optimization or profit estimates.",
+  "signal": "Compare the saved raw1024 H120 arithmetic-mean price with the anchor close at issuance t. Keep both down and up. Require all 106 forecasts to be directional. Keep this direction even if the price moves by t+1. Count strict endpoint hits separately against the anchor and the t+1 close, with unchanged outcomes counted as misses. Both endpoint returns in windows.csv are simple percentage changes, positive for rising prices.",
+  "path": "Use the close of the candle opened at t as the t+1 reference. Read only the next 119 hourly spot candles, opened at t+1 through t+119 inclusive, ending at t+120. Preserve their high and low. For a down forecast the largest percentage rise from reference is adverse, and the largest percentage fall is favorable. Reverse for up. Use positive magnitudes floored at zero. The earliest maximum has hour h=1..119 (opening time t+h, ending t+h+1) or zero for a zero excursion.",
+  "touch": "At each symmetric 1, 2, 3 and 5 percent barrier, use inclusive unrounded comparisons against reference. Compute first adverse and favorable touch hours independently, zero for absent. Label adverse_first or favorable_first if only that side was touched or it occurred strictly earlier, same_bar if first touches are in the same candle and neither if neither was touched. Do not infer order within a candle, fill prices or tradability.",
+  "summaries": "For each phase and combined, each coin and both, each direction and both, report counts, endpoint hits, mean, median, linear 90th percentile and maximum excursion in each direction. At each threshold report touches, both, first-order categories, single-sided touches and adverse touches among correct anchor forecasts. Descriptive statistics only. The external review file is not an input."
+}

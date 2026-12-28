@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "32f2cc2f265ea4ede5f302a08cb292b7dfe89e56c48966c91b3d05f4fd2426c8",
+  "common_sha256": "a4ad503b5e57bdd5827534ed1749bac3ee87b5d74d41b0fd30daabfd81d92306",
+  "files": {
+    "windows.csv": "f7c6695decf769a7d23bf07c423d64e3165f499c7a118c2e8d9bdbe895a40360",
+    "scores.csv": "b0769865cb2d4b136328701bdf4b059e8cccf976f460c9faf29e0ef61d0d12fb",
+    "ranks.csv": "6038f4e7881d2b877b3b2d2ab3c1a84d8a902413c8d2081926ee71f688e7e753"
+  },
+  "protocol_sha256": "0f684f7f825736df9b26e465dfc93c7759a6f6a73647c6435425ba6a21093d9b",
+  "derived_from": {
+    "21_barriers": "5338a468e7cb40efc13ba7345e0acd58cab22e7723f262122455da281fc3e484"
+  },
+  "dates": 53,
+  "matched": 53,
+  "forecasts": 106,
+  "threshold_bp": [
+    0,
+    10,
+    30
+  ],
+  "asset": "ETHUSDT",
+  "delay_h": 1,
+  "horizon_h": 120
+}

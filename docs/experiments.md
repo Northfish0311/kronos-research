@@ -12,6 +12,17 @@
 | 12 月 27 日 · 多因子 | 融合在最近 7 期有改善，剔除 11 月 17 日一期，优势消失。过滤器模拟收益变化也仅由一期 ETH 造成 | [实验报告](../outputs/kronos-factors-20261227/report.md) |
 | 12 月 27 日 · 前瞻 | 本机 GPU 已生成两个币种的 64 路样本，只使用收盘价。模型生成的 OHLC 中，BTC 有 8 根、ETH 有 15 根高低关系异常，每币总计 7,680 根 | [原预测清单](../outputs/kronos-forward-20261227/forecast_manifest.json) |
 
+## 19 至 22 项更新
+
+2026 年 12 月 29 日核对。[ETH 五日信号与五年月度复查](paths.md) · [下载后离线打开交互复盘](eth-review.html) · [复现步骤](reproduce.md)
+
+| 实验 | 主要观察 | 原始表格 |
+| --- | --- | --- |
+| 19 逐小时风险 | 原 20 次 ETH 看跌中有 17 次方向正确，其中 9 次仍曾反向上涨至少 2% | [先后顺序](../outputs/kronos-series-20261227/19_excursions/first_touch.csv) |
+| 20 五年月度复查 | 2022 至 2026 年每月同一时刻取样，排除 2 个缺口月份。58 个日期中有 46 个与第 16、18 项目标不重合 | [看跌命中](../outputs/kronos-series-20261227/20_history/down.csv) · [误差与方向](../outputs/kronos-series-20261227/20_history/scores.csv) |
+| 21 模拟退出 | 持有至终点有 16 笔盈利，2% 止损后有 8 笔盈利。单边手续费 0.10% 和滑点 0.05%，不含借币和资金费 | [四种规则](../outputs/kronos-series-20261227/21_barriers/scores.csv) |
+| 22 预测幅度 | 1,024 小时预测绝对幅度与方向命中的秩相关为 +0.011。前后各 32 条路径的方向有 4/53 次不一致 | [秩相关](../outputs/kronos-series-20261227/22_strength/ranks.csv) · [门槛对照](../outputs/kronos-series-20261227/22_strength/scores.csv) |
+
 ## 12 至 18 项更新
 
 | 实验 | 主要观察 | 原始表格 |

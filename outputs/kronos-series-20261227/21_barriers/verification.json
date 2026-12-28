@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "f5248d8f8b5aafa77d1d795b7e75114e727874df121fffc6da5e8061a6885574",
+  "common_sha256": "a4ad503b5e57bdd5827534ed1749bac3ee87b5d74d41b0fd30daabfd81d92306",
+  "files": {
+    "windows.csv": "fbf4887e795f52958855c71aa3eb22928b09f29604d8a8bc7de072c557a75d1a",
+    "scores.csv": "bd1f144ca4d206abb4b456d3602c562e5169113c089af0624833db11249dde60"
+  },
+  "protocol_sha256": "d604512e60b48cf72ceefece2100c1228b39ef5edcf7fd17d41305c80dc3ee8d",
+  "derived_from": {
+    "16_context": "d45d6ca2d5431f5cb51fcc6cedad727b5c7564a46d595175634779dc0ff768d8",
+    "18_replication": "85e571618e378b2302cb526416bd363e72cd02d79b1a8be8096bd993a99558ce"
+  },
+  "ohlc_sha256": {
+    "original": "35268f2a652f39b7aadfdf2e5f8240c3b00e66a3b9c44d19a27d15f4332bc121",
+    "extension": "9e845966a912b19a769d2733c6d02c9184672d16d57771874f7bbf2fec95a79b"
+  },
+  "dates": 53,
+  "matched": 53,
+  "asset": "ETHUSDT",
+  "delay_h": 1,
+  "bars": 119,
+  "fee": 0.001,
+  "slippage": 0.0005
+}

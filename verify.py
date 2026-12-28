@@ -11,6 +11,10 @@ import re
 import struct
 import zipfile
 from work.kronos_research.audit_risk import check_risk
+from work.kronos_research.audit_excursions import check_excursions
+from work.kronos_research.audit_strength import check_strength, check_path_halves
+from work.kronos_research.audit_history import check_history
+from work.kronos_research.plot_excursions import render_html
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
@@ -624,6 +628,17 @@ def main():
             if p.parent.name != "12_ofi":
                 assert v["derived_from"] == load(p.parent/"protocol.json")["source"]
                 check(SERIES/"09_probability/verification.json", v["derived_from"])
+        elif p.parent.name in ("19_excursions","21_barriers","22_strength"):
+            check(SCRIPTS/f"series_{p.parent.name}.py", v["source_sha256"])
+            check(SCRIPTS/"series_common.py", v["common_sha256"])
+            sources = v.get("sources",v.get("derived_from"))
+            expected = {"21_barriers"} if p.parent.name=="22_strength" else {"16_context","18_replication"}
+            assert set(sources)==expected
+            for name,digest in sources.items():
+                check(SERIES/name/"verification.json",digest)
+            if p.parent.name=="21_barriers":
+                check(BASE/"data/ETHUSDT.csv",v["ohlc_sha256"]["original"])
+                check(STUDY/"extension/ETHUSDT.csv",v["ohlc_sha256"]["extension"])
         check(SERIES / "plan.json",v["plan_sha256"])
         if "amendment" in v:
             check(SERIES / "amendment.json",v["amendment"])
@@ -708,6 +723,11 @@ def main():
     check_context(prices,seed,extra)
     check_intervals()
     check_replication(prices,seed)
+    check_excursions(ROOT)
+    check_history(ROOT,prices,read_closes)
+    check_strength(ROOT)
+    check_path_halves(ROOT,read_closes)
+    assert (ROOT/"docs/eth-review.html").read_bytes()==render_html()
     print("PASS: links, historical inputs, 110 main caches, 108 comparison caches, paired endpoints and saved forward record")
 
 

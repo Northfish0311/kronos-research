@@ -66,6 +66,30 @@ python -B work/kronos_research/series_18_replication.py --generate
 
 已有完整存档时，可单独运行 `python -B work/kronos_research/benchmark_static.py my-timings.json --limit 2` 做一次双币 GPU 检查。去掉 `--limit 2` 才会重算 50 个窗口的两种上下文。程序拒绝覆盖原计时文件。运行 `python -B plot_context.py` 可重绘[长上下文图](context.png)，所需字体与下方说明相同。
 
+## 19 至 22 项的历史回放
+
+[逐小时复盘和五年检验](paths.md)包含分母、费用和重叠说明。仓库自带推理样本。以下命令从项目根目录运行。四项回放不下载数据，也不调用显卡。最后一条命令重新生成独立 HTML，直接用浏览器打开本地文件。
+
+~~~bash
+python -B replay.py --only 19_excursions
+python -B replay.py --only 20_history
+python -B replay.py --only 21_barriers
+python -B replay.py --only 22_strength
+python -B work/kronos_research/plot_excursions.py
+~~~
+
+- 19 和 21 从第 16、18 项的原始预测和小时线重算。第 19 项的小时编号按这根 K 线开盘距发出时间计算，第 21 项按收盘距发出时间计算。首根入场后 K 线为 `[t+1h, t+2h)`，对应编号 1 和 2。复盘页显示入场后第 1 小时。
+- 20 先用 `[t−1024h, t+120h)` 检查两币连续性，预测只读 t 之前的上下文。取 `[t, t+1h)` 收盘作模拟入场价。样本元数据含模型、词表、种子、输入摘要和协议摘要。运行 `python -B verify.py` 可离线检查日历、样本、价格、模拟成本和配对平均差。完整回放还会检查上下文哈希，重算 10,000 次按日期配对抽样的区间。第 03 项没有对照时 `changed_03` 记为 −1。
+- 22 只读 21 的持有到期结果。跌幅与门槛相等时不入场，无信号日期按零计入每日期均值。各自删去最佳一笔、统一删去同一日期是两种不同的敏感性检查。
+
+若要从原模型重新生成第 20 项，使用独立工作副本。保留第 03、09、16、18 项和原两年数据及扩展行情。将副本中的 `outputs/kronos-series-20261227/20_history` 原目录另存，创建同名目录并放回原 `protocol.json`。把存档中的 `BTCUSDT.csv`、`ETHUSDT.csv` 和 `sources.json` 也放回即可跳过第一条联网命令。第二条命令需要 CUDA 与匹配的模型权重，可从已核对的采样文件继续。第三条命令完成评分。重新下载可能遇到交易所历史修订，先核对来源和重叠记录。
+
+~~~bash
+python -B work/kronos_research/series_20_data.py
+python -B work/kronos_research/series_20_paths.py
+python -B work/kronos_research/series_20_history.py
+~~~
+
 ## 从权重重新训练
 
 离线复算只审计保存的预测和验证损失。若要重训，请在独立的工作副本中把 `outputs/kronos-series-20261227/07_base` 和 `07_small` 原样移到副本外保存。训练程序使用全新输出目录，比较阶段拒绝覆盖已有核验清单。检查点存放在 Hugging Face 本地缓存，按 [engine.py](../work/kronos_research/engine.py) 的 PINS 表匹配仓库修订。以下命令在该工作副本根目录运行，需要 CUDA 环境。

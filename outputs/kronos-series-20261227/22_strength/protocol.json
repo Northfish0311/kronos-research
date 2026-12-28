@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-29",
+  "source": {
+    "21_barriers": "5338a468e7cb40efc13ba7345e0acd58cab22e7723f262122455da281fc3e484"
+  },
+  "hold_source_sha256_lf": "ae41aefa46905b69b8da695f2a0d59a0d98217f36b289e847dce470d66d2f27d",
+  "scope": "Post-hoc diagnostic of forecast size on 53 previously examined ETHUSDT dates, motivated by the known large realized fall on 2026-01-29 after a near-zero bearish raw1024 move. No new data, tuning, training, forecast revision, rule selection or trading.",
+  "panel": "Use only the hold-to-expiry records from experiment 21. Check its two execution bounds agree and retain one per date. Score raw400 and raw1024 on identical dates in the earlier 28, recent 25 and pooled 53. The anchor is the issue close. Predicted and realized moves are signed simple percentage changes from the anchor to the predicted and actual t+120 close. A hit requires both changes to have the same nonzero sign.",
+  "screens": "Each fixed screen requires a predicted decline strictly greater than 0, 10 or 30 basis points of the anchor, respectively. Equality always abstains. Do not round forecasts, optimize thresholds, select a winner or enter long positions.",
+  "execution": "Inherit study 21 hold unlevered unit-notional short proxy from the t+1 close to t+120, per-side slip 0.0005 and fee 0.001, skipped dates zero, no compounding. No borrowing, funding, basis, collateral, liquidation or order-book model. The 30 bp screen is a sensitivity check, not a computed break-even level.",
+  "metrics": "Report coverage, bearish hits from anchor, positive net trades, mean net per trade and per scheduled date, and both means after deleting the single highest net trade and its date within each screen. As a separate matched-date check delete 2026-01-29 UTC from every screen even if skipped, keeping recent unchanged. All returns in percent of fixed notional.",
+  "ranks": "Spearman correlations via average ranks, computed separately in each period and on pooled dates for each context. Use all forecasts and then just bearish ones at zero threshold. Relate signed forecasts to signed realized moves and realized up indicator. Relate absolute predicted size to absolute realized size and to direction hit indicator. Within bearish calls only, relate predicted decline size to short net outcome. Leave undefined or inapplicable correlations empty. Descriptive only."
+}
