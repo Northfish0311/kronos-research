@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "bc20de11582e99230f0e63b99242668381be105cbdbd83de070478af30729146",
+  "protocol_sha256": "d1225da59ed58842f28edbabd38f020503e64ccc55308109ed691a8ebad449b3",
+  "files": {
+    "breakeven.csv": "010fb81ab55cd9155c6095e8201c26e1a69103bf181e074ecdc973d92574ae1d",
+    "cumulative.png": "00283349a878f9824fe9505cc1d4360157a800ba10834c71bf0184b6d54ee69c",
+    "grid.csv": "16c7dd50ee1ad9ad7ef2e97901cd4d9cf4c53257020fcfc9df8ffc83f39c81a1",
+    "magnitude.csv": "aabefa0b3e0e6bb5b2023f26442518658c23aa498c806813eb38917127a3cb11",
+    "protocol.json": "d1225da59ed58842f28edbabd38f020503e64ccc55308109ed691a8ebad449b3",
+    "report.md": "780e49d4da0cbd3eeeedb36bc82113bc0e76310bdf855797effbf0ce2da5b607",
+    "split.csv": "551e45d8767b6f75063fbf81d4cde6303332262877139bb7789eabc67dd65d36",
+    "windows.csv": "06939f1def8dec0cfec2fc0700dc375a781ad3475daef8fbfb775540b73a6b75"
+  }
+}

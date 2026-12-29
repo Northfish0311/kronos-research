@@ -1,0 +1,39 @@
+{
+  "source_files": [
+    "C:\\Users\\胡杰的thinkpad\\Documents\\deepseek-harness\\default-workspace\\kronos_data\\ashare_seg_paths.pkl",
+    "C:\\Users\\胡杰的thinkpad\\Documents\\deepseek-harness\\default-workspace\\kronos_data\\ashare_dist.csv",
+    "C:\\Users\\胡杰的thinkpad\\Documents\\deepseek-harness\\default-workspace\\kronos_data\\ashare_000001_1d.csv"
+  ],
+  "model": "Kronos-mini, 8 samples per window, daily SSE Composite, 20 trading-day horizon (archived early study)",
+  "entry": "close of the trading day after the anchor",
+  "hold_trading_days": 20,
+  "base_cost_bp": {
+    "fee_per_side": 2.5,
+    "slippage_per_side": 5.0,
+    "stamp_duty_sell_stock": 5.0
+  },
+  "notes": "Archived forecasts only. Historical labels were already examined in earlier studies; all figures are descriptive.",
+  "limitations": [
+    "Index level only; no stock-level costs, impact or borrow model.",
+    "Short side is a price proxy; index futures basis and margin are a carry parameter.",
+    "Overlapping pre-training coverage unknown.",
+    "Single market, single index."
+  ],
+  "forecast_quality": {
+    "windows": 183,
+    "first": "2011-09-06",
+    "last": "2026-09-03",
+    "gap_trading_days": 20,
+    "dir_hit_mean": 85,
+    "dir_hit_median": 85,
+    "corr_mean_fc": -0.0453292419163988,
+    "mape_mean": 6.3033661642995575,
+    "mape_flat": 4.0662704815706805,
+    "up_share_actual": 0.5191256830601093,
+    "up_share_forecast": 0.48633879781420764,
+    "mean_actual": 0.3720983443023646,
+    "median_actual": 0.21279073152271621,
+    "interval_q05_q95_coverage": 0.3005464480874317,
+    "mean_width": 6.843360655737705
+  }
+}

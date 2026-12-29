@@ -12,6 +12,15 @@
 | 12 月 27 日 · 多因子 | 融合在最近 7 期有改善，剔除 11 月 17 日一期，优势消失。过滤器模拟收益变化也仅由一期 ETH 造成 | [实验报告](../outputs/kronos-factors-20261227/report.md) |
 | 12 月 27 日 · 前瞻 | 本机 GPU 已生成两个币种的 64 路样本，只使用收盘价。模型生成的 OHLC 中，BTC 有 8 根、ETH 有 15 根高低关系异常，每币总计 7,680 根 | [原预测清单](../outputs/kronos-forward-20261227/forecast_manifest.json) |
 
+## 26 至 27 · 成本敏感性与 A 股成本
+
+2026 年 12 月 29 日。两项都只重算存档数据，没有新的推理或训练；历史标签已看过，数字均为描述性。
+
+| 实验 | 主要观察 | 证据 |
+| --- | --- | --- |
+| 26 成本与 break-even | 往返 20~30 bp 的真实成本下无稳定正期望；去掉最佳 5 笔后，除第 23 项原批外 break-even 全为 0；入场延迟漂移 50~65 bp，方向接近随机 | [报告](../outputs/kronos-series-20261227/26_cost/report.md) · [break-even](../outputs/kronos-series-20261227/26_cost/breakeven.csv) |
+| 27 A 股成本 | 零成本下预测看涨做多 +0.289% 已低于无条件做多 +0.372%；方向命中 85/183（46.4%），预测与过去 20 日涨幅相关 −0.374（均值回归），与未来 20 日 −0.045 | [报告](../outputs/kronos-series-20261227/27_ashare/report.md) · [break-even](../outputs/kronos-series-20261227/27_ashare/breakeven.csv) |
+
 ## 25 · 五年月度多随机种子复测
 
 2026 年 12 月 29 日。复用第 20 项 232 批路径，各增加两批。主样本 46 个月，ETH 1,024 小时版本保留原批 21 个看跌日期，命中 11 次。BTC 同一版本的合并方向正确 14/46。保留当前前瞻对照。[分析与局限](monthly-seeds.md) · [离线交互比较](monthly-seeds.html) · [各分组实测](../outputs/kronos-series-20261227/25_monthly_seeds/scores.csv)

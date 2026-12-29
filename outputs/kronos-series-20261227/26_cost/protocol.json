@@ -1,0 +1,80 @@
+{
+  "name": "26. Cost sensitivity and break-even for archived short simulations",
+  "date": "2026-12-29",
+  "scope": "Retrospective re-scoring of already published short simulations. No new inference, training, parameter search, orders or change to any archived forecast, ledger or paper result.",
+  "sources": {
+    "23_seeds/windows.csv": "8585ff686b87397b33fbdc31f43bfb5a96c2f89af09bb9b053f3c711c253792c",
+    "25_monthly_seeds/windows.csv": "fedef8c6f5b99c28b83bfa5e16f8c4a11a42d288205155f74b33bc023eee8941",
+    "21_barriers/windows.csv": "fbf4887e795f52958855c71aa3eb22928b09f29604d8a8bc7de072c557a75d1a"
+  },
+  "formula": "net% = 100 * ((1-s)(1-f) - (Q/P)(1+s)(1+f) - r * hours / 8760)",
+  "archived_assumptions": {
+    "fee_bp_per_side": 10.0,
+    "slippage_bp_per_side": 5.0,
+    "carry_rate_annual": 0.0,
+    "holding_hours": 119.0
+  },
+  "carry_note": "Carry is a linear annualised rate on notional for the holding period. Positive r is paid by the short (spot borrow); negative r is received by the short (perpetual funding). No exchange schedule, funding history or borrow quote was fetched; replace r with the account's real rate.",
+  "cost_grid": {
+    "cost_points_bp": [
+      [
+        0,
+        0
+      ],
+      [
+        2.5,
+        2.5
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        2.5
+      ],
+      [
+        7.5,
+        7.5
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        20,
+        10
+      ],
+      [
+        25,
+        15
+      ]
+    ],
+    "rate_points_annual": [
+      -0.2,
+      -0.1,
+      -0.05,
+      0.0,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ]
+  },
+  "break_even": "Round-trip cost in bp that sets the mean net to zero, split evenly between fee and slippage per side, solved by bisection.",
+  "sample_notes": "23_seeds uses the 53 study-23 dates; 25_monthly_seeds uses only the 46 dates with overlap_16_18 == 0; 21_barriers uses the conservative bound with the raw1024 bearish signal. All historical labels were already examined in earlier studies, so every figure is descriptive.",
+  "limitations": [
+    "No borrow, funding, basis, liquidation or market impact model.",
+    "Fixed notional, no compounding, spot price proxies only.",
+    "Overlapping five-day windows and reused labels; no independence claim.",
+    "Small samples; break-even values move with a single trade."
+  ]
+}
