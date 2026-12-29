@@ -4,11 +4,15 @@
 
 用同一批 BTCUSDT 和 ETHUSDT 现货小时线，检验 Kronos 的五日收盘价预测能否优于沿用最后成交价。研究以模拟回放和提前存档的预测为准。
 
+> **TL;DR：没有可交易优势。** 在 25 个日期的 2026 年回放里，固定校准的五日终点误差只比"价格不变"低约 0.13 个百分点（3.692% vs 3.818%，优势主要来自 BTC），按日期成对 bootstrap 的 95% 区间 [−0.313, +0.043] 个百分点跨零、**不显著**；扩到五年月度数据后优势消失。增加采样、拉长上下文、动态校准、波动率减仓、多因子融合，都不能改变这个结论。详见[结论速览](#结论速览)。
+
 [概率与交易成本](docs/probability.md) · [模型区别](docs/model-guide.md) · [实验记录](docs/experiments.md) · [复现步骤](docs/reproduce.md) · [历史研究全文](docs/kronos.md) · [GitHub 项目索引](outputs/github-kronos-study-20261225/project_index.csv) · [前瞻预测](outputs/kronos-forward-20261227/forecast_manifest.json)
 
 ## 一起研究
 
 欢迎独立复算、报告失败案例或提交新方法。可以从检查某个日期的预测开始，也可以带着自己的数据和基线提出实验。[参与指南](CONTRIBUTING.md) · [登记实验或报告问题](https://github.com/Northfish0311/kronos-research/issues/new/choose) · [讨论选题](https://github.com/Northfish0311/kronos-research/discussions)
+
+开始新实验前，请先填 [预注册模板](docs/preregistration-template.md)：写死问题、主指标、门槛和停止规则，再看结果。
 
 安装 Git 和 Python 3.12 后，下面三条命令可以离线复算仓库中的主要误差。克隆需要联网，复算只用 Python 标准库。
 
@@ -20,7 +24,7 @@ python -B verify.py
 
 校验成功时可看到价格不变 3.81827%、原始 mini 3.91139%、固定校准 3.69244% 和融合 3.71228%。[贡献者可复现的问题](CONTRIBUTING.md#可以从这些问题入手)包括行情缺口、预测幅度和黄金报价质量。
 
-## 当前结论
+## 结论速览
 
 **五年月度复测中，增加采样没有降低平均误差。** 从 58 个有效日期中排除与原复盘目标重叠的 12 个，ETH 的 1,024 小时版本从 64 路增加至 192 路后，46 个方向全部保持原样，看跌命中 11/21。合并后两币的 400 小时预测误差均低于 1,024 小时，但仍高于价格不变基线。[第 25 项研究](docs/monthly-seeds.md) · [下载后打开逐月对比](docs/monthly-seeds.html)
 
@@ -42,6 +46,8 @@ python -B verify.py
 | 多因子等权融合 | 3.257% | 4.883% | 3.712% |
 
 合并时每个日期等权，前后两段分别有 18 和 7 个日期。固定校准的五日方向命中为 BTC 17/25、ETH 12/25。原始 10% 到 90% 采样区间在新增段仅覆盖 4/14 个实绩。命中率、价格误差和扣费后的模拟收益分别报告。[逐窗明细](outputs/kronos-factors-20261227/forecasts.csv) · [多因子与区间实验](outputs/kronos-factors-20261227/report.md)
+
+25 个日期合并后的按日期成对 bootstrap（同日两币整体重采样，10,000 次；模型 − 价格不变，负值更好）：固定校准 −0.126pp，95% 区间 [−0.313, +0.043]；原始 mini +0.093pp [−0.233, +0.418]；融合 −0.106pp [−0.302, +0.089]。三个区间都跨零，**校准的优势不显著**。LightGBM 显著更差：+0.338pp [+0.062, +0.683]。[明细](outputs/kronos-factors-20261227/pooled_25date_ci.csv) · [脚本](work/kronos_research/pooled_ci.py)
 
 ## 看涨的路径有多少，最后涨了几次
 
