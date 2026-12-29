@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "0f27cbfb674b62dd67f034f0dbdf0d6722fd01327af028323ce285b625dcccc0",
+  "files": {
+    "scores.csv": "95d70e4a6c6e70076159ba89ee9326c609a23f0f49874fc648376a2dfd3b76c6",
+    "ranked.csv": "53ecc27573275a73f9d16a7e0d5108d766b846c0770325c2c546ef7a6fa6bbae"
+  },
+  "protocol_sha256": "f1732df4d02ed402f21c7457491894e056aad443c09c70853aaa2c828743655f",
+  "derived_from": {
+    "20_history": "ae85e73f5808ccab18baeb15ab406842c1e05865ae9afa5ad605ddf927c12913",
+    "23_seeds": "37702f885e72059ecce6d5183bae5be6158ebb238eb64b4ca0f5188bb49de8d0"
+  }
+}

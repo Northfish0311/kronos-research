@@ -1,0 +1,16 @@
+{
+  "name": "24. Retrospective ETH net payoff stress tests",
+  "inspiration": "https://x.com/helicerat0x/status/2136886967048516048",
+  "sources": {
+    "20_history": "ae85e73f5808ccab18baeb15ab406842c1e05865ae9afa5ad605ddf927c12913",
+    "23_seeds": "37702f885e72059ecce6d5183bae5be6158ebb238eb64b4ca0f5188bb49de8d0"
+  },
+  "windows_lf": {
+    "20_history": "b0c663d2607c1d91bb91e9f5e702c85a7937ff551ba0bf4634b2348d78df2a6e",
+    "23_seeds": "ed54a0f7e606c9ce673fe9f5b1f7dbae92ce76897f26f5e45ce815631c44e5d8"
+  },
+  "compare": "53 study-23 windows, 28 early, 25 recent. Separate historical check: 46 monthly study-20 windows with zero overlap with the 53. Keep all methods separate. Labels already seen.",
+  "rule": "Strictly below last closed price. Short at t+1h and exit t+120h, constant notional, 10 bp fee and 5 bp slippage per side, no funding, borrowing or margin assumptions.",
+  "stress": "Remove one or five largest net results, separately append one hypothetical loss twice the worst observed net loss to all trades, then combine both stresses. Multiplier chosen for this audit.",
+  "inference": "Per-trade t = net mean * sqrt(count) / sample standard deviation, descriptive only. Also compare to an always-short exposure scaled to the observed signal frequency. No independence claim, selection correction, parameter tuning or future promotion."
+}

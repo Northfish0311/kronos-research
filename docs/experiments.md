@@ -12,6 +12,15 @@
 | 12 月 27 日 · 多因子 | 融合在最近 7 期有改善，剔除 11 月 17 日一期，优势消失。过滤器模拟收益变化也仅由一期 ETH 造成 | [实验报告](../outputs/kronos-factors-20261227/report.md) |
 | 12 月 27 日 · 前瞻 | 本机 GPU 已生成两个币种的 64 路样本，只使用收盘价。模型生成的 OHLC 中，BTC 有 8 根、ETH 有 15 根高低关系异常，每币总计 7,680 根 | [原预测清单](../outputs/kronos-forward-20261227/forecast_manifest.json) |
 
+## 23 至 24 项更新
+
+2026 年 12 月 29 日复核。[ETH 随机种子与盈亏压力测试](seeds.md) · [离线对比 53 个日期](eth-seeds.html)
+
+| 实验 | 主要观察 | 原始表格 |
+| --- | --- | --- |
+| 23 随机种子 | 49/53 个日期三批方向一致。其余 4 个均来自原预测绝对幅度不超过 0.30% 的 5 个日期。三批合并的终点 MAPE 为 5.161%，价格不变为 5.116% | [日期](../outputs/kronos-series-20261227/23_seeds/windows.csv) · [误差差值](../outputs/kronos-series-20261227/23_seeds/paired.csv) |
+| 24 盈亏压力 | 三批合并组模拟空单盈利 16/20，去掉最佳 5 笔后，剩余 15 笔平均 −0.67%。另 46 个月度日期仍沿用原批 | [评分](../outputs/kronos-series-20261227/24_stress/scores.csv) · [逐笔排名](../outputs/kronos-series-20261227/24_stress/ranked.csv) |
+
 ## 19 至 22 项更新
 
 2026 年 12 月 29 日核对。[ETH 五日信号与五年月度复查](paths.md) · [下载后离线打开交互复盘](eth-review.html) · [复现步骤](reproduce.md)

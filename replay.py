@@ -32,6 +32,8 @@ JOBS={
     "20_history": ["series_20_history.py"],
     "21_barriers": ["series_21_barriers.py"],
     "22_strength": ["series_22_strength.py"],
+    "23_seeds": ["series_23_seeds.py"],
+    "24_stress": ["series_24_stress.py"],
 }
 
 

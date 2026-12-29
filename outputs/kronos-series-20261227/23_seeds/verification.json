@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "116b90dc3240eef4cb757e6c427c1f2f15fa8e4e77e0dfd0a1399bc1fa6a056b",
+  "common_sha256": "a4ad503b5e57bdd5827534ed1749bac3ee87b5d74d41b0fd30daabfd81d92306",
+  "files": {
+    "windows.csv": "8585ff686b87397b33fbdc31f43bfb5a96c2f89af09bb9b053f3c711c253792c",
+    "scores.csv": "b5cc075d192b4706e137766cbb4efe7972e30d7b0964bb865bacd20a3c6acd9d",
+    "paired.csv": "ac145dddfaae9b073c1d5618a9dc39efa5694fad14dfa379173c84cdc74d8177",
+    "stability.csv": "ef5204961a073e365d7be97b0e0bed490dd088b77587b006b1c9aa8b7d1d1fc4",
+    "samples.json": "0903e8c7d913106740e06c0903994c78837d4c28fddd14a381627b673d635018"
+  },
+  "protocol_sha256": "bb5eac45ac63e72a34e507b3e947aad75b5b2b11b9a93f1ecc2e5d2427a6df97",
+  "derived_from": {
+    "22_strength": "31210997caadb8d128397ddde70c53d4340320c9ecc95509b5862235c6ffb573"
+  },
+  "inference_sha256": "bf3430d1f99c8d75128b62d7cfc49a454f691a99dd08d77093fe5cad6d1e27f0",
+  "asset": "ETHUSDT",
+  "horizon_h": 120,
+  "matched": 53,
+  "additional_batches": 116,
+  "total_batches": 169,
+  "paths_per_batch": 64,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261229
+}

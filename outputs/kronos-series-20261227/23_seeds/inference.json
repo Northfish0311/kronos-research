@@ -1,0 +1,491 @@
+{
+  "files": [
+    {
+      "file": "ETHUSDT_20260129_s1.npz",
+      "sha256": "3dd41e46de4055319b5ec502fcf944cee0bee8719c32dc8bc6f7353db82275bc"
+    },
+    {
+      "file": "ETHUSDT_20260129_s2.npz",
+      "sha256": "de5b98b3a6ef8ed094550764509727ee36bc1041fe7631e48a6b5e0501671813"
+    },
+    {
+      "file": "ETHUSDT_20260129_s3.npz",
+      "sha256": "99933765198768ef98cf1559137525d60479c45e69f1d2ac9532b6f6d7f9f82d"
+    },
+    {
+      "file": "ETHUSDT_20260129_s4.npz",
+      "sha256": "31d6c29ed0d414fe8dfcaf6e8fbd430272cc5bdbeb24c5025a30d345b5981043"
+    },
+    {
+      "file": "ETHUSDT_20250613_s1.npz",
+      "sha256": "2ad2a35382d8c12fc84e76a3dfda4ee6f2fa33dbdf2934121d64d3c6f7fc4e49"
+    },
+    {
+      "file": "ETHUSDT_20250613_s2.npz",
+      "sha256": "e3554a45752619fbc35b4d1632075de4ffef0d83afbc79f4951dd1ac48f93e8b"
+    },
+    {
+      "file": "ETHUSDT_20250613_s3.npz",
+      "sha256": "6ecad7af5c7ace7784e259975f5cc940ada9c3508b7cb0d88982f3c0524ba120"
+    },
+    {
+      "file": "ETHUSDT_20250613_s4.npz",
+      "sha256": "5a8d8b8204efb5eb0493ce9f79a3f7ca2ad082a4208ee43e420389a0b9e87499"
+    },
+    {
+      "file": "ETHUSDT_20260804_s1.npz",
+      "sha256": "944d5dbfce2181b44a6e03e73c2b0fc770c77207e6aa72a265fa324736700bac"
+    },
+    {
+      "file": "ETHUSDT_20260804_s2.npz",
+      "sha256": "5697cc0c74dfd37707129a2fb30fd30cc727e907cf8145fe537b765f38e8137e"
+    },
+    {
+      "file": "ETHUSDT_20260804_s3.npz",
+      "sha256": "041143eb1c170846b2acd9540ab58fcc9ba6d336a5a808caa5eb0309c5655edc"
+    },
+    {
+      "file": "ETHUSDT_20260804_s4.npz",
+      "sha256": "0a3743cc77a860513b4474a61b72ad9c44422a2ee5d62724532e82ea27d9b7a4"
+    },
+    {
+      "file": "ETHUSDT_20260819_s1.npz",
+      "sha256": "2e7ca797d91161f009689f4b80b5eec78eaf6d4446b9e1e047d10601de2e930c"
+    },
+    {
+      "file": "ETHUSDT_20260819_s2.npz",
+      "sha256": "f54d4b480f45777db993efa43df48c2fe05ec980d6463ed6bb6a1717d5912af1"
+    },
+    {
+      "file": "ETHUSDT_20260819_s3.npz",
+      "sha256": "443989cb474be4e84df21091e1eb1bf0d9480ee7c21263165d83104f10ba2928"
+    },
+    {
+      "file": "ETHUSDT_20260819_s4.npz",
+      "sha256": "c41974717a9a5e2892ce2b4052d2f08478bb1914d3cffa286306327fec198b95"
+    },
+    {
+      "file": "ETHUSDT_20261003_s1.npz",
+      "sha256": "dcdcf99ef5e7d40043ade597dd9847c27f6f6ecd54d7ad566f7a8f4057750ed9"
+    },
+    {
+      "file": "ETHUSDT_20261003_s2.npz",
+      "sha256": "f8221311a082e732c9156f6fee0542a4f58e01cd9f3729464f4533779b85b385"
+    },
+    {
+      "file": "ETHUSDT_20261003_s3.npz",
+      "sha256": "5100d902d0b81742e1ca3a60446d8a308ae044f0f1226b0a6ee02a3bb2ef5dad"
+    },
+    {
+      "file": "ETHUSDT_20261003_s4.npz",
+      "sha256": "b403592c1ba7af1bb9370562f6706768b1b54e04013173e3ada11c8fa41a6d76"
+    },
+    {
+      "file": "ETHUSDT_20250104_s1.npz",
+      "sha256": "6c890a37404648874da539a78ea1f01b66209efa321e55d13bd50c66f79c30ab"
+    },
+    {
+      "file": "ETHUSDT_20250104_s2.npz",
+      "sha256": "2ad6b9403d57028a2e1b97bc75510cbac26c26eecfcea10114cbe971fb2f88a8"
+    },
+    {
+      "file": "ETHUSDT_20250127_s1.npz",
+      "sha256": "ff0b8f272073b1d225e8ddf9de311bfd5e34b1402d76e2c4348e0f3ed02ce563"
+    },
+    {
+      "file": "ETHUSDT_20250127_s2.npz",
+      "sha256": "6477babc3cf9b32874f5edee49da257e04aaedf6b101e3d001ede7e31f8cc32d"
+    },
+    {
+      "file": "ETHUSDT_20250219_s1.npz",
+      "sha256": "3c2ec57120b2900be62ccc91ed2abb7ab93a7072b5b499eb63d7ccb966b7706e"
+    },
+    {
+      "file": "ETHUSDT_20250219_s2.npz",
+      "sha256": "1d17535383af80bc2db89e329ffe8b5fe1e5bc0f4de64bef219e1a8d14a6a4ac"
+    },
+    {
+      "file": "ETHUSDT_20250314_s1.npz",
+      "sha256": "d0e06660bc54f7de2ac9c5ea58501de9518f1cdacf34ce85b86b0e9748f7135d"
+    },
+    {
+      "file": "ETHUSDT_20250314_s2.npz",
+      "sha256": "a1fb3efab5de5f12d2ec3fd25e68be022a856cd0afc85cc66e0f03beaef8d6a2"
+    },
+    {
+      "file": "ETHUSDT_20250405_s1.npz",
+      "sha256": "ea0ea8f349df353ea9b3880798dcded78234ea83fe98aaf86e801b7d2bf1767c"
+    },
+    {
+      "file": "ETHUSDT_20250405_s2.npz",
+      "sha256": "7f070e5ed3425617bc89ad3f14c4258ff7f110c6f69f0825c691c7f8e5eb27dc"
+    },
+    {
+      "file": "ETHUSDT_20250428_s1.npz",
+      "sha256": "3f0a5b4670feb57e9d273ca4e9a0e7c8739114452486faf9d9eeecdd60fb8f19"
+    },
+    {
+      "file": "ETHUSDT_20250428_s2.npz",
+      "sha256": "71fc6b82dd97b8b17273d7db4e8ed5d11baa64bb1ba1e08d80767bdd4e75fd58"
+    },
+    {
+      "file": "ETHUSDT_20250521_s1.npz",
+      "sha256": "f9511d665e66c910170bf6953b1d52524284177565c0e39f409e7c477a4f3fda"
+    },
+    {
+      "file": "ETHUSDT_20250521_s2.npz",
+      "sha256": "28c7a33cf928f13d1fd46ba2a0fa580b4fed2349b93b24f4ac524f6382717042"
+    },
+    {
+      "file": "ETHUSDT_20250706_s1.npz",
+      "sha256": "126dedbe4bec674460c561ba4aa0a5db3f837d00213e5ba2e93523b855303f54"
+    },
+    {
+      "file": "ETHUSDT_20250706_s2.npz",
+      "sha256": "af03ed5ddb7088a56399a74731e2278fb7de5513f8f64796da5245d22d883962"
+    },
+    {
+      "file": "ETHUSDT_20250729_s1.npz",
+      "sha256": "5a7c3dc2fcf330f077838697ab5cd331725a1a45209ddfdd3d6a22372b930107"
+    },
+    {
+      "file": "ETHUSDT_20250729_s2.npz",
+      "sha256": "4fb4a33f1e3115d0b2259c645534dbc1ad54280e8030e87ebb2965de125c4556"
+    },
+    {
+      "file": "ETHUSDT_20250821_s1.npz",
+      "sha256": "43fe7330c56c96761ba4d05083ee165638a2d9f0c3fc065723a3d3a5703eaaa4"
+    },
+    {
+      "file": "ETHUSDT_20250821_s2.npz",
+      "sha256": "8c0d49e8e70b95ace21cf2674f1ea25687075ba96b243f6dae7a9a961e29a755"
+    },
+    {
+      "file": "ETHUSDT_20250913_s1.npz",
+      "sha256": "44a808a499dca139794de770b7ce320799365ded9f0573ddfc246bfd53fabcda"
+    },
+    {
+      "file": "ETHUSDT_20250913_s2.npz",
+      "sha256": "2cff97fa1b1172992257292ec17bde686a675e83424f47435110a05cadd9b6be"
+    },
+    {
+      "file": "ETHUSDT_20251006_s1.npz",
+      "sha256": "a3a96852c79bd06e0734b9d4b30fd8a1bd19ddb52f858b65625994da96aadfb6"
+    },
+    {
+      "file": "ETHUSDT_20251006_s2.npz",
+      "sha256": "13b7fc5660ae3f258249cd86c4a9c459ce24cefed19b30daa980eef13bfff46a"
+    },
+    {
+      "file": "ETHUSDT_20251029_s1.npz",
+      "sha256": "04761ebeac4fe076aeba608eadce45cdceeacfda8376fbdd10e566279ac786ef"
+    },
+    {
+      "file": "ETHUSDT_20251029_s2.npz",
+      "sha256": "b815f0fcd845cc9b1040d619d701844929d8b6735391e01748d05c679c8bd0ac"
+    },
+    {
+      "file": "ETHUSDT_20251121_s1.npz",
+      "sha256": "66c79f1da84d5e0e10940f82fb50d84fd908b9f4b2341723ac518a4b5489debb"
+    },
+    {
+      "file": "ETHUSDT_20251121_s2.npz",
+      "sha256": "5253332512c09034a900d7bf531c3fb64a0701a9794b508ca03182e2ce35f297"
+    },
+    {
+      "file": "ETHUSDT_20251214_s1.npz",
+      "sha256": "9d3f4f5e52571b6b746a7ea5eb8ae57504389ccc3145aa08285ff1623cc72313"
+    },
+    {
+      "file": "ETHUSDT_20251214_s2.npz",
+      "sha256": "8c62e6f643b223efe29d453571c70932a68ad5967a79b924f0924ee539661f48"
+    },
+    {
+      "file": "ETHUSDT_20260106_s1.npz",
+      "sha256": "ddc2b6b5cfbc2fe2543ec848be9e58c78c4075e96be7f0ce2f0c48e46c2ad86c"
+    },
+    {
+      "file": "ETHUSDT_20260106_s2.npz",
+      "sha256": "4c80927f21bd6a3ec1e490ecafce887fd178e43241ec50e38e009a566c049e55"
+    },
+    {
+      "file": "ETHUSDT_20260221_s1.npz",
+      "sha256": "e068622fe32bddd69adba6a0e7a98cf63d0cbb3281384d1fad096129bf352c29"
+    },
+    {
+      "file": "ETHUSDT_20260221_s2.npz",
+      "sha256": "e6df0b73f18240c201b1d08d47c2aa4f3ec8a9b8b1cc6279a577bdb22346005f"
+    },
+    {
+      "file": "ETHUSDT_20260316_s1.npz",
+      "sha256": "1248868a47e1b872500a429e8bbd521b871fd628c827a3df322d265c454307f1"
+    },
+    {
+      "file": "ETHUSDT_20260316_s2.npz",
+      "sha256": "3e24aebe3e7812ff3670d03ef48b26a9940c4ca28856fbbf8deb52016b530eaf"
+    },
+    {
+      "file": "ETHUSDT_20260408_s1.npz",
+      "sha256": "885a0f0fd71dde07d267d92e99d61bdf59dd223af2790879e54338feb300f21a"
+    },
+    {
+      "file": "ETHUSDT_20260408_s2.npz",
+      "sha256": "fc4b4105a0875d34d70b0b3cec59eb134aa02b2cde10d432134548c45420b393"
+    },
+    {
+      "file": "ETHUSDT_20260501_s1.npz",
+      "sha256": "70ae58d04ea559df0ac2702482404c8d39b7af678b7b8c25f135a806cebcdad0"
+    },
+    {
+      "file": "ETHUSDT_20260501_s2.npz",
+      "sha256": "d33d7ae0c55ec4822cbc37999b45704be921c2c907b8b15a3d97bfc06a94efa8"
+    },
+    {
+      "file": "ETHUSDT_20260506_s1.npz",
+      "sha256": "4c2f62881ebdae8d94c8c800694c544d2ed3d7dd53f9f3b9f41592f46209b61b"
+    },
+    {
+      "file": "ETHUSDT_20260506_s2.npz",
+      "sha256": "94d3ceaa1eae72ec1437ed0ae7d20588d96cb1c48cf91f2ac01342650783aedf"
+    },
+    {
+      "file": "ETHUSDT_20260523_s1.npz",
+      "sha256": "cca60c35c8f2dfd0a66e1a6f1345ede3d334492f738ce356483884c36c1e683a"
+    },
+    {
+      "file": "ETHUSDT_20260523_s2.npz",
+      "sha256": "8b31c2820c7e6106e2b89e246cc4955b4654901ca6b4ea81cb86f9bb6ea0f3f3"
+    },
+    {
+      "file": "ETHUSDT_20260609_s1.npz",
+      "sha256": "fef0ed88f4d8a93eb717d2ed9d0913b6d6d0cd26c1bbc98bd8879ae57cc43e79"
+    },
+    {
+      "file": "ETHUSDT_20260609_s2.npz",
+      "sha256": "0787f340176e736c191dfab7855f97b87f14bcaf77f05f84945da873578eeddf"
+    },
+    {
+      "file": "ETHUSDT_20260626_s1.npz",
+      "sha256": "debb311ad2a8d213b986454f609c02bf33212e2b6141120323975dfa0b9a77dd"
+    },
+    {
+      "file": "ETHUSDT_20260626_s2.npz",
+      "sha256": "a38bc781061c0022242cb88d6025f4a38dca41d055667caa2b0c24b82181de3d"
+    },
+    {
+      "file": "ETHUSDT_20260713_s1.npz",
+      "sha256": "b100315fda0074d81738181d0ad29da01b599c9f66b8e362b684d7e824c5320c"
+    },
+    {
+      "file": "ETHUSDT_20260713_s2.npz",
+      "sha256": "296b2288cb3ef4f2ecc1f598a4a1ff8f08f1518e9ebed200fdb1fc6956c0097c"
+    },
+    {
+      "file": "ETHUSDT_20260730_s1.npz",
+      "sha256": "69dfa71cae71456d58e450b4bff011471126a15e05041c23331615fac2c359e7"
+    },
+    {
+      "file": "ETHUSDT_20260730_s2.npz",
+      "sha256": "28c7d4af0eabeafb688a86d9d7f557f4f51818aaf369e1edc4eabd8429ce19ca"
+    },
+    {
+      "file": "ETHUSDT_20260809_s1.npz",
+      "sha256": "9828fdba77b67d0f89e221cb310aa11a0c331dd3e9c9dd86c3a167843da2f044"
+    },
+    {
+      "file": "ETHUSDT_20260809_s2.npz",
+      "sha256": "f68f88a9ee7c430e3ac0e41d113578189dcb34c025809d1c80ce7a372d762898"
+    },
+    {
+      "file": "ETHUSDT_20260814_s1.npz",
+      "sha256": "86db846b7102696986792a27760ee6ca1a6bdf5b740314875347262f0afb90b7"
+    },
+    {
+      "file": "ETHUSDT_20260814_s2.npz",
+      "sha256": "44b2e0f78e35c01c2fbd7a606b019190d1793dc211595708cf5ca5b7be911bca"
+    },
+    {
+      "file": "ETHUSDT_20260824_s1.npz",
+      "sha256": "a486c06b3cf0a7a1f9e4855bf780e8f942349729bc4a8dead2a263c0c7fdfd95"
+    },
+    {
+      "file": "ETHUSDT_20260824_s2.npz",
+      "sha256": "c49c0611b08ae9cc99438f1741912a9f0e77295f0953aed325d8e36f8a5024e8"
+    },
+    {
+      "file": "ETHUSDT_20260829_s1.npz",
+      "sha256": "615f11d7437239c12e00b22707339573582a2977fb9933a2697182f7b5070dd1"
+    },
+    {
+      "file": "ETHUSDT_20260829_s2.npz",
+      "sha256": "fead768c59789ff402bb07051cc6291056aeefcc4624b24ab5491b9f60f010da"
+    },
+    {
+      "file": "ETHUSDT_20260903_s1.npz",
+      "sha256": "9241ddd026c6e2a227edeace4c885f1d32867fd890cc4fa6a64bb0a2a6fdb097"
+    },
+    {
+      "file": "ETHUSDT_20260903_s2.npz",
+      "sha256": "4af0b202ccfc01f18bdfd00c5d709f6a19fa79194b64a94efe97b2c9dd844e8d"
+    },
+    {
+      "file": "ETHUSDT_20260908_s1.npz",
+      "sha256": "3d8a83adb5863711e4b67babdbfb89d53ebdf58703d0de09494cb74bd42dfe33"
+    },
+    {
+      "file": "ETHUSDT_20260908_s2.npz",
+      "sha256": "1dac301190c13fafeddfc8388b3daf16311d13be848104709bb829539325fd04"
+    },
+    {
+      "file": "ETHUSDT_20260913_s1.npz",
+      "sha256": "50a4f3dde4ae1c409d5c84aeeec5e2352837e65342062fcc1a5f97c29f221bf1"
+    },
+    {
+      "file": "ETHUSDT_20260913_s2.npz",
+      "sha256": "0b665f9c43c7b3be441d6a760074ec95a2ea78b298040264d334d30255c4e1c8"
+    },
+    {
+      "file": "ETHUSDT_20260918_s1.npz",
+      "sha256": "bccd4c7b56fa8015f4fef2b9d051e2c8930047219daf93e4997c59e30aa08335"
+    },
+    {
+      "file": "ETHUSDT_20260918_s2.npz",
+      "sha256": "866d5786cb93da9aa9429e219b656ee6d9ff530a426d42404d2166ed742fcf41"
+    },
+    {
+      "file": "ETHUSDT_20260923_s1.npz",
+      "sha256": "92106153778a27cc4281d07ad91348e030fb993a4fa8e37497406bfe16c7dcd7"
+    },
+    {
+      "file": "ETHUSDT_20260923_s2.npz",
+      "sha256": "55d039dc6dd0b02022e3faac727784c90d866625fa3340e4aa3baa7e63eef57f"
+    },
+    {
+      "file": "ETHUSDT_20260928_s1.npz",
+      "sha256": "a29bcc5468820e9fe554ed3b452b6d127f018f9c39327c62ca143fa4f808cee4"
+    },
+    {
+      "file": "ETHUSDT_20260928_s2.npz",
+      "sha256": "7fb927785cc79d26d0f4cee5dd937827257e16789b9583dec62378a673a8f14e"
+    },
+    {
+      "file": "ETHUSDT_20261008_s1.npz",
+      "sha256": "b09130f28ec23238caa6fbbac6b7c3aa44cbb928201a23a80a2d2b3ef500ab20"
+    },
+    {
+      "file": "ETHUSDT_20261008_s2.npz",
+      "sha256": "6d31edf58609fbc850f6a2e318e6016d5d7d4279085ae8f47342171949ac0f24"
+    },
+    {
+      "file": "ETHUSDT_20261013_s1.npz",
+      "sha256": "5f55fe9265251368ffac0edfe96508c0285826c91a10622e2c7d257b69cc78dd"
+    },
+    {
+      "file": "ETHUSDT_20261013_s2.npz",
+      "sha256": "4e8320ecd973cc36e2d6c80c0a6ac4710c8df9a4d8a5d37b5cdedc9595d2f995"
+    },
+    {
+      "file": "ETHUSDT_20261018_s1.npz",
+      "sha256": "1ec9ab3a2351bf5a7e7ce716ca22a0f61828333e473e75044b43dd6e58830b6d"
+    },
+    {
+      "file": "ETHUSDT_20261018_s2.npz",
+      "sha256": "22e0127063031ca5453359a373ee2e52ffa3114afcb8af29463a2f24bfcd34cc"
+    },
+    {
+      "file": "ETHUSDT_20261023_s1.npz",
+      "sha256": "9c3a7204616db32e7a6fb1c398f5911f87f2c273f84d486b32ee091cfd91d437"
+    },
+    {
+      "file": "ETHUSDT_20261023_s2.npz",
+      "sha256": "9b3ffeafd10b698f6b89804beb9395a495a60397377606a87129b7dd96d9ce66"
+    },
+    {
+      "file": "ETHUSDT_20261028_s1.npz",
+      "sha256": "7c65f89b63b5ab03bdfbcd8fe466c2137871ee0212590066574a4bc05eef0d20"
+    },
+    {
+      "file": "ETHUSDT_20261028_s2.npz",
+      "sha256": "eea645c069c6e78957084b077d200cdcfb05dffa521c51970cacf3c2b011d31a"
+    },
+    {
+      "file": "ETHUSDT_20261117_s1.npz",
+      "sha256": "3b7e30fb6698ea68d7f582e063c0a5c55316658e0d187ca9f25a71da8c81c95a"
+    },
+    {
+      "file": "ETHUSDT_20261117_s2.npz",
+      "sha256": "d5e4b6d38a0d336305d7838c2efb0452ddb9db16e37983bbd4ad0ceaf8589622"
+    },
+    {
+      "file": "ETHUSDT_20261122_s1.npz",
+      "sha256": "ed0f1c0bfbcec9138db76cb9103de6982411869a3b6751f95f039fb030d89e58"
+    },
+    {
+      "file": "ETHUSDT_20261122_s2.npz",
+      "sha256": "4ed563f80d9377e40dabfe2315c874ce44e78a1ad14d06592af7328ab095d27e"
+    },
+    {
+      "file": "ETHUSDT_20261127_s1.npz",
+      "sha256": "a460f19d6acc0bf8142d7c26d2095caceb86b7dd4c290d4b8e40402d7c90ce81"
+    },
+    {
+      "file": "ETHUSDT_20261127_s2.npz",
+      "sha256": "e27a87dbff1934f1f6b221512a9a3fd38682a9a5e125f43c7268fa519b8c597a"
+    },
+    {
+      "file": "ETHUSDT_20261202_s1.npz",
+      "sha256": "d41b1d12bbedb48c88c8a9114684383173e9efbdf377e3195f5f48c19aad8c64"
+    },
+    {
+      "file": "ETHUSDT_20261202_s2.npz",
+      "sha256": "46939de5d409aeaa1907a328d99b4e2646850b856e39db933734de990da02e23"
+    },
+    {
+      "file": "ETHUSDT_20261207_s1.npz",
+      "sha256": "b422cc78718c9f4fb6859ff6ba42747ff693f86e9ae555f449234c6bbef8eb8a"
+    },
+    {
+      "file": "ETHUSDT_20261207_s2.npz",
+      "sha256": "789d5878405b6d3330ed687f777463f0e105a4a3b7afdab4c81c42de8f404926"
+    },
+    {
+      "file": "ETHUSDT_20261212_s1.npz",
+      "sha256": "4dd8ac7cc04604f8dcc3a81c44c183bf741e8cd063d059727f6b99c661b931d2"
+    },
+    {
+      "file": "ETHUSDT_20261212_s2.npz",
+      "sha256": "9c4d0a2002cac32548e3cf47a9c802354798c96496e407b331503b7d0e913ad7"
+    },
+    {
+      "file": "ETHUSDT_20261217_s1.npz",
+      "sha256": "5f3d71a9b1a48056219c06ddd60b133446732fa37a4614ed1e37567e9b9e0a3f"
+    },
+    {
+      "file": "ETHUSDT_20261217_s2.npz",
+      "sha256": "688fb6e5980b4918d12a879eef249847adea67cfd733767b6602ce1f202f1861"
+    }
+  ],
+  "model": {
+    "model": "Kronos-mini",
+    "revision": "f4e68697d9d5aed55cef5c96aabc3376bcad9f81",
+    "tokenizer": "Kronos-Tokenizer-2k",
+    "tokenizer_revision": "26966d0035065a0cae0ebad7af8ece35bc1fb51c",
+    "max_context": 2048,
+    "device": "cuda",
+    "torch": "2.13.0+cu126",
+    "threads": 2,
+    "Kronos-Tokenizer-2k_sha256": "b97ec46b3b72160509e289183eaf7bdf5f0dac5bb9b49522f6d46638a99a8717",
+    "Kronos-mini_sha256": "a7d5f37e2e9fbd9891f7d7d4f72574512dd1f704fee14223e0a8cd0fbf54197c"
+  },
+  "gpu": "NVIDIA GeForce MX250",
+  "parity": {
+    "passed": true,
+    "steps": 5,
+    "start_length": 1024,
+    "max_logit_error_s1": 9.5367431640625e-06,
+    "max_logit_error_s2": 9.5367431640625e-06
+  },
+  "protocol": "bb5eac45ac63e72a34e507b3e947aad75b5b2b11b9a93f1ecc2e5d2427a6df97",
+  "source": "5aa6bb9e71a9fe19cd8688b9a688e19ea69f5570d76b9955c8aa2d834fda533e",
+  "benchmark": "6ee6b512c4dc91ba588517cd691390660893dcc0206cf8fbdcfacc448cfd1c60"
+}

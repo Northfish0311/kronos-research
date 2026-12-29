@@ -90,6 +90,25 @@ python -B work/kronos_research/series_20_paths.py
 python -B work/kronos_research/series_20_history.py
 ~~~
 
+## 23 和 24 项的离线复测
+
+在仓库根目录运行。第一条用 Python 标准库核对路径元数据、输入、价格、样本量、评分与离线图。后两条在临时副本中重建表格，沿用上文的回放依赖。
+
+~~~bash
+python -B verify.py
+python -B replay.py --only 23_seeds
+python -B replay.py --only 24_stress
+~~~
+
+第 23 项对 53 个日期统一比较三批。原批保留在第 16、18 项，第 23 项目录只有 116 个新增批次。合并后的 192 路是三批各 64 路等权平均。初始幅度接近零的 5 天额外复测，结果仅进诊断列。第 24 项使用第 20、23 项原始价格，单独计算每组的固定名义金额模拟盈亏。离线查看[逐日对比](eth-seeds.html)和[压力场景](seeds.md)。
+
+若要实测 CUDA 重新采样，在独立工作副本中把 `outputs/kronos-series-20261227/23_seeds` 另存到副本外，创建同名空目录并仅放回原 `protocol.json`。保留第 16、18、22 项完整记录。使用与存档相同的模型、权重、GPU 和推理环境运行，脚本会核对设备与缓存基准。第一条命令中断后可以继续，第二条生成新评分。不要用新推理值覆盖已核验的存档。
+
+~~~bash
+python -B work/kronos_research/series_23_paths.py
+python -B work/kronos_research/series_23_seeds.py
+~~~
+
 ## 从权重重新训练
 
 离线复算只审计保存的预测和验证损失。若要重训，请在独立的工作副本中把 `outputs/kronos-series-20261227/07_base` 和 `07_small` 原样移到副本外保存。训练程序使用全新输出目录，比较阶段拒绝覆盖已有核验清单。检查点存放在 Hugging Face 本地缓存，按 [engine.py](../work/kronos_research/engine.py) 的 PINS 表匹配仓库修订。以下命令在该工作副本根目录运行，需要 CUDA 环境。

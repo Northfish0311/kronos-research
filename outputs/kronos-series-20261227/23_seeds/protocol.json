@@ -1,0 +1,16 @@
+{
+  "name": "23. ETH H120 seed stability on all 53 original dates",
+  "source": "31210997caadb8d128397ddde70c53d4340320c9ecc95509b5862235c6ffb573",
+  "model": "Kronos-mini",
+  "lookback": 1024,
+  "asset": "ETHUSDT",
+  "horizon": 120,
+  "count": 64,
+  "T": 0.7,
+  "top_p": 0.9,
+  "original": "From 16_context or 18_replication for each unfiltered date in 22_strength/raw1024",
+  "replicates": "Keep original and add two seeds per date: original XOR 0x9e3779b9 and XOR 0x243f6a88. Keep three-seed panel separate from extra diagnostics.",
+  "extra": "Also test XOR 0xb7e15162 and XOR 0x85ebca6b only on the five previous absolute predicted returns <=0.30 pct. All four fresh seeds on Jan 29 first.",
+  "measure": "Sign of mean endpoint minus issue anchor. Measure disagreements, full three-batch pooled mean vs original, fixed no-change benchmark and original 400. Include separate conditional check of original 20 bearish cases and delayed short proxy, without fitting. Ties are neutral.",
+  "limits": "Retrospective, labels already known. Extra five-seed diagnostic is selected by old forecast size. Do not choose a seed with hindsight or infer probabilities of future price increases."
+}

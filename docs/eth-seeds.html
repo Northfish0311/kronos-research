@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>ETH 预测对随机种子的敏感度 · Kronos</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153445;--grey:#506878;--edge:#d9e3e7;--blue:#2457a5;--wash:#edf4ff;--warm:#8a4905}
+body{margin:0;background:#eff3f4;color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;padding:24px;margin:auto}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em}h2{font-size:18px}
+.row,.switch{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.row{justify-content:space-between}
+header,.note,small{color:var(--grey);font-size:13px}header{margin-bottom:12px;letter-spacing:.09em;font-weight:650}
+button,select{font:inherit;font-size:13px;color:inherit;background:white;border:1px solid var(--edge);padding:6px 10px;border-radius:7px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #4581d5;outline-offset:2px}
+button:hover,select:hover{border-color:var(--blue)}
+.switch{gap:3px;padding:3px;border-radius:9px;background:#dde7ed}
+.switch button{background:transparent;border:none}.switch [aria-pressed=true]{background:white;box-shadow:0 1px 3px #1233;font-weight:bold}
+#summary{display:grid;grid-template-columns:repeat(4,1fr);background:#14364a;border-radius:13px;color:white;margin:16px 0;padding:17px 0}
+#summary div{padding:0 20px}#summary div+div{border-left:1px solid #496474}#summary small{color:#cee1ee}
+#summary b{display:block;font-size:clamp(21px,2.2vw,27px)}#summary div:nth-child(2) b{color:#ffd5a2}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+section{padding:19px 20px;background:white;border:1px solid var(--edge);border-radius:13px;min-width:0}
+#dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:5px;margin:12px 0}
+#dates button{color:#36556d;font-size:12px;line-height:1.35;padding:5px 0;background:#f5f8fa}
+#dates .mixed{background:#fff4e2;border-color:#f4d9af;color:var(--warm)}
+#dates b{display:block;font-size:14px;letter-spacing:.12em}
+#dates [aria-pressed=true]{outline:2px solid var(--blue);outline-offset:-2px;background:var(--wash);color:var(--blue)}
+#dates button:hover{border-color:var(--blue)}.warm{color:var(--warm);font-weight:650}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;margin:9px 0}
+td,th{border-bottom:1px solid #e6ecef;padding:6px 5px;white-space:nowrap;font-weight:normal}
+th:first-child{text-align:left}thead th{font-size:12px;color:var(--grey)}
+.pool{background:var(--wash);color:var(--blue)}.pool>*{font-weight:650}
+.scale{width:46%;padding:0 10px}.scale i{display:block;border-radius:2px;background:#94abbc;height:11px}
+.pool i{background:var(--blue)}
+.readout{margin:12px 0 4px;line-height:1.9}
+#market{border-top:1px solid var(--edge);padding-top:10px}
+footer,main>section{margin-top:16px}.detail select{max-width:100%}
+@media(max-width:970px){.grid{grid-template-columns:1fr}#dates{grid-template-columns:repeat(auto-fit,minmax(67px,1fr))}}
+@media(max-width:620px){
+main{padding:14px 10px}section{padding:15px 12px}#summary{grid-template-columns:repeat(2,1fr);row-gap:12px}
+#summary div{padding:0 12px}#summary div:nth-child(3){border:none}
+.detail{grid-row:1}#dates{grid-template-columns:repeat(auto-fit,minmax(57px,1fr))}
+table{font-size:13px}td,th{padding:6px 3px}.scale{width:25%;padding:0 4px}}
+@media(max-width:390px){.scale{display:none}}
+</style></head><body><main>
+<header class="row"><span>KRONOS　/　研究 23</span><span>ETHUSDT　·　120 小时</span></header>
+<div class="row"><h1>换个随机种子，方向会变吗？</h1>
+<div id="phase" class="switch" role="group" aria-label="选择研究时段">
+<button data-phase="combined">全部 53 天</button><button data-phase="early">早期 28 天</button><button data-phase="recent">近期 25 天</button>
+</div></div>
+<p class="note">固定 1024 小时历史，每个预测日期用 Kronos-mini 采样三批，每批 64 条路径。三批合并取 192 个到期价格的均值。</p>
+<div id="summary" aria-live="polite"></div>
+<div class="grid">
+<section>
+<div class="row"><h2>逐日方向</h2><select id="subset" aria-label="筛选日期">
+<option value="all">全部日期</option><option value="mixed">三批有分歧</option>
+<option value="changed">合并后变向</option><option value="near">原预测接近零</option>
+</select></div>
+<p class="note">点日期查看预测价。每格按原批、复测一、复测二排列，<span class="warm">浅橙色</span>标出分歧。↑ 涨　↓ 跌　− 持平</p>
+<div id="dates"></div><p id="count" class="note"></p>
+</section>
+<section class="detail">
+<div class="row"><h2>单次预测</h2><select id="pick" aria-label="选择预测时间"></select></div>
+<div id="detail" aria-live="polite"></div>
+</section></div>
+<section><div class="row"><h2>到期价格误差</h2><span class="note" id="scope"></span></div>
+<table><thead><tr><th>预测方法</th><th class="scale">越短越好</th><th>MAPE</th><th>相对基线</th><th>方向正确</th></tr></thead>
+<tbody id="scores"></tbody></table>
+<p class="note">不变基线沿用锚点价，不判断方向。MAPE 是预测价与实际价之差的绝对值除以实际价，再按日期取平均。相对基线用百分点表示，负值表示误差更小。</p></section>
+<footer class="note">这是已知结果的历史复测。重复采样只能检验方向对随机性的敏感度，53 个日期仍是 53 个观察值。批次中看涨或看跌的比例不能直接当作未来涨跌概率。</footer>
+<noscript>请在本地浏览器启用 JavaScript 查看交互结果。</noscript>
+</main><script>
+'use strict';
+const {dates,scores}={"dates":[{"t":"2025-01-04 02:00","phase":"early","anchor":3596.27,"actual":3345.96,"batch":[3461.2403602600098,3491.9034423828125,3489.2934226989746],"pooled":3480.8124084472656,"extra":null},{"t":"2025-01-27 01:00","phase":"early","anchor":3214.12,"actual":3317.0,"batch":[3295.646396636963,3258.8282470703125,3286.8372688293457],"pooled":3280.4373041788735,"extra":null},{"t":"2025-02-19 01:00","phase":"early","anchor":2669.89,"actual":2805.49,"batch":[2853.8643913269043,2862.0790367126465,2818.1045417785645],"pooled":2844.6826566060386,"extra":null},{"t":"2025-03-14 00:00","phase":"early","anchor":1864.59,"actual":1931.54,"batch":[1960.969165802002,1980.7814979553223,1992.7835006713867],"pooled":1978.1780548095703,"extra":null},{"t":"2025-04-05 23:00","phase":"early","anchor":1797.31,"actual":1524.85,"batch":[1833.543643951416,1842.1169338226318,1826.6358375549316],"pooled":1834.09880510966,"extra":null},{"t":"2025-04-28 23:00","phase":"early","anchor":1801.88,"actual":1842.84,"batch":[1815.9659175872803,1817.2054920196533,1811.6659030914307],"pooled":1814.9457708994548,"extra":null},{"t":"2025-05-21 22:00","phase":"early","anchor":2504.7,"actual":2562.57,"batch":[2483.451202392578,2475.5759201049805,2473.888496398926],"pooled":2477.6385396321616,"extra":null},{"t":"2025-06-13 21:00","phase":"early","anchor":2546.83,"actual":2528.75,"batch":[2550.0260124206543,2553.915771484375,2530.161558151245,2538.8052978515625,2552.8869857788086],"pooled":2544.7011140187583,"extra":2545.1591251373293},{"t":"2025-07-06 21:00","phase":"early","anchor":2545.49,"actual":2974.8,"batch":[2569.034896850586,2555.8906440734863,2548.6409912109375],"pooled":2557.85551071167,"extra":null},{"t":"2025-07-29 20:00","phase":"early","anchor":3765.89,"actual":3496.74,"batch":[3662.7378883361816,3666.8839149475098,3657.077133178711],"pooled":3662.232978820801,"extra":null},{"t":"2025-08-21 19:00","phase":"early","anchor":4261.37,"actual":4548.02,"batch":[4420.996463775635,4420.162704467773,4417.822196960449],"pooled":4419.660455067952,"extra":null},{"t":"2025-09-13 18:00","phase":"early","anchor":4634.09,"actual":4609.37,"batch":[4666.887847900391,4672.588592529297,4648.819919586182],"pooled":4662.765453338623,"extra":null},{"t":"2025-10-06 18:00","phase":"early","anchor":4696.0,"actual":3825.14,"batch":[4594.512847900391,4571.218688964844,4573.999816894531],"pooled":4579.910451253255,"extra":null},{"t":"2025-10-29 17:00","phase":"early","anchor":3962.21,"actual":3619.22,"batch":[4043.907943725586,4051.539737701416,4063.326286315918],"pooled":4052.9246559143066,"extra":null},{"t":"2025-11-21 16:00","phase":"early","anchor":2705.32,"actual":2927.41,"batch":[3177.471466064453,3177.647228240967,3160.5479431152344],"pooled":3171.8888791402183,"extra":null},{"t":"2025-12-14 16:00","phase":"early","anchor":3084.51,"actual":2964.99,"batch":[3200.611110687256,3217.8345947265625,3204.3499031066895],"pooled":3207.5985361735025,"extra":null},{"t":"2026-01-06 15:00","phase":"early","anchor":3278.09,"actual":3125.46,"batch":[3190.0140686035156,3181.484104156494,3187.2864418029785],"pooled":3186.2615381876626,"extra":null},{"t":"2026-01-29 14:00","phase":"early","anchor":2936.14,"actual":2312.21,"batch":[2936.130500793457,2944.582004547119,2949.5629348754883,2935.843063354492,2938.280918121338],"pooled":2943.425146738688,"extra":2940.879884338379},{"t":"2026-02-21 14:00","phase":"early","anchor":1981.18,"actual":2065.23,"batch":[2088.8264904022217,2066.303512573242,2104.029333114624],"pooled":2086.386445363363,"extra":null},{"t":"2026-03-16 13:00","phase":"early","anchor":2279.28,"actual":2157.98,"batch":[2179.4221153259277,2173.458564758301,2174.6781997680664],"pooled":2175.852959950765,"extra":null},{"t":"2026-04-08 12:00","phase":"early","anchor":2247.23,"actual":2187.33,"batch":[2186.306224822998,2191.037326812744,2188.494770050049],"pooled":2188.6127738952637,"extra":null},{"t":"2026-05-01 12:00","phase":"early","anchor":2286.45,"actual":2410.47,"batch":[2325.4527740478516,2312.3578720092773,2319.5472259521484],"pooled":2319.1192906697593,"extra":null},{"t":"2026-05-06 12:00","phase":"early","anchor":2410.47,"actual":2335.8,"batch":[2393.672550201416,2392.5823554992676,2391.8245582580566],"pooled":2392.6931546529136,"extra":null},{"t":"2026-05-23 12:00","phase":"early","anchor":2031.48,"actual":1989.89,"batch":[2144.165840148926,2129.4811820983887,2130.639694213867],"pooled":2134.762238820394,"extra":null},{"t":"2026-06-09 12:00","phase":"early","anchor":1671.96,"actual":1673.73,"batch":[1720.22114944458,1712.0799045562744,1719.7072677612305],"pooled":1717.3361072540283,"extra":null},{"t":"2026-06-26 12:00","phase":"early","anchor":1545.14,"actual":1569.89,"batch":[1683.1586513519287,1680.4903678894043,1686.2186584472656],"pooled":1683.2892258961995,"extra":null},{"t":"2026-07-13 12:00","phase":"early","anchor":1780.74,"actual":1845.56,"batch":[1838.9044933319092,1835.0507278442383,1836.0941181182861],"pooled":1836.6831130981445,"extra":null},{"t":"2026-07-30 12:00","phase":"early","anchor":1923.22,"actual":1872.89,"batch":[1929.0562553405762,1931.3684062957764,1929.333948135376],"pooled":1929.9195365905762,"extra":null},{"t":"2026-08-04 12:00","phase":"recent","anchor":1872.89,"actual":1919.23,"batch":[1869.8048915863037,1875.9466762542725,1877.609811782837,1878.9290008544922,1877.9539470672607],"pooled":1874.4537932078044,"extra":1876.0488655090332},{"t":"2026-08-09 12:00","phase":"recent","anchor":1919.23,"actual":1878.2,"batch":[1959.2983703613281,1949.3226070404053,1955.1172332763672],"pooled":1954.579403559367,"extra":null},{"t":"2026-08-14 12:00","phase":"recent","anchor":1878.2,"actual":1923.06,"batch":[1831.4670963287354,1825.3493480682373,1806.9322090148926],"pooled":1821.2495511372883,"extra":null},{"t":"2026-08-19 12:00","phase":"recent","anchor":1923.06,"actual":2494.18,"batch":[1924.1267337799072,1919.8458919525146,1920.3866367340088,1927.0702629089355,1916.4045906066895],"pooled":1921.4530874888103,"extra":1921.5668231964112},{"t":"2026-08-24 12:00","phase":"recent","anchor":2494.18,"actual":2435.87,"batch":[2464.060031890869,2457.0310668945312,2455.0665969848633],"pooled":2458.7192319234214,"extra":null},{"t":"2026-08-29 12:00","phase":"recent","anchor":2435.87,"actual":2407.2,"batch":[2406.2317657470703,2406.706211090088,2413.642868041992],"pooled":2408.8602816263833,"extra":null},{"t":"2026-09-03 12:00","phase":"recent","anchor":2407.2,"actual":2474.76,"batch":[2434.0442543029785,2434.026840209961,2434.0614166259766],"pooled":2434.0441703796387,"extra":null},{"t":"2026-09-08 12:00","phase":"recent","anchor":2474.76,"actual":2481.05,"batch":[2510.796401977539,2512.0058670043945,2528.8205642700195],"pooled":2517.2076110839844,"extra":null},{"t":"2026-09-13 12:00","phase":"recent","anchor":2481.05,"actual":2508.12,"batch":[2582.2481689453125,2589.2309951782227,2581.33589553833],"pooled":2584.271686553955,"extra":null},{"t":"2026-09-18 12:00","phase":"recent","anchor":2508.12,"actual":2727.96,"batch":[2547.88814163208,2556.9349975585938,2553.740409851074],"pooled":2552.8545163472495,"extra":null},{"t":"2026-09-23 12:00","phase":"recent","anchor":2727.96,"actual":2669.0,"batch":[2715.069065093994,2715.0224838256836,2714.4271812438965],"pooled":2714.8395767211914,"extra":null},{"t":"2026-09-28 12:00","phase":"recent","anchor":2669.0,"actual":2684.55,"batch":[2725.1990280151367,2725.3167304992676,2723.4302825927734],"pooled":2724.648680369059,"extra":null},{"t":"2026-10-03 12:00","phase":"recent","anchor":2684.55,"actual":2537.43,"batch":[2681.125373840332,2681.745506286621,2682.596305847168,2679.850673675537,2682.077465057373],"pooled":2681.822395324707,"extra":2681.4790649414062},{"t":"2026-10-08 12:00","phase":"recent","anchor":2537.43,"actual":2500.86,"batch":[2512.2425956726074,2522.3941383361816,2522.842185974121],"pooled":2519.1596399943032,"extra":null},{"t":"2026-10-13 12:00","phase":"recent","anchor":2500.86,"actual":2418.23,"batch":[2471.7095680236816,2466.779308319092,2468.769100189209],"pooled":2469.0859921773276,"extra":null},{"t":"2026-10-18 12:00","phase":"recent","anchor":2418.23,"actual":2403.04,"batch":[2447.2774658203125,2451.366874694824,2450.058609008789],"pooled":2449.5676498413086,"extra":null},{"t":"2026-10-23 12:00","phase":"recent","anchor":2403.04,"actual":2361.64,"batch":[2472.8248405456543,2467.708278656006,2461.880813598633],"pooled":2467.471310933431,"extra":null},{"t":"2026-10-28 12:00","phase":"recent","anchor":2361.64,"actual":2286.62,"batch":[2475.7767944335938,2477.7540130615234,2480.8554306030273],"pooled":2478.128746032715,"extra":null},{"t":"2026-11-17 12:00","phase":"recent","anchor":1822.29,"actual":1708.46,"batch":[1914.6204681396484,1916.9487705230713,1929.6065940856934],"pooled":1920.391944249471,"extra":null},{"t":"2026-11-22 12:00","phase":"recent","anchor":1708.46,"actual":1724.04,"batch":[1719.4415645599365,1717.1755638122559,1727.5722694396973],"pooled":1721.3964659372966,"extra":null},{"t":"2026-11-27 12:00","phase":"recent","anchor":1724.04,"actual":1681.7,"batch":[1673.9675025939941,1666.7783107757568,1658.7792587280273],"pooled":1666.508357365926,"extra":null},{"t":"2026-12-02 12:00","phase":"recent","anchor":1681.7,"actual":1479.21,"batch":[1725.3462734222412,1736.295696258545,1752.248483657837],"pooled":1737.9634844462078,"extra":null},{"t":"2026-12-07 12:00","phase":"recent","anchor":1479.21,"actual":1463.91,"batch":[1453.2356071472168,1440.8692264556885,1463.5223350524902],"pooled":1452.5423895517986,"extra":null},{"t":"2026-12-12 12:00","phase":"recent","anchor":1463.91,"actual":1434.62,"batch":[1454.473243713379,1457.3610401153564,1458.4884872436523],"pooled":1456.7742570241292,"extra":null},{"t":"2026-12-17 12:00","phase":"recent","anchor":1434.62,"actual":1467.65,"batch":[1443.3897132873535,1437.9824504852295,1441.3564071655273],"pooled":1440.9095236460369,"extra":null}],"scores":{"early":{"flat":[6.335198072193277,null],"raw400":[6.639495692856331,18],"s0":[5.788398567833407,20],"s1":[5.912510465993485,19],"s2":[5.839398605885596,20],"pooled3":[5.845654813514893,20]},"recent":{"flat":[3.75113149490078,null],"raw400":[4.024589718784043,12],"s0":[4.307999438349119,17],"s1":[4.405822971044866,17],"s2":[4.489087345802789,17],"pooled3":[4.393886753322113,17]},"combined":{"flat":[5.116298743281721,null],"raw400":[5.406049478671289,30],"s0":[5.090097091661574,37],"s1":[5.201808817432815,36],"s2":[5.20245933226163,37],"pooled3":[5.160858558706979,37]}}}, $=id=>document.getElementById(id);
+const labels={flat:'不变基线',raw400:'原 400 小时',s0:'原批',s1:'复测一',s2:'复测二',pooled3:'三批合并'};
+const sign=(x,r)=>Math.sign(x-r.anchor), arrow=x=>x>0?'↑':x<0?'↓':'−';
+const marks=r=>r.batch.slice(0,3).map(x=>arrow(sign(x,r))).join('');
+const mixed=r=>new Set(marks(r)).size>1, changed=r=>sign(r.batch[0],r)!==sign(r.pooled,r);
+const signed=(x,n)=>(x>0?'+':'')+x.toFixed(n);
+const move=(x,r)=>signed(100*(x/r.anchor-1),4)+'%';
+let phase='combined', selected=dates.find(r=>r.t.startsWith('2026-01-29')), shown=[];
+function overview(){
+  const list=dates.filter(r=>phase==='combined'||phase===r.phase), size=list.length, group=scores[phase];
+  const split=list.filter(mixed).length, ratio=x=>x+' / '+size;
+  $('summary').innerHTML=[[size-split,'三批方向一致'],[split,'三批有分歧'],[list.filter(changed).length,'合并与原批方向不同'],[group.pooled3[1],'合并方向正确']]
+    .map(([n,title])=>'<div><small>'+title+'</small><b>'+ratio(n)+'</b></div>').join('');
+  $('scope').textContent='所选时段的 '+size+' 个日期，逐日筛选仅影响明细';
+  const max=Math.max(...Object.values(group).map(v=>v[0]));
+  $('scores').innerHTML=Object.entries(labels).map(([key,name])=>{
+    const [mape,hits]=group[key];
+    return '<tr class="'+(key==='pooled3'?'pool':'')+'"><th scope="row">'+name+'</th><td class="scale"><i style="width:'+100*mape/max+'%"></i></td><td>'+
+      mape.toFixed(3)+'%</td><td>'+(key==='flat'?'—':signed(mape-group.flat[0],3))+'</td><td>'+(hits===null?'—':ratio(hits))+'</td></tr>';
+  }).join('');
+  for(const b of $('phase').children)b.setAttribute('aria-pressed',b.dataset.phase===phase);
+  shown=list.filter(({all:()=>true,mixed,changed,near:r=>r.extra!==null})[$('subset').value]);
+  $('dates').innerHTML=shown.map((r,i)=>'<button data-index="'+i+'" class="'+(mixed(r)?'mixed':'')+'" title="'+r.t+' UTC">'+
+    r.t.slice(2,10)+'<b>'+marks(r)+'</b></button>').join('');
+  $('pick').innerHTML=shown.map((r,i)=>'<option value="'+i+'">'+r.t+' UTC</option>').join('');
+  $('pick').hidden=!shown.length;
+  $('count').textContent='显示 '+shown.length+' / '+size+' 个日期，按 UTC 年、月、日排列。原批预测涨跌幅的绝对值不超过 0.30% 时额外复测两批。';
+  choose(shown.includes(selected)?shown.indexOf(selected):0);
+}
+function choose(i){
+  if(!shown.length){$('detail').textContent='此时段没有符合筛选条件的日期。';return}
+  selected=shown[i];
+  const r=selected;
+  $('pick').value=i;
+  for(const b of $('dates').children)b.setAttribute('aria-pressed',+b.dataset.index===i);
+  function table(items){
+    return '<table><thead><tr><th>批次</th><th>到期价</th><th>相对锚点</th></tr></thead><tbody>'+
+      items.map(([name,x],j)=>'<tr class="'+(j===items.length-1?'pool':'')+'"><th scope="row">'+name+'</th><td>'+x.toFixed(4)+'</td><td>'+
+        arrow(sign(x,r))+' '+move(x,r)+'</td></tr>').join('')+'</tbody></table>';
+  }
+  let text='<p class="readout">锚点价 <b>'+r.anchor.toFixed(2)+' USDT</b>　'+(mixed(r)?'三批有分歧':'三批一致')+'</p>';
+  text+=table([['原批',r.batch[0]],['复测一',r.batch[1]],['复测二',r.batch[2]],['三批合并',r.pooled]]);
+  if(r.extra!==null){
+    text+='<p class="note">近零日期加测，以下两批不计入主比较。</p>';
+    text+=table([['复测三',r.batch[3]],['复测四',r.batch[4]],['五批合并',r.extra]]);
+  }
+  $('detail').innerHTML=text+'<p id="market">120 小时后实际为 <b>'+r.actual.toFixed(2)+' USDT</b>，较锚点变动 <b>'+move(r.actual,r)+'</b>。</p>';
+}
+for(const b of $('phase').children)b.onclick=()=>{phase=b.dataset.phase;overview()};
+$('subset').onchange=overview;
+$('pick').onchange=e=>choose(+e.target.value);
+$('dates').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.index)};
+overview();
+</script></body></html>
