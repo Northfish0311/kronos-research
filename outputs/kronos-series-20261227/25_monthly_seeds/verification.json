@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "6cd458b272abd545ce8544c1f2996fc1bf4e5ee43a8c4d942b2091f4c30d6a49",
+  "common_sha256": "a4ad503b5e57bdd5827534ed1749bac3ee87b5d74d41b0fd30daabfd81d92306",
+  "files": {
+    "windows.csv": "fedef8c6f5b99c28b83bfa5e16f8c4a11a42d288205155f74b33bc023eee8941",
+    "scores.csv": "a3881690072a4d8153ad9dc377c035df1c8a88237ad703e4e9473ae5b2dedd69",
+    "stability.csv": "4e0194238b99db7b227e1e965a53bbc7aae5dccf4cac1d17e9c23d3e781e9663",
+    "paired.csv": "6a5028f5c5c8619227632d48f0715021ea487fb42b6446cf982aac8caba29ade",
+    "stress.csv": "5b1c121e2da6027f9cb7f9b7d1d3acf4f5ae9d6ad6dbc78aa4f71f27620d6044",
+    "samples.json": "a59ea48b6075deefbf97b915ed8d668df8876ce844c041c9bf85a1f6e8db6881"
+  },
+  "protocol_sha256": "d4a8e5315d439e5c1791b1e83ffec441a816c74ebf947d7701c1564ede739de0",
+  "inference_sha256": "962fe7c617f453921ca970cf4b37cd0559c0573466a558b765aeb1e47e4ce0fb",
+  "derived_from": {
+    "20_history": "ae85e73f5808ccab18baeb15ab406842c1e05865ae9afa5ad605ddf927c12913"
+  },
+  "matched": 232,
+  "additional_batches": 464,
+  "total_batches": 696,
+  "paths_per_batch": 64,
+  "dates": 58,
+  "no_16_18": 46,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261229
+}

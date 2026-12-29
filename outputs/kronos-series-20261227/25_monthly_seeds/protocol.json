@@ -1,0 +1,28 @@
+{
+  "name": "25. Monthly H120 reseeding of the full five-year study 20 panel",
+  "source": "ae85e73f5808ccab18baeb15ab406842c1e05865ae9afa5ad605ddf927c12913",
+  "archive": "7cb8e2fd50d717ff091a70d372f8efb1bbc31bcb917aa521d5a9caff0f9e60ea",
+  "calendar": "60 scheduled months, 58 eligible, both assets and contexts, no imputation. Preserve original gaps and study 20 overlap masks.",
+  "assets": [
+    "ETHUSDT",
+    "BTCUSDT"
+  ],
+  "lookbacks": [
+    400,
+    1024
+  ],
+  "horizon": 120,
+  "model": "Kronos-mini",
+  "count": 64,
+  "T": 0.7,
+  "top_p": 0.9,
+  "batches": "Reuse 20_history paths (s0), add s1 and s2 as in study 23. Per asset and time use the same seed for both contexts. Run ETH first, then BTC. No seed selection.",
+  "xor": [
+    0,
+    2654435769,
+    608135816
+  ],
+  "primary": "ETH 46 dates with overlap_16_18 == 0. Compare sign of H120 mean of 192 endpoints at 1024 vs 400, original 64 and observed decline rate. No thresholds or shrinkage. Ties neutral.",
+  "secondary": "Both assets separately, all eligible and non-overlap subsets, years, stricter masks. Date paired MAPE vs flat and original, sign changes, short proxy at t+1 to t+120 with study 21 costs, stress as in 24.",
+  "uncertainty": "10,000 paired resamples of dates within each asset and panel. No pooling across coins or seeds. Retrospective with prior label reuse and possible pretraining overlap. Frozen forward unchanged."
+}

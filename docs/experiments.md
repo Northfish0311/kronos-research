@@ -12,6 +12,10 @@
 | 12 月 27 日 · 多因子 | 融合在最近 7 期有改善，剔除 11 月 17 日一期，优势消失。过滤器模拟收益变化也仅由一期 ETH 造成 | [实验报告](../outputs/kronos-factors-20261227/report.md) |
 | 12 月 27 日 · 前瞻 | 本机 GPU 已生成两个币种的 64 路样本，只使用收盘价。模型生成的 OHLC 中，BTC 有 8 根、ETH 有 15 根高低关系异常，每币总计 7,680 根 | [原预测清单](../outputs/kronos-forward-20261227/forecast_manifest.json) |
 
+## 25 · 五年月度多随机种子复测
+
+2026 年 12 月 29 日。复用第 20 项 232 批路径，各增加两批。主样本 46 个月，ETH 1,024 小时版本保留原批 21 个看跌日期，命中 11 次。BTC 同一版本的合并方向正确 14/46。保留当前前瞻对照。[分析与局限](monthly-seeds.md) · [离线交互比较](monthly-seeds.html) · [各分组实测](../outputs/kronos-series-20261227/25_monthly_seeds/scores.csv)
+
 ## 23 至 24 项更新
 
 2026 年 12 月 29 日复核。[ETH 随机种子与盈亏压力测试](seeds.md) · [离线对比 53 个日期](eth-seeds.html)

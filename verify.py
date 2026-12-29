@@ -18,6 +18,9 @@ from work.kronos_research.audit_seeds import check_seeds
 from work.kronos_research.plot_excursions import render_html
 from work.kronos_research.plot_seeds import render_html as render_seeds
 from work.kronos_research.series_24_stress import check_stress
+from work.kronos_research.audit_monthly_seeds import check_monthly_seeds
+from work.kronos_research.audit_reseed_scores import check_reseed_scores
+from work.kronos_research.plot_monthly_seeds import render_html as render_monthly_seeds
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "outputs"
@@ -631,6 +634,16 @@ def main():
             if p.parent.name != "12_ofi":
                 assert v["derived_from"] == load(p.parent/"protocol.json")["source"]
                 check(SERIES/"09_probability/verification.json", v["derived_from"])
+        elif p.parent.name=="25_monthly_seeds":
+            check(SCRIPTS/"series_25_monthly_seeds.py",v["source_sha256"])
+            check(SCRIPTS/"series_common.py",v["common_sha256"])
+            check(p.parent/"inference.json",v["inference_sha256"])
+            assert v["derived_from"] == {"20_history":load(p.parent/"protocol.json")["source"]}
+            check(SERIES/"20_history/verification.json",v["derived_from"]["20_history"])
+            assert (v["matched"],v["additional_batches"],v["total_batches"]) == (232,464,696)
+            assert (v["dates"],v["no_16_18"],v["paths_per_batch"]) == (58,46,64)
+            assert (v["bootstrap_draws"],v["bootstrap_seed"]) == (10000,20261229)
+            assert set(v["files"]) == {"windows.csv","scores.csv","paired.csv","stability.csv","stress.csv","samples.json"}
         elif p.parent.name=="23_seeds":
             check(SCRIPTS/"series_23_seeds.py",v["source_sha256"])
             check(SCRIPTS/"series_common.py",v["common_sha256"])
@@ -740,6 +753,9 @@ def main():
     check_path_halves(ROOT,read_closes)
     check_seeds(ROOT,read_closes)
     check_stress()
+    check_monthly_seeds(ROOT,read_closes)
+    check_reseed_scores(SERIES/"25_monthly_seeds")
+    assert (ROOT/"docs/monthly-seeds.html").read_bytes()==render_monthly_seeds()
     assert (ROOT/"docs/eth-review.html").read_bytes()==render_html()
     assert (ROOT/"docs/eth-seeds.html").read_bytes()==render_seeds()
     print("PASS: links, historical inputs, 110 main caches, 108 comparison caches, paired endpoints and saved forward record")
