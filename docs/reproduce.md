@@ -8,6 +8,14 @@ python -m pip install -r requirements.txt
 python -B -X utf8 work/kronos_research/score_forward_20261227.py --status
 ~~~
 
+## 在三个系统复核存档
+
+公开仓库保留原有 Ubuntu 自动检查。有写入权限的协作者可在 [Cross-platform research check](https://github.com/Northfish0311/kronos-research/actions/workflows/cross-platform.yml) 点击 **Run workflow**，选择 `main` 运行一次。工作流仅手动触发，在 GitHub 的 Linux、Windows 和 macOS 标准运行器上并行检查 Python 语法并运行 `verify.py`。每个任务限时 10 分钟，若仓库转为私有则跳过。
+
+任务通过后，在本次运行页面的 **Artifacts** 中按系统下载压缩包，保留 7 天。解压后打开 `monthly-seeds.html` 看五年月度比较，`eth-seeds.html` 看随机种子复测，`eth-review.html` 看逐小时回放。`verification.txt` 记录提交、系统架构、Python 版本和核验结果。各平台的任务摘要列出了页面的 SHA-256，方便交叉比对。
+
+此检查使用已保存的预测。它不下载模型、不重新采样，也不签发新的前瞻预测。重建派生表格的完整回放见下文。
+
 ## 数据与权重
 
 - [现货 K 线](https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints) 以 UTC 开盘时刻索引。t 时刻预测最后一根输入为 t−1 小时开盘的 K 线，目标为 t+h−1 小时开盘的 K 线收盘价。只允许在发出时已经到期的标签参与拟合。
