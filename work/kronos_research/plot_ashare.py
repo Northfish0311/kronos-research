@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-OUT = Path.home() / "Documents/Codex/2026-10-14/z/kronos-research/outputs/kronos-series-20261227/27_ashare"
+OUT = Path(__file__).resolve().parents[2] / "outputs/kronos-series-20261227/27_ashare"
 FEE, SLIP = 2.5, 5.0
 
 

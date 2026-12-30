@@ -2,7 +2,7 @@
 """Study 26. Cost sensitivity and break-even for the archived short simulations.
 
 No new inference, no training, no orders. Every trade is rebuilt from the entry and
-exit prices already stored by studies 20, 21, 23 and 25, so any fee, slippage and
+exit prices already stored by studies 21, 23 and 25, so any fee, slippage and
 carry assumption can be re-scored without touching the frozen forecasts.
 
 Short payoff in percent of fixed notional, entry P and exit Q:
@@ -11,7 +11,7 @@ with per-side slippage s, per-side fee f and an annualised carry rate r. Positiv
 is a cost paid by the short (spot borrow); negative r is carry received by the short
 (perpetual funding when the rate is positive for longs). The archived studies use
 f = 10 bp and s = 5 bp per side with r = 0, which reproduces their net columns to
-1e-15. Carry is charged on notional for the holding period and is a linear
+floating-point precision. Carry is charged on notional for the holding period and is a linear
 approximation, not an exchange fee schedule.
 """
 from pathlib import Path
@@ -43,6 +43,13 @@ def net_pct(entry, exit_, fee_bp=FEE_BP, slip_bp=SLIP_BP, rate_annual=0.0, hours
 
 def digest(path):
     return sha256(Path(path).read_bytes()).hexdigest()
+
+
+def barrier_hours(hour, at_open):
+    """Entry at t+1 close. Intrabar hits use the latest possible fill within their bar."""
+    if not (2 <= hour <= HOURS + 1) or not isinstance(at_open, (bool, np.bool_)):
+        raise ValueError(f"Invalid exit candle: {hour}, at_open={at_open}")
+    return float(hour - (2 if at_open else 1))
 
 
 def load_trades():
@@ -78,7 +85,7 @@ def load_trades():
         sub = barriers[(barriers.rule == rule) & (barriers.raw1024 < barriers.anchor)]
         for r in sub.itertuples():
             rows.append((f"BAR_ETH_1024_{rule}", "21_barriers", r.issued_at, r.entry, r.exit,
-                         float(r.hour)))
+                         barrier_hours(r.hour, r.at_open)))
 
     frame = pd.DataFrame(rows, columns=["scheme", "source", "issued_at", "entry", "exit", "hours"])
     frame["gross_pct"] = 100.0 * (1 - frame.exit / frame.entry)
@@ -124,7 +131,7 @@ def breakeven_roundtrip(entry, exit_, rate_annual=0.0, hours=HOURS, max_bp=2000.
         return float(net_pct(entry, exit_, fee_bp=c_bp / 4, slip_bp=c_bp / 4,
                              rate_annual=rate_annual, hours=hours).mean())
 
-    if mean_at(0.0) <= 0:
+    if mean_at(0.0) <= 1e-12:  # percent, tolerates roundoff on exactly offsetting trades
         return 0.0
     lo, hi = 0.0, max_bp
     if mean_at(hi) > 0:
@@ -138,34 +145,38 @@ def breakeven_roundtrip(entry, exit_, rate_annual=0.0, hours=HOURS, max_bp=2000.
     return (lo + hi) / 2
 
 
-def breakeven_rate(entry, exit_, fee_bp=FEE_BP, slip_bp=SLIP_BP, hours=HOURS,
-                   lo=-1.0, hi=1.0):
-    """Annualised carry rate that sets the mean net to zero at the given fee and slippage.
+def breakeven_rate(entry, exit_, fee_bp=FEE_BP, slip_bp=SLIP_BP, hours=HOURS):
+    """Solve the linear carry equation for the annual rate, with no +/-100% cap."""
+    mean_hours = float(np.mean(hours))
+    if mean_hours == 0:
+        return float("nan")  # No exposure to carry, hence no unique rate.
+    base = net_pct(entry, exit_, fee_bp=fee_bp, slip_bp=slip_bp, hours=hours)
+    return float(base.mean()) / 100 * YEAR_HOURS / mean_hours
 
-    The mean falls as the rate rises, so the root is bracketed by a rate the short
-    receives (lo) and a rate the short pays (hi).
-    """
-    def mean_at(r):
-        return float(net_pct(entry, exit_, fee_bp=fee_bp, slip_bp=slip_bp,
-                             rate_annual=r, hours=hours).mean())
 
-    if mean_at(lo) <= 0:
-        return float("-inf")
-    if mean_at(hi) > 0:
-        return float("inf")
-    for _ in range(200):
-        mid = (lo + hi) / 2
-        if mean_at(mid) > 0:
-            lo = mid
-        else:
-            hi = mid
-    return (lo + hi) / 2
+def eth_diagnostics(frame):
+    """Relate first-batch bearish forecasts to signed and absolute post-entry moves."""
+    votes = frame[["s0", "s1", "s2"]].lt(frame.anchor, axis=0)
+    sub = frame.loc[votes.s0]
+    fc = 100 * (sub.s0 / sub.anchor - 1)
+    move = 100 * (sub.actual / sub.entry - 1)
+    ranks = fc.sort_values(kind="stable").index.to_numpy()
+    groups = []
+    for band, ids in zip(("strong", "medium", "weak"), np.array_split(ranks, 3)):
+        groups.append(dict(band=band, trades=len(ids), forecast_pct=float(fc.loc[ids].mean()),
+                           move_pct=float(move.loc[ids].mean()),
+                           absolute_move_pct=float(move.loc[ids].abs().mean())))
+    return dict(dates=len(frame), batch_disagreements=int((votes.any(axis=1) != votes.all(axis=1)).sum()),
+                pooled_direction_changes=int((votes.s0 != (frame.pooled3 < frame.anchor)).sum()),
+                signed_correlation=float(fc.corr(move)),
+                absolute_correlation=float(fc.abs().corr(move.abs())), groups=groups)
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     trades = load_trades()
-    trades.to_csv(OUT / "trades.csv", index=False)
+    csv_options = dict(index=False, lineterminator="\r\n")
+    trades.to_csv(OUT / "trades.csv", **csv_options)
 
     schemes = sorted(trades.scheme.unique())
     grid_rows, be_rows = [], []
@@ -174,25 +185,18 @@ def main():
                    (10, 10), (15, 10), (20, 10), (25, 15)]
     rate_points = [-0.20, -0.10, -0.05, 0.0, 0.05, 0.10, 0.20, 0.50]
 
+    # The archived cost at zero carry is shared by both sweeps.
+    points = dict.fromkeys([(f, s, 0.0) for f, s in cost_points]
+                           + [(FEE_BP, SLIP_BP, r) for r in rate_points])
     for scheme in schemes:
         sub = trades[trades.scheme == scheme]
         entry, exit_ = sub.entry.to_numpy(), sub.exit.to_numpy()
         hours = sub.hours.to_numpy()
 
-        for fee_bp, slip_bp in cost_points:
-            v = net_pct(entry, exit_, fee_bp=fee_bp, slip_bp=slip_bp, hours=hours)
+        for fee_bp, slip_bp, rate in points:
+            v = net_pct(entry, exit_, fee_bp=fee_bp, slip_bp=slip_bp, rate_annual=rate, hours=hours)
             row = dict(scheme=scheme, fee_bp=fee_bp, slip_bp=slip_bp,
-                       roundtrip_bp=2 * (fee_bp + slip_bp), rate_annual=0.0)
-            row.update(summarise(v))
-            row["drop1_pct"] = float(drop_best(v, 1).mean()) if len(v) > 1 else float("nan")
-            row["drop5_pct"] = float(drop_best(v, 5).mean()) if len(v) > 5 else float("nan")
-            row["worst1_removed_pct"] = float(drop_worst(v, 1).mean()) if len(v) > 1 else float("nan")
-            grid_rows.append(row)
-
-        for rate in rate_points:
-            v = net_pct(entry, exit_, rate_annual=rate, hours=hours)
-            row = dict(scheme=scheme, fee_bp=FEE_BP, slip_bp=SLIP_BP,
-                       roundtrip_bp=2 * (FEE_BP + SLIP_BP), rate_annual=rate)
+                       roundtrip_bp=2 * (fee_bp + slip_bp), rate_annual=rate)
             row.update(summarise(v))
             row["drop1_pct"] = float(drop_best(v, 1).mean()) if len(v) > 1 else float("nan")
             row["drop5_pct"] = float(drop_best(v, 5).mean()) if len(v) > 5 else float("nan")
@@ -241,9 +245,9 @@ def main():
         ))
 
     grid = pd.DataFrame(grid_rows)
-    grid.to_csv(OUT / "grid.csv", index=False)
+    grid.to_csv(OUT / "grid.csv", **csv_options)
     be = pd.DataFrame(be_rows)
-    be.to_csv(OUT / "breakeven.csv", index=False)
+    be.to_csv(OUT / "breakeven.csv", **csv_options)
 
     # Entry delay: the archived trades enter at the t+1 close, the signal is issued at t.
     seeds = pd.read_csv(SERIES / "23_seeds/windows.csv")
@@ -268,11 +272,12 @@ def main():
                           p90_pct=float(np.percentile(drift, 90)),
                           worse_for_short_pct=float((drift > 0).mean() * 100),
                           mean_abs_pct=float(drift.abs().mean())))
-    pd.DataFrame(delay).to_csv(OUT / "delay.csv", index=False)
+    pd.DataFrame(delay).to_csv(OUT / "delay.csv", **csv_options)
 
     protocol = dict(
         name="26. Cost sensitivity and break-even for archived short simulations",
         date="2026-12-29",
+        revision="2026-12-30",
         scope=("Retrospective re-scoring of already published short simulations. No new "
                 "inference, training, parameter search, orders or change to any archived "
                 "forecast, ledger or paper result."),
@@ -281,13 +286,21 @@ def main():
         formula="net% = 100 * ((1-s)(1-f) - (Q/P)(1+s)(1+f) - r * hours / 8760)",
         archived_assumptions=dict(fee_bp_per_side=FEE_BP, slippage_bp_per_side=SLIP_BP,
                                   carry_rate_annual=0.0, holding_hours=HOURS),
+        barrier_hours=("Entry at t+1 close. Exit candle h: h-2 hours for open fills, "
+                       "h-1 for expiry or an intrabar hit (upper bound on elapsed time)."),
         carry_note=("Carry is a linear annualised rate on notional for the holding period. "
                     "Positive r is paid by the short (spot borrow); negative r is received "
                     "by the short (perpetual funding). No exchange schedule, funding history "
                     "or borrow quote was fetched; replace r with the account's real rate."),
         cost_grid=dict(cost_points_bp=cost_points, rate_points_annual=rate_points),
         break_even=("Round-trip cost in bp that sets the mean net to zero, split evenly "
-                     "between fee and slippage per side, solved by bisection."),
+                     "between fee and slippage per side, solved by bisection. Zero if no "
+                     "positive cost is feasible. Annual carry rate = mean net percent at zero "
+                     "carry * 8760 / (100 * mean hours), with no clipping."),
+        eth_1024={
+            "23_seeds": eth_diagnostics(seeds),
+            "25_monthly_seeds": eth_diagnostics(clean[(clean.asset == "ETHUSDT") & (clean.lookback == 1024)]),
+        },
         sample_notes=("23_seeds uses the 53 study-23 dates; 25_monthly_seeds uses only the "
                       "46 dates with overlap_16_18 == 0; 21_barriers uses the conservative "
                       "bound with the raw1024 bearish signal. All historical labels were "
@@ -298,7 +311,7 @@ def main():
                      "Small samples; break-even values move with a single trade."],
     )
     (OUT / "protocol.json").write_text(json.dumps(protocol, ensure_ascii=False, indent=2),
-                                       encoding="utf-8")
+                                       encoding="utf-8", newline="\r\n")
 
     print(be.round(4).to_string(index=False))
     print()

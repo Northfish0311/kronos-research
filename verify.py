@@ -11,6 +11,9 @@ import re
 import struct
 import zipfile
 from work.kronos_research.audit_risk import check_risk
+from work.kronos_research.audit_ashare import check_ashare
+from work.kronos_research.audit_cost import check_cost
+from work.kronos_research.write_verification_2627 import FILES, EXTRA
 from work.kronos_research.audit_excursions import check_excursions
 from work.kronos_research.audit_strength import check_strength, check_path_halves
 from work.kronos_research.audit_history import check_history
@@ -625,10 +628,19 @@ def main():
         assert evidence.get("passed", evidence.get("verified"))
         for file, digest in evidence["files"].items():
             check(p.parent / file, digest)
+    for name in FILES:
+        assert (SERIES/name/"verification.json").is_file(), name
     for p in SERIES.glob("*/verification.json"):
         v = load(p)
         assert v["passed"]
-        if p.parent.name in ("12_ofi","13_ev","14_relative","15_risk","16_context","17_intervals","18_replication"):
+        if p.parent.name in FILES:
+            name = p.parent.name
+            check(SCRIPTS/f"series_{name}.py", v["source_sha256"])
+            assert set(v["files"]) == set(FILES[name].split())
+            assert set(v["support"]) == set(EXTRA[name])
+            for module, digest in v["support"].items():
+                check(SCRIPTS/module, digest)
+        elif p.parent.name in ("12_ofi","13_ev","14_relative","15_risk","16_context","17_intervals","18_replication"):
             check(SCRIPTS/f"series_{p.parent.name}.py", v["source_sha256"])
             check(SCRIPTS/"series_common.py", v["common_sha256"])
             if p.parent.name != "12_ofi":
@@ -680,7 +692,8 @@ def main():
         if p.parent.name=="04_flows":
             for name,key in [("features","input"),("availability","availability"),("sources","sources")]:
                 check(p.parent/(name+(".json" if name=="sources" else ".csv")),v[key+"_sha256"])
-        if "samples.json" in v["files"]:
+        # Metals store endpoint samples inline, verified by check_metals below.
+        if "samples.json" in v["files"] and p.parent.name != "28_metals":
             samples=load(p.parent/"samples.json")
             assert len(samples)==v.get("additional_batches",v.get("matched"))
             for item in samples:
@@ -755,6 +768,10 @@ def main():
     check_stress()
     check_monthly_seeds(ROOT,read_closes)
     check_reseed_scores(SERIES/"25_monthly_seeds")
+    check_cost(SERIES)
+    check_ashare(SERIES)
+    from work.kronos_research.audit_metals import check_metals
+    check_metals(SERIES)
     assert (ROOT/"docs/monthly-seeds.html").read_bytes()==render_monthly_seeds()
     assert (ROOT/"docs/eth-review.html").read_bytes()==render_html()
     assert (ROOT/"docs/eth-seeds.html").read_bytes()==render_seeds()

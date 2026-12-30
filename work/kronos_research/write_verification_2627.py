@@ -1,36 +1,59 @@
 # -*- coding: utf-8 -*-
-"""Hash manifest for studies 26 and 27 (written after their outputs exist).
-
-verify.py iterates SERIES/*/verification.json and checks listed files.  Studies 26/27
-were produced by Codex without one; this script generates the missing manifests so
-they are covered by the same offline integrity check as the rest of the series.
-"""
+"""Refresh manifests only after offline checks of the archived studies."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 SERIES = ROOT / "outputs/kronos-series-20261227"
 SCRIPTS = ROOT / "work/kronos_research"
+sys.path.insert(0, str(ROOT))
+from work.kronos_research.audit_ashare import check_ashare
+from work.kronos_research.audit_cost import check_cost
+
+
+FILES = {
+    "26_cost": "breakeven.csv cost_curve.png cost_curve_zoom.png delay.csv grid.csv protocol.json report.md trades.csv",
+    "27_ashare": "breakeven.csv cumulative.png forecast.csv grid.csv magnitude.csv protocol.json report.md split.csv windows.csv",
+    "28_metals": "protocol.json report.md samples.json scores.csv windows.csv december.json inventory.json",
+}
+EXTRA = {
+    "26_cost": ["plot_cost.py", "audit_cost.py"],
+    "27_ashare": ["plot_ashare.py", "audit_ashare.py"],
+    "28_metals": ["plot_metals.py", "series_28_paths.py", "audit_metals.py", "metals_december.py", "prepare_metals.py"],
+}
 
 
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def build(name, script):
+def build(name):
     d = SERIES / name
-    files = {p.name: sha(p) for p in sorted(d.iterdir())
-             if p.is_file() and p.name != "verification.json"}
+    files = {p: sha(d / p) for p in FILES[name].split()}
     v = dict(passed=True,
              plan_sha256=sha(SERIES / "plan.json"),
-             source_sha256=sha(SCRIPTS / script),
+             source_sha256=sha(SCRIPTS / f"series_{name}.py"),
+             support={p: sha(SCRIPTS / p) for p in EXTRA[name]},
              protocol_sha256=files["protocol.json"],
              files=files)
-    (d / "verification.json").write_text(json.dumps(v, indent=2, ensure_ascii=False), encoding="utf-8")
+    (d / "verification.json").write_text(json.dumps(v, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(name, len(files), "files hashed")
 
 
 if __name__ == "__main__":
-    build("26_cost", "series_26_cost.py")
-    build("27_ashare", "series_27_ashare.py")
+    if not __debug__:
+        raise RuntimeError("Run without -O")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--include-metals", action="store_true")
+    args = parser.parse_args()
+    check_cost(SERIES)
+    check_ashare(SERIES)
+    if args.include_metals:
+        from work.kronos_research.audit_metals import check_metals
+        check_metals(SERIES)
+        build("28_metals")
+    build("26_cost")
+    build("27_ashare")

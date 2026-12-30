@@ -12,7 +12,7 @@ python -B -X utf8 work/kronos_research/score_forward_20261227.py --status
 
 公开仓库保留原有 Ubuntu 自动检查。有写入权限的协作者可在 [Cross-platform research check](https://github.com/Northfish0311/kronos-research/actions/workflows/cross-platform.yml) 点击 **Run workflow**，选择 `main` 运行一次。工作流仅手动触发，在 GitHub 的 Linux、Windows 和 macOS 标准运行器上并行检查 Python 语法并运行 `verify.py`。每个任务限时 10 分钟，若仓库转为私有则跳过。
 
-任务通过后，在本次运行页面的 **Artifacts** 中按系统下载压缩包，保留 7 天。解压后打开 `monthly-seeds.html` 看五年月度比较，`eth-seeds.html` 看随机种子复测，`eth-review.html` 看逐小时回放。`verification.txt` 记录提交、系统架构、Python 版本和核验结果。各平台的任务摘要列出了页面的 SHA-256，方便交叉比对。
+macOS 默认使用 `macos-latest`。遇到运行器容量不足时，可以在手动界面选择 `macos-15-intel`，实际架构见压缩包中的 `verification.txt`。任务通过后可在运行页面的 **Artifacts** 中按系统下载压缩包，保留 7 天。解压后打开 `metals.html` 查看金银逐窗对比，`monthly-seeds.html` 看五年月度比较，`eth-seeds.html` 看随机种子复测，`eth-review.html` 看逐小时回放。另附第 26 至 28 项的报告、协议和选定结果表。各平台的任务摘要列出了文件的 SHA-256，方便交叉比对。
 
 此检查使用已保存的预测。它不下载模型、不重新采样，也不签发新的前瞻预测。重建派生表格的完整回放见下文。
 
@@ -124,6 +124,9 @@ python -B work/kronos_research/series_23_seeds.py
 ~~~bash
 python -B verify.py
 python -B replay.py --only 25_monthly_seeds
+python -B replay.py --only 26_cost
+python -B replay.py --only 27_ashare
+python -B replay.py --only 28_metals
 python -B work/kronos_research/test_monthly_seeds.py
 ~~~
 

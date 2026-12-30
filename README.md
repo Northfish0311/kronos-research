@@ -8,6 +8,8 @@
 
 [概率与交易成本](docs/probability.md) · [模型区别](docs/model-guide.md) · [实验记录](docs/experiments.md) · [复现步骤](docs/reproduce.md) · [历史研究全文](docs/kronos.md) · [GitHub 项目索引](outputs/github-kronos-study-20261225/project_index.csv) · [前瞻预测](outputs/kronos-forward-20261227/forecast_manifest.json)
 
+**现货黄金与白银**　每种金属用 98 个配对日期验证未来第 120 根交易小时线。黄金终点价格 MAPE 为平盘 2.630%、原始 2.768%、校准 2.635%，白银为 4.728%、5.039%、4.824%。两者原始方向都命中 49/98。名义 90% 区间各只覆盖 17/98 个终点。[第 28 项研究](outputs/kronos-series-20261227/28_metals/report.md) · [下载后离线查看逐窗对照](docs/metals.html)
+
 ## 一起研究
 
 欢迎独立复算、报告失败案例或提交新方法。可以从检查某个日期的预测开始，也可以带着自己的数据和基线提出实验。[参与指南](CONTRIBUTING.md) · [登记实验或报告问题](https://github.com/Northfish0311/kronos-research/issues/new/choose) · [讨论选题](https://github.com/Northfish0311/kronos-research/discussions)
@@ -49,7 +51,9 @@ python -B verify.py
 
 25 个日期合并后的按日期成对 bootstrap（同日两币整体重采样，10,000 次；模型 − 价格不变，负值更好）：固定校准 −0.126pp，95% 区间 [−0.313, +0.043]；原始 mini +0.093pp [−0.233, +0.418]；融合 −0.106pp [−0.302, +0.089]。三个区间都跨零，**校准的优势不显著**。LightGBM 显著更差：+0.338pp [+0.062, +0.683]。[明细](outputs/kronos-factors-20261227/pooled_25date_ci.csv) · [脚本](work/kronos_research/pooled_ci.py)
 
-成本不是借口：第 26 项把往返成本从 0 到 100 bp 重算，真实 20–30 bp 下没有方案有稳定正期望，去掉最佳 5 笔后 break-even 全部归零（除已被反复查看的第 23 项原批）；第 27 项在上证上重算，零成本看涨做多 +0.289% 已低于无条件做多 +0.372%，方向命中 85/183（46.4%）。[成本敏感性](outputs/kronos-series-20261227/26_cost/report.md) · [A 股成本](outputs/kronos-series-20261227/27_ashare/report.md)
+[第 26 项](outputs/kronos-series-20261227/26_cost/report.md)按实际入场时间重算资金成本，复核了 564 笔模拟交易和 340 组成本参数。ETH 21 笔月度看跌样本里，最强、中间、最弱三组实际平均变动为 +6.52%、−3.07%、−0.51%。每组仅 7 笔，不能据此确定波动预测能力。
+
+[第 27 项](outputs/kronos-series-20261227/27_ashare/report.md)将上证指数预测和延迟交易分开计分。原预测命中 95/184，始终猜涨命中 94/184。终点价格 MAPE 为 6.146%，价格不变为 3.934%。晚一天进出的方向命中 85/183。按 183 期含空仓的固定名义本金计，看涨才做多每期净收益 +0.068%，每期做多 +0.222%。
 
 ## 看涨的路径有多少，最后涨了几次
 

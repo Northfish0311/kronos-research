@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "3287f5c4db1e142b662bfb08436380a599773f8babea008e06affa9e8402de14",
+  "support": {
+    "plot_metals.py": "39499709c989a4f4082e23b6e4ae2d578035530891a13c04278e91ecd04af230",
+    "series_28_paths.py": "4d3833541846b43252a51aca0a4fcb70e14cbdc56d750b8510fbc68b11cbba8d",
+    "audit_metals.py": "2212439c6c7bd5677aa87d923beb6e545a864dd54ccbe7008d2d9669c367ceeb",
+    "metals_december.py": "154c7f3ffd244944beacda6e9ac3fcd1021e45d0873d50b80aa4f63cf663b2e8",
+    "prepare_metals.py": "2516df31f16c827a019b36ba0ddee851a88cae57a6f171c819993c875a15d5a8"
+  },
+  "protocol_sha256": "1ba12444d0a836163133309b0b21e5790e7c184521a662bcfe208644f48c50c1",
+  "files": {
+    "protocol.json": "1ba12444d0a836163133309b0b21e5790e7c184521a662bcfe208644f48c50c1",
+    "report.md": "33c84ecc169014b0b0250917f6316efc92944909da1fb0ead3f03eb085ef1592",
+    "samples.json": "83d6306441b13cd634f81fbd0787d30cbb904b1f9146e005d29b4a8b7d63abcb",
+    "scores.csv": "d213b41e3f9adfd6f85e8d972a44ba169eb58989c3779d93c1c22451744ca816",
+    "windows.csv": "1b7567ca18718c6d474df4ab59579198ef81f9bf64a86a5cd63bc8131b84e674",
+    "december.json": "3675f713d6fe647b22fdf036429b81c8b6ca423bd18f616eecc31bbd726bbbec",
+    "inventory.json": "b243964a02338175a1fda5e504d4785608e8310655bb57210ba0b9af9b6acc13"
+  }
+}

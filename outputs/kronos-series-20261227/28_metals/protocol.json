@@ -1,0 +1,39 @@
+{
+  "study": "28 · Spot gold and silver paired retrospective evaluation",
+  "design": "Fixed locally after data quality review, before new inference. Not an independent prospective test.",
+  "source": "https://github.com/probablytaylor/xarg-data",
+  "commit": "9b3b63870787acb2c0fc36fe4f2f40118617d8c3",
+  "path": "data/h1/{symbol}/{symbol}-{year}.xz",
+  "sha256": {
+    "XAGUSD-2024.xz": "9dd3603d1c269ca8cefc99d28aa1a1f138eadfeb7aabdfac0c2a9b139e62b98e",
+    "XAGUSD-2025.xz": "a3a6b72c96ab98cdb66c1782a638946cebe46397cc8d695ef513626c5a4fb60b",
+    "XAGUSD-2026.xz": "a5af3178696d2091cd93e944157c4df068438c64718fe83861cf7bde20da6872",
+    "XAUUSD-2024.xz": "8a6fd5379fde0302d9d438a8eb680e182e493f5fcfa9fc31f42dac8f68541914",
+    "XAUUSD-2025.xz": "38a11177a2df43daab68d6c4c321bb5bb817f8f9c37edd3ea4d504cef60a0121",
+    "XAUUSD-2026.xz": "c972110581ca6707eb6fbd50ea077822a69330c6df5d362b1331182b0eaa9410"
+  },
+  "symbols": [
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "input": "UTC H1 bars, componentwise bid/ask midpoint approximation. Volume and amount zero. Validate OHLC and alignment. Keep all source bars. Never fill missing hours.",
+  "begin": "2024-12-01T00:00:00Z",
+  "end_exclusive": "2026-12-01T00:00:00Z",
+  "warmup_windows": 8,
+  "windows": 98,
+  "bars_in_period": 11802,
+  "stride": 120,
+  "horizon": 120,
+  "lookback": 400,
+  "anchors": "Work backwards in blocks of 120 reported bars from the last complete bar. Reserve 8 earlier blocks for causal calibration, leaving 42 extra bars at start of period. Timestamps refer to bar close.",
+  "calendar": "Predict future timestamps from recurring UTC trading slots observed in at least 2 of preceding 4 weeks. No observed future timestamps supplied to the model. Score the actual 120th subsequent source close, regardless of calendar error.",
+  "engine": "StaticEngine",
+  "model": "Kronos-mini",
+  "count": 64,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "decode_batch": 8,
+  "seed": "20261230 + 2 * zero-based block including warmup + symbol index",
+  "score": "Primary endpoint absolute percentage price error, flat vs raw mean vs expanding shrinkage. For each metal fit s=0..1 step .05 minimizing past endpoint MAPE with ties to smaller s. Use only due <= issue. Never score warm-up. Report strict direction (abstain at zero), always-up and raw 5/95 linear quantile coverage and width.",
+  "bootstrap": "Per symbol paired mean loss differences vs flat, 10000 circular moving-block draws of 4 consecutive dates, percentile 95%, random.Random(20261230), truncate at 98, shared indices."
+}

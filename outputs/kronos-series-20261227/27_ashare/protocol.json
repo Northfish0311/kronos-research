@@ -1,10 +1,15 @@
 {
   "source_files": [
-    "C:\\Users\\胡杰的thinkpad\\Documents\\deepseek-harness\\default-workspace\\kronos_data\\ashare_seg_paths.pkl",
-    "C:\\Users\\胡杰的thinkpad\\Documents\\deepseek-harness\\default-workspace\\kronos_data\\ashare_dist.csv",
-    "C:\\Users\\胡杰的thinkpad\\Documents\\deepseek-harness\\default-workspace\\kronos_data\\ashare_000001_1d.csv"
+    "forecast.csv",
+    "windows.csv"
   ],
-  "model": "Kronos-mini, 8 samples per window, daily SSE Composite, 20 trading-day horizon (archived early study)",
+  "model": "Kronos-mini, daily SSE Composite, 400 trading days of history, 20 trading days ahead",
+  "mean_samples": 8,
+  "quantile_samples": 16,
+  "forecast_target": "anchor close to the close 20 trading days later",
+  "vol_interval": "plus/minus 1.645 * sqrt(20) * population std of the last 20 daily log returns",
+  "units": "Returns in fractions in inputs, MAPE in percent, MAE and interval widths in percentage points",
+  "period_mean": "Fixed notional over all execution periods with zero return when idle",
   "entry": "close of the trading day after the anchor",
   "hold_trading_days": 20,
   "base_cost_bp": {
@@ -14,26 +19,36 @@
   },
   "notes": "Archived forecasts only. Historical labels were already examined in earlier studies; all figures are descriptive.",
   "limitations": [
-    "Index level only; no stock-level costs, impact or borrow model.",
-    "Short side is a price proxy; index futures basis and margin are a carry parameter.",
+    "Index level only. No stock-level costs, impact or borrow model.",
+    "Short side is a price proxy. Index futures basis and margin are not modelled.",
     "Overlapping pre-training coverage unknown.",
     "Single market, single index."
   ],
   "forecast_quality": {
-    "windows": 183,
+    "windows": 184,
     "first": "2011-09-06",
-    "last": "2026-09-03",
+    "last": "2026-10-09",
+    "last_due": "2026-11-06",
     "gap_trading_days": 20,
-    "dir_hit_mean": 85,
-    "dir_hit_median": 85,
-    "corr_mean_fc": -0.0453292419163988,
-    "mape_mean": 6.3033661642995575,
-    "mape_flat": 4.0662704815706805,
-    "up_share_actual": 0.5191256830601093,
-    "up_share_forecast": 0.48633879781420764,
-    "mean_actual": 0.3720983443023646,
-    "median_actual": 0.21279073152271621,
-    "interval_q05_q95_coverage": 0.3005464480874317,
-    "mean_width": 6.843360655737705
+    "dir_hit_mean": 95,
+    "dir_hit_median": 93,
+    "dir_hit_always_up": 94,
+    "corr_mean_fc": -0.03989896321305137,
+    "mape_mean": 6.145586048692239,
+    "mape_flat": 3.933629946469047,
+    "mae_mean_pp": 6.201421557725033,
+    "mae_flat_pp": 3.9654793279252094,
+    "up_share_actual": 0.5108695652173914,
+    "up_share_forecast": 0.483695652173913,
+    "mean_actual": 0.35817049469516676,
+    "median_actual": 0.10701047710011125,
+    "interval_q05_q95_coverage": 0.31521739130434784,
+    "mean_width": 6.831565217391304,
+    "vol_coverage": 0.8641304347826086,
+    "vol_width": 15.563021739130436
+  },
+  "execution_quality": {
+    "windows": 183,
+    "dir_hit_mean": 85
   }
 }

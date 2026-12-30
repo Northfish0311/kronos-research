@@ -35,7 +35,12 @@ JOBS={
     "23_seeds": ["series_23_seeds.py"],
     "24_stress": ["series_24_stress.py"],
     "25_monthly_seeds": ["series_25_monthly_seeds.py"],
+    "26_cost": ["series_26_cost.py"],
+    "27_ashare": ["series_27_ashare.py"],
+    "28_metals": ["series_28_metals.py"],
 }
+
+INPUT_TABLES = {"27_ashare": {"forecast.csv", "windows.csv"}}
 
 
 def compare(a,b):
@@ -68,7 +73,8 @@ def run(jobs):
             dest=target/SERIES/key
             # Remove generated tables only inside this disposable directory.
             manifest=dest/"verification.json"
-            outputs=json.loads(manifest.read_text(encoding="utf-8"))["files"]
+            outputs=set(json.loads(manifest.read_text(encoding="utf-8"))["files"])
+            outputs -= INPUT_TABLES.get(key, set())
             manifest.unlink()
             for name in outputs:
                 if name.endswith(".csv"):
@@ -82,7 +88,7 @@ def run(jobs):
                 raise RuntimeError(result.stdout+result.stderr)
             checked=sum(compare(dest/name,ROOT/SERIES/key/name) for name in outputs if name.endswith(".csv"))
             print("Replay OK",key,checked,"rows",flush=True)
-        for test in ("test_series_forward.py", "test_series_ofi.py", "test_monthly_seeds.py"):
+        for test in ("test_series_forward.py", "test_series_ofi.py", "test_monthly_seeds.py", "test_metals.py"):
             subprocess.run([sys.executable,"-B","-X","utf8","work/kronos_research/"+test],
                            cwd=target,check=True)
 

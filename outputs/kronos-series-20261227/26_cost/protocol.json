@@ -1,6 +1,7 @@
 {
   "name": "26. Cost sensitivity and break-even for archived short simulations",
   "date": "2026-12-29",
+  "revision": "2026-12-30",
   "scope": "Retrospective re-scoring of already published short simulations. No new inference, training, parameter search, orders or change to any archived forecast, ledger or paper result.",
   "sources": {
     "23_seeds/windows.csv": "8585ff686b87397b33fbdc31f43bfb5a96c2f89af09bb9b053f3c711c253792c",
@@ -14,6 +15,7 @@
     "carry_rate_annual": 0.0,
     "holding_hours": 119.0
   },
+  "barrier_hours": "Entry at t+1 close. Exit candle h: h-2 hours for open fills, h-1 for expiry or an intrabar hit (upper bound on elapsed time).",
   "carry_note": "Carry is a linear annualised rate on notional for the holding period. Positive r is paid by the short (spot borrow); negative r is received by the short (perpetual funding). No exchange schedule, funding history or borrow quote was fetched; replace r with the account's real rate.",
   "cost_grid": {
     "cost_points_bp": [
@@ -69,7 +71,69 @@
       0.5
     ]
   },
-  "break_even": "Round-trip cost in bp that sets the mean net to zero, split evenly between fee and slippage per side, solved by bisection.",
+  "break_even": "Round-trip cost in bp that sets the mean net to zero, split evenly between fee and slippage per side, solved by bisection. Zero if no positive cost is feasible. Annual carry rate = mean net percent at zero carry * 8760 / (100 * mean hours), with no clipping.",
+  "eth_1024": {
+    "23_seeds": {
+      "dates": 53,
+      "batch_disagreements": 4,
+      "pooled_direction_changes": 4,
+      "signed_correlation": 0.05916488592573528,
+      "absolute_correlation": 0.030929735725738036,
+      "groups": [
+        {
+          "band": "strong",
+          "trades": 7,
+          "forecast_pct": -3.0950510790093095,
+          "move_pct": -3.8874735028618366,
+          "absolute_move_pct": 4.6431216102721455
+        },
+        {
+          "band": "medium",
+          "trades": 7,
+          "forecast_pct": -1.335437604666913,
+          "move_pct": -3.8009779729766997,
+          "absolute_move_pct": 4.099072298538288
+        },
+        {
+          "band": "weak",
+          "trades": 6,
+          "forecast_pct": -0.3511075076027492,
+          "move_pct": -4.943353840289969,
+          "absolute_move_pct": 5.727663383019018
+        }
+      ]
+    },
+    "25_monthly_seeds": {
+      "dates": 46,
+      "batch_disagreements": 3,
+      "pooled_direction_changes": 0,
+      "signed_correlation": -0.358699584582068,
+      "absolute_correlation": 0.49352992898407505,
+      "groups": [
+        {
+          "band": "strong",
+          "trades": 7,
+          "forecast_pct": -4.274109202839891,
+          "move_pct": 6.515614164713595,
+          "absolute_move_pct": 11.012294738937015
+        },
+        {
+          "band": "medium",
+          "trades": 7,
+          "forecast_pct": -2.439796880926243,
+          "move_pct": -3.0712703591020882,
+          "absolute_move_pct": 4.979189319818508
+        },
+        {
+          "band": "weak",
+          "trades": 7,
+          "forecast_pct": -0.8364432305765538,
+          "move_pct": -0.513964301780913,
+          "absolute_move_pct": 2.5450867388203116
+        }
+      ]
+    }
+  },
   "sample_notes": "23_seeds uses the 53 study-23 dates; 25_monthly_seeds uses only the 46 dates with overlap_16_18 == 0; 21_barriers uses the conservative bound with the raw1024 bearish signal. All historical labels were already examined in earlier studies, so every figure is descriptive.",
   "limitations": [
     "No borrow, funding, basis, liquidation or market impact model.",

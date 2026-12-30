@@ -1,6 +1,14 @@
 name: Cross-platform research check
 on:
   workflow_dispatch:
+    inputs:
+      macos:
+        description: macOS runner for the three-system check
+        type: choice
+        default: macos-latest
+        options:
+          - macos-latest
+          - macos-15-intel
 
 permissions:
   contents: read
@@ -14,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, "${{ inputs.macos }}"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -52,10 +60,25 @@ jobs:
           )
           (out/"verification.txt").write_text(header+run.stdout, encoding="utf-8", newline="\n")
           summary = ["### Verified research reports", "", header.replace("\n", "  \n")]
-          for name in ("eth-review.html", "eth-seeds.html", "monthly-seeds.html"):
-              data = (Path("docs")/name).read_bytes()
-              (out/name).write_bytes(data)
+          def include(source, name):
+              data = source.read_bytes()
+              if name == "28_metals/report.md":
+                  data = data.replace(b"../../../docs/metals.html", b"../metals.html")
+              target = out/name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(data)
               summary.append(f"- `{name}` SHA-256 `{hashlib.sha256(data).hexdigest()}`")
+
+          for name in ("eth-review.html", "eth-seeds.html", "monthly-seeds.html", "metals.html"):
+              include(Path("docs")/name, name)
+          for study, files in {
+              "26_cost": ["breakeven.csv", "grid.csv", "cost_curve.png", "cost_curve_zoom.png", "delay.csv", "trades.csv"],
+              "27_ashare": ["breakeven.csv", "forecast.csv", "cumulative.png", "windows.csv", "grid.csv", "magnitude.csv", "split.csv"],
+              "28_metals": ["scores.csv", "windows.csv", "inventory.json", "december.json", "samples.json"],
+          }.items():
+              folder = Path("outputs/kronos-series-20261227")/study
+              for name in ["report.md", "protocol.json", *files]:
+                  include(folder/name, f"{study}/{name}")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
               print("\n".join(summary), file=f)
       - name: Upload verified reports
