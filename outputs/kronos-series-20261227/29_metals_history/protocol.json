@@ -1,0 +1,44 @@
+{
+  "study": "29. Spot metals across the complete paired H1 archive",
+  "frozen": "2026-12-30 before new inference. Retrospective only. The schedule, past study 28 scores and source coverage were known.",
+  "source28": "778df9b02b9fe0ba7bd1d73322671cc54347892959cca5b1015009f6f0f10913",
+  "symbols": [
+    "XAUUSD",
+    "XAGUSD"
+  ],
+  "shared": 76852,
+  "alignment": "Intersect UTC open stamps from study 28 inventory CSVs, no filling. Fieldwise bid/ask midpoint, volume and amount zero. Origin = close of bar at position k-1. k = 433+120*i, i=0..635. Target = close of k+119. 33 leading bars before first input. Last 99 bars never scored.",
+  "step": 120,
+  "lookback": 400,
+  "horizon": 120,
+  "calendar": "Reuse study 28 projected schedule from trailing four weeks on the common clock. Retrospective paired-bar sampling uses the realized joint trading calendar.",
+  "engine": "Kronos-mini frozen static cache from study 28. Seed 20270000+2*i+j for 0..526 and symbol index j. Reuse only matching endpoints from 28 at i=527..635. No refit of weights.",
+  "samples": 64,
+  "temperature": 0.7,
+  "top_p": 0.9,
+  "decode_batch": 8,
+  "groups": {
+    "warmup": [
+      0,
+      7
+    ],
+    "earlier": [
+      8,
+      526
+    ],
+    "reused": [
+      527,
+      635
+    ],
+    "all": [
+      8,
+      635
+    ]
+  },
+  "eras": "By UTC issue year: 2014-2017, 2018-2020, 2021-2023, 2024-2026. Yearly diagnostics. Reused includes 8 warmups, 98 regular and 3 December windows from study 28, with calibration re-estimated on longer history.",
+  "primary": "Mean absolute percentage error at 120 paired hours. Compare raw mean and expanding shrinkage with flat on identical dates. Primary evidence = earlier 519 newly scored pairs, full and reused descriptive. Also equal weight per date across both symbols.",
+  "calibration": "Separately per symbol. Expanding past windows with due <= issue only. Minimize historical endpoint price MAPE over 0..1 step 0.05, ties smaller. Include all predictions, even zero scale. No adjustment from later dates.",
+  "diagnostics": "Strict hit count on nonzero calls, always-up same subset. Raw 5th to 95th linear quantile endpoint coverage and width. Flag asymmetric target hours and different projected maturity. Repeat earlier on windows with no asymmetric context or target hours.",
+  "uncertainty": "For earlier, reused and all: circular block bootstrap by date, paired errors minus flat. Block 4 dates, 10000 draws random.Random(20261230) reset per group, same draws across methods and symbols. Percentile linear 95% intervals. Exploratory, no multiplicity correction.",
+  "decision": "Do not replace flat unless both metals have lower mean price error and paired 95% intervals fully below zero on earlier. Even then require later independent forward validation. No trading performance claim."
+}
