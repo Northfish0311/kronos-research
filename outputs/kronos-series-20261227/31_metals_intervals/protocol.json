@@ -1,0 +1,11 @@
+{
+  "study": "31. Does recalibrating Kronos 90% intervals beat an equally calibrated flat-price interval?",
+  "frozen": "2026-12-30 during study 29 inference, before scoring. Prior 28 poor raw coverage known. Retrospective exploratory study. No IID or future coverage guarantee.",
+  "input": "29_metals_history/endpoints.json, timeline and model fixed by protocol 3f2321c46223987caa78124a2ffe2a385005ee110190a90f17ceb3afdb785729. Per metal, require every row and only preceding labels with due <= issue.",
+  "split": "20 initial blocks for volatility, then 100 for initial calibration, score indices 120..635. Earlier 120..526 (407 pairs) primary. Reused 527..635 (109) and combined 516 descriptive.",
+  "methods": "In simple return units. raw = 5/95% linear empirical sample quantiles. volatility = zero +/- 1.645 * population SD of prior 20 realized block returns, floored at 1e-8 for SD. flat_cal = base [0,0] plus rolling normalized adjustment. kronos_cal = base raw band plus same adjustment.",
+  "adjustment": "At each earlier issue j compute score max(0, lower_j - actual_j, actual_j - upper_j) divided by that issue volatility SD. For each method separately use last 100 matured scores. At i expand both sides by current SD times 91st smallest of 100 (ceil(101*0.90)).",
+  "primary": "Winkler score 100*(upper-lower+20*max(0,lower-realized,realized-upper)), smaller better. Dates equally weighted after averaging metals. Contrast kronos_cal minus flat_cal. Improvement requires paired 95% bootstrap upper bound below zero on earlier, plus earlier 87%-93% empirical coverage in each metal.",
+  "bootstrap": "Circular four-date blocks, truncate to n dates, 10000 draws with random.Random(20261230) per group, linearly interpolated percentiles. No refitting inside bootstrap.",
+  "secondary": "Coverage (inclusive), mean width in percentage points, lower/upper misses per metal, raw and simple volatility comparisons. No trading claim, no tuning, no selection of data-dependent subsets."
+}

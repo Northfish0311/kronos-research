@@ -1,0 +1,12 @@
+{
+  "study": "30. Does the gold/silver ratio improve Kronos endpoint price forecasts?",
+  "frozen": "2026-12-30 while study 29 inference was in progress. Study 28 and raw timeline quality already known. No access to new aggregate results before fixing methods.",
+  "input": "29_metals_history/endpoints.json on the timeline of protocol 3f2321c46223987caa78124a2ffe2a385005ee110190a90f17ceb3afdb785729. Derive features only from raw forecasts at issue and realized returns with due <= issue. Stop on missing or invalid rows.",
+  "split": "First 20 pairs for features, indices 20..119 initial fit. Expanding refit before each test i from 120 to 635, using 20..i-1 per symbol. Primary earlier indices 120..526 (407 pairs). Reused 527..635 (109) and combined 516 pairs descriptive only.",
+  "methods": "All predict simple returns. Flat zero, momentum repeats last 120-bar return, raw is Kronos mean. Fit separate linear ridge regressions to realized return, unpenalized intercept. Center and divide features by train-only population SD (constant maps to zero). Penalty 0.1 * number of training rows on standardized slopes in sum of squares. No retuning.",
+  "own": "Current own raw forecast, own trailing 1 and 3 block log returns, own trailing 20-block log return population SD.",
+  "ratio": "Own plus gold minus silver trailing log returns over 1 and 3 blocks, and current log price ratio relative to its last 20 issue levels expressed as population z-score (include current, constant maps to zero). Reconstruct relative levels from common historical returns without needing absolute quotes.",
+  "primary": "Pooled by date then equal mean endpoint price MAPE (%). Contrast ratio minus own and ratio minus flat. Require both mean differences <0 and both 97.5% two-sided paired bootstrap interval upper bounds below 0 for improvement. Two comparisons with Bonferroni coverage. No trading claim.",
+  "bootstrap": "Circular blocks of four consecutive paired dates truncated to n. 10000 draws random.Random(20261230) per group, paired across metals and methods, linearly interpolated percentiles.",
+  "secondary": "Each symbol separately, strict direction hits vs always-up on calls only. Shuffle ratio predictions jointly across paired dates 1000 times random.Random(20261230), without refitting, as descriptive timing control only. Reused outcomes cannot support a deployment choice."
+}
