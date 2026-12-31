@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "plan_sha256": "60e0e5f3827181264c26bef0640329074be285fcd5397369c31b7d0b1ce943a5",
+  "source_sha256": "62505ee1cb205b340bc2dead04bb6a918acb373892b6ed48578a9953eb3f5f29",
+  "support": {
+    "series_29_metals_history.py": "bac9ea0381d5d1a09f303b0d9572c5fc3b081e74dcaaf17311c7a5d34d70654b",
+    "audit_metals_history.py": "51d71505648cf165a3d4aea1c8aed5dd29d7616dc07de624615dee4452a155c7",
+    "report_metals_history.py": "4c99c7f755edd53abf3b7f92021cb883995175d998b64aec12500584401f3eea"
+  },
+  "protocol_sha256": "0ee3002130ca0f7348d88870bd331a04850db6e6898477cf345133a18eabc446",
+  "files": {
+    "protocol.json": "0ee3002130ca0f7348d88870bd331a04850db6e6898477cf345133a18eabc446",
+    "report.md": "511167b6fc4956a5a68b3c92688ec0a8873df491c6cd789ce5534e9aefafdd6b",
+    "windows.csv": "9e7f1a82880a72040489c9fad6e1f0f4b52721410b267590c57833a335c26aa4",
+    "scores.csv": "44efb460f8cf6e5beb4004edebfbbfcad9023130ca2eb72f0d4d518395a498f4",
+    "comparisons.csv": "0d2baf4fde0ba0ebad9c6d6fbb3e210b8bd640c87717d15747ac182fe09cbe19",
+    "timing.csv": "2cb95287481de07b54c9a4c38e566e1664c7eddee3db91a1bdcc8d294bd22dbb"
+  }
+}

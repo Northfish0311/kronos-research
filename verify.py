@@ -772,6 +772,8 @@ def main():
     check_ashare(SERIES)
     from work.kronos_research.audit_metals import check_metals
     check_metals(SERIES)
+    from work.kronos_research.audit_metals_history import check_metal_history
+    check_metal_history(SERIES)
     assert (ROOT/"docs/monthly-seeds.html").read_bytes()==render_monthly_seeds()
     assert (ROOT/"docs/eth-review.html").read_bytes()==render_html()
     assert (ROOT/"docs/eth-seeds.html").read_bytes()==render_seeds()

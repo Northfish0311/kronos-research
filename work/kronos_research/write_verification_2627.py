@@ -18,11 +18,17 @@ FILES = {
     "26_cost": "breakeven.csv cost_curve.png cost_curve_zoom.png delay.csv grid.csv protocol.json report.md trades.csv",
     "27_ashare": "breakeven.csv cumulative.png forecast.csv grid.csv magnitude.csv protocol.json report.md split.csv windows.csv",
     "28_metals": "protocol.json report.md samples.json scores.csv windows.csv december.json inventory.json",
+    "29_metals_history": "protocol.json report.md endpoints.json scores.csv windows.csv",
+    "30_metals_ratio": "protocol.json report.md windows.csv scores.csv comparisons.csv timing.csv",
+    "31_metals_intervals": "protocol.json report.md windows.csv scores.csv comparisons.csv",
 }
 EXTRA = {
     "26_cost": ["plot_cost.py", "audit_cost.py"],
     "27_ashare": ["plot_ashare.py", "audit_ashare.py"],
     "28_metals": ["plot_metals.py", "series_28_paths.py", "audit_metals.py", "metals_december.py", "prepare_metals.py"],
+    "29_metals_history": ["series_29_paths.py", "audit_metals_history.py", "plot_metals_history.py", "report_metals_history.py"],
+    "30_metals_ratio": ["series_29_metals_history.py", "audit_metals_history.py", "report_metals_history.py"],
+    "31_metals_intervals": ["series_29_metals_history.py", "audit_metals_history.py", "report_metals_history.py"],
 }
 
 
@@ -47,8 +53,15 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O")
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--history-only", action="store_true", help="Recheck and refresh studies 29-31")
     parser.add_argument("--include-metals", action="store_true")
     args = parser.parse_args()
+    if args.history_only:
+        from work.kronos_research.audit_metals_history import check_metal_history, NAMES
+        check_metal_history(SERIES)
+        for study in NAMES:
+            build(study)
+        sys.exit(0)
     check_cost(SERIES)
     check_ashare(SERIES)
     if args.include_metals:

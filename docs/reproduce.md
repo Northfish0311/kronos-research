@@ -14,7 +14,24 @@ python -B -X utf8 work/kronos_research/score_forward_20261227.py --status
 
 macOS 默认使用 `macos-latest`。遇到运行器容量不足时，可以在手动界面选择 `macos-15-intel`，实际架构见压缩包中的 `verification.txt`。任务通过后可在运行页面的 **Artifacts** 中按系统下载压缩包，保留 7 天。解压后打开 `metals.html` 查看金银逐窗对比，`monthly-seeds.html` 看五年月度比较，`eth-seeds.html` 看随机种子复测，`eth-review.html` 看逐小时回放。另附第 26 至 28 项的报告、协议和选定结果表。各平台的任务摘要列出了文件的 SHA-256，方便交叉比对。
 
-此检查使用已保存的预测。它不下载模型、不重新采样，也不签发新的前瞻预测。重建派生表格的完整回放见下文。
+第 29 至 31 项的报告和表格也随压缩包提供。用浏览器打开 `metals-history.html` 即可按年份、品种和预测日期查看第 29 项的误差。工作流使用已保存的预测，不下载模型、不重新采样，也不签发新的前瞻预测。
+
+## 复算金银历史、金银比和区间
+
+1. 执行 `python -B -S -X utf8 verify.py`，从存档中的终点采样复核 29 至 31 项。需要 Python 3.12 标准库。第 29 项另核对交易时钟、已实现收益、218 条复用预测及图表。第 30、31 项按过去可用的样本重新拟合。三项都是历史检验。
+2. 执行下列命令，在一次性副本中删除待重建的表格，重新生成并与原表逐列比较。完整回放使用仓库级依赖。
+
+~~~powershell
+python -B -X utf8 -c "import replay; replay.run(['29_metals_history','30_metals_ratio','31_metals_intervals'])"
+~~~
+
+3. 重新运行推理时，需要按 [第 28 项数据清单](../outputs/kronos-series-20261227/28_metals/inventory.json) 准备本地 `XAUUSD_H1.csv` 和 `XAGUSD_H1.csv`。两张表均由 `prepare_metals.py` 从已取得的对应原始文件生成，详见[第 28 项](../outputs/kronos-series-20261227/28_metals/report.md)。脚本仅在两个文件的 SHA-256 与研究快照相同的情况下运行。第 29 项按 UTC 对齐时间，不依赖预先合并的行情表。不要把券商报价、期货或代币混入这个快照。
+
+~~~powershell
+python -B -X utf8 work/kronos_research/series_29_paths.py --verified DATA_DIR --output scratch/repeat-29.json
+~~~
+
+使用已缓存的指定版本权重、CUDA 环境和模型依赖。默认按协议、程序和模型标识保留中间结果，可用 `--cache` 指向另一个空目录独立重跑。命令生成 527 对新预测，复核并复用第 28 项的 109 对。校准和评分脚本只读已发布的 `29_metals_history/endpoints.json`。若要评估自己的重跑结果，先复制项目，在副本里替换该文件并运行各评分脚本。新结果应单独标注，原始核验清单会检测到这项变化。
 
 ## 数据与权重
 

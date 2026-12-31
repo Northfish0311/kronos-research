@@ -32,6 +32,8 @@ jobs:
           python-version: '3.12'
       - name: Check syntax
         run: python -m compileall -q verify.py replay.py work/kronos_research
+      - name: Test metal clocks, calibration and paired comparisons
+        run: python -B -S -m unittest discover -s work/kronos_research -p "test_metal*.py"
       - name: Verify the archive and prepare offline reports
         shell: python -B -X utf8 -S {0}
         run: |
@@ -64,17 +66,22 @@ jobs:
               data = source.read_bytes()
               if name == "28_metals/report.md":
                   data = data.replace(b"../../../docs/metals.html", b"../metals.html")
+              if name == "29_metals_history/report.md":
+                  data = data.replace(b"../../../docs/metals-history.html", b"../metals-history.html")
               target = out/name
               target.parent.mkdir(parents=True, exist_ok=True)
               target.write_bytes(data)
               summary.append(f"- `{name}` SHA-256 `{hashlib.sha256(data).hexdigest()}`")
 
-          for name in ("eth-review.html", "eth-seeds.html", "monthly-seeds.html", "metals.html"):
+          for name in ("eth-review.html", "eth-seeds.html", "monthly-seeds.html", "metals.html", "metals-history.html"):
               include(Path("docs")/name, name)
           for study, files in {
               "26_cost": ["breakeven.csv", "grid.csv", "cost_curve.png", "cost_curve_zoom.png", "delay.csv", "trades.csv"],
               "27_ashare": ["breakeven.csv", "forecast.csv", "cumulative.png", "windows.csv", "grid.csv", "magnitude.csv", "split.csv"],
               "28_metals": ["scores.csv", "windows.csv", "inventory.json", "december.json", "samples.json"],
+              "29_metals_history": ["scores.csv", "windows.csv", "endpoints.json"],
+              "30_metals_ratio": ["scores.csv", "windows.csv", "comparisons.csv", "timing.csv"],
+              "31_metals_intervals": ["scores.csv", "windows.csv", "comparisons.csv"],
           }.items():
               folder = Path("outputs/kronos-series-20261227")/study
               for name in ["report.md", "protocol.json", *files]:

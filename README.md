@@ -8,7 +8,11 @@
 
 [概率与交易成本](docs/probability.md) · [模型区别](docs/model-guide.md) · [实验记录](docs/experiments.md) · [复现步骤](docs/reproduce.md) · [历史研究全文](docs/kronos.md) · [GitHub 项目索引](outputs/github-kronos-study-20261225/project_index.csv) · [前瞻预测](outputs/kronos-forward-20261227/forecast_manifest.json)
 
-**现货黄金与白银**　每种金属用 98 个配对日期验证未来第 120 根交易小时线。黄金终点价格 MAPE 为平盘 2.630%、原始 2.768%、校准 2.635%，白银为 4.728%、5.039%、4.824%。两者原始方向都命中 49/98。名义 90% 区间各只覆盖 17/98 个终点。[第 28 项研究](outputs/kronos-series-20261227/28_metals/report.md) · [下载后离线查看逐窗对照](docs/metals.html)
+**2014 至 2026 年金银现货回放**　每种金属 628 个计分窗口，预测后续第 120 根共同交易小时线。黄金方向命中 326 次，与始终猜涨持平。白银命中 320 次，始终猜涨命中 322 次。白银校准系数在 603 个窗口为零。新增 519 个日期的主检验中，两种金属的原始价格误差均高于价格不变基准。[第 29 项研究](outputs/kronos-series-20261227/29_metals_history/report.md) · [下载跨年交互图表](docs/metals-history.html)
+
+**金银比和区间校准**　在另两个实验共用的 407 个早期评估日期上，加入金银比后，相对只用本品种特征的回归，金银等权 MAPE 变化 +0.0002 个百分点。校准后的 Kronos 区间在黄金和白银上分别覆盖 90.17% 和 90.66%，但同样校准的平盘区间更窄，综合评分更好。[第 30 项金银比](outputs/kronos-series-20261227/30_metals_ratio/report.md) · [第 31 项预测区间](outputs/kronos-series-20261227/31_metals_intervals/report.md)
+
+**此前的两年检验**　每种金属 98 个配对日期。此批数据与上面的跨年研究有重叠，不能相加计算样本数。[第 28 项研究](outputs/kronos-series-20261227/28_metals/report.md) · [两年逐窗对照](docs/metals.html)
 
 ## 一起研究
 

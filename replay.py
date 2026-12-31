@@ -38,6 +38,9 @@ JOBS={
     "26_cost": ["series_26_cost.py"],
     "27_ashare": ["series_27_ashare.py"],
     "28_metals": ["series_28_metals.py"],
+    "29_metals_history": ["series_29_metals_history.py"],
+    "30_metals_ratio": ["series_30_metals_ratio.py"],
+    "31_metals_intervals": ["series_31_metals_intervals.py"],
 }
 
 INPUT_TABLES = {"27_ashare": {"forecast.csv", "windows.csv"}}
@@ -88,7 +91,8 @@ def run(jobs):
                 raise RuntimeError(result.stdout+result.stderr)
             checked=sum(compare(dest/name,ROOT/SERIES/key/name) for name in outputs if name.endswith(".csv"))
             print("Replay OK",key,checked,"rows",flush=True)
-        for test in ("test_series_forward.py", "test_series_ofi.py", "test_monthly_seeds.py", "test_metals.py"):
+        for test in ("test_series_forward.py", "test_series_ofi.py", "test_monthly_seeds.py",
+                     "test_metals.py", "test_metal_history.py", "test_metals_ratio.py"):
             subprocess.run([sys.executable,"-B","-X","utf8","work/kronos_research/"+test],
                            cwd=target,check=True)
 

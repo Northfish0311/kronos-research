@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Test metal clocks, calibration and paired comparisons
+        run: python -B -S -m unittest discover -s work/kronos_research -p "test_metal*.py"
       - name: Recalculate reported metrics and check input digests
         run: python -B verify.py
       - name: Check Python syntax
