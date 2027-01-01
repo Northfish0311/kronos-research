@@ -16,6 +16,8 @@
 
 ## 一起研究
 
+**待验证 · 第 32–36 项**　[LeJEPA-WM 论文、源码与 Kronos 实验计划](docs/lejepa-wm.md)。“过滤小仓位”能否改善扣费后收益？在相同交易规则下，加入 Kronos 能否超过只看历史行情的模型？五项实验尚未运行，欢迎先审查对照组和成交假设。
+
 欢迎独立复算、报告失败案例或提交新方法。可以从检查某个日期的预测开始，也可以带着自己的数据和基线提出实验。[参与指南](CONTRIBUTING.md) · [登记实验或报告问题](https://github.com/Northfish0311/kronos-research/issues/new/choose) · [讨论选题](https://github.com/Northfish0311/kronos-research/discussions)
 
 开始新实验前，请先填 [预注册模板](docs/preregistration-template.md)：写死问题、主指标、门槛和停止规则，再看结果。
